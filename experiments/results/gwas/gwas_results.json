@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "data": {
+    "description": "89 real Asian HapMap genotypes with the PLINK simulated quantitative phenotype",
+    "source": "PLINK 1 tutorial (Purcell et al.); archived tutorial bundle",
+    "source_url": "https://web.archive.org/web/20220408071012id_/https://zzz.bwh.harvard.edu/plink/hapmap1.zip",
+    "samples": 89,
+    "markers": 83534,
+    "phenotype_is_simulated": true
+  },
+  "machine": {
+    "platform": "Linux-6.1.0-54-cloud-amd64-x86_64-with-glibc2.36",
+    "python": "3.11.2"
+  },
+  "familywise_alpha": 0.05,
+  "number_of_defined_tests": 68727,
+  "bonferroni_alpha": 7.275161144819358e-07,
+  "significant_markers": 1,
+  "significant_markers_unstable_to_one_deletion": 0,
+  "nonsignificant_markers_unstable_to_one_deletion": 1,
+  "selected": [
+    {
+      "index": 10601,
+      "snp": "rs2222162",
+      "chromosome": 2,
+      "position": 10602,
+      "n": 89,
+      "correlation": 0.5706409563517131,
+      "pvalue": 5.27259602755809e-09,
+      "profile": {
+        "n": 89,
+        "alpha": 7.275161144819358e-07,
+        "base_r": 0.5706409563517146,
+        "base_p": 5.272596027557476e-09,
+        "base_significant": true,
+        "dti": 4,
+        "dti_censored_above": null,
+        "layers": [
+          {
+            "q": 0,
+            "retained_count": 89,
+            "subset_count": 1,
+            "defined_count": 1,
+            "minimum_r": 0.5706409563517146,
+            "maximum_r": 0.5706409563517146,
+            "minimum_abs_r": 0.5706409563517146,
+            "maximum_abs_r": 0.5706409563517146,
+            "critical_abs_r": 0.4969724179508801,
+            "any_significant": true,
+            "any_nonsignificant": false
+          },
+          {
+            "q": 1,
+            "retained_count": 88,
+            "subset_count": 89,
+            "defined_count": 89,
+            "minimum_r": 0.5552228590915704,
+            "maximum_r": 0.5987099506740768,
+            "minimum_abs_r": 0.5552228590915704,
+            "maximum_abs_r": 0.5987099506740768,
+            "critical_abs_r": 0.49947470186379805,
+            "any_significant": true,
+            "any_nonsignificant": false
+          },
+          {
+            "q": 2,
+            "retained_count": 87,
+            "subset_count": 3916,
+            "defined_count": 3916,
+            "minimum_r": 0.5383827094904886,
+            "maximum_r": 0.6185175174149438,
+            "minimum_abs_r": 0.5383827094904886,
+            "maximum_abs_r": 0.6185175174149438,
+            "critical_abs_r": 0.5020147482070574,
+            "any_significant": true,
+            "any_nonsignificant": false
+          },
+          {
+            "q": 3,
+            "retained_count": 86,
+            "subset_count": 113564,
+            "defined_count": 113564,
+            "minimum_r": 0.5198386876619694,
+            "maximum_r": 0.6327284896582644,
+            "minimum_abs_r": 0.5198386876619694,
+            "maximum_abs_r": 0.6327284896582644,
+            "critical_abs_r": 0.5045935032720616,
+            "any_significant": true,
+            "any_nonsignificant": false
+          },
+          {
+            "q": 4,
+            "retained_count": 85,
+            "subset_count": 2441626,
+            "defined_count": 2441626,
+            "minimum_r": 0.5019094681898698,
+            "maximum_r": 0.6450359983379579,
+            "minimum_abs_r": 0.5019094681898698,
+            "maximum_abs_r": 0.6450359983379579,
+            "critical_abs_r": 0.5072119462938056,
+            "any_significant": true,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 5,
+            "retained_count": 84,
+            "subset_count": 41507642,
+            "defined_count": 41507642,
+            "minimum_r": 0.48450759721659115,
+            "maximum_r": 0.6550135190684803,
+            "minimum_abs_r": 0.48450759721659115,
+            "maximum_abs_r": 0.6550135190684803,
+            "critical_abs_r": 0.5098710909052566,
+            "any_significant": true,
+            "any_nonsignificant": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 81524,
+      "snp": "rs219746",
+      "chromosome": 21,
+      "position": 81525,
+      "n": 89,
+      "correlation": -0.4899905734441772,
+      "pvalue": 1.0954428544320884e-06,
+      "profile": {
+        "n": 89,
+        "alpha": 7.275161144819358e-07,
+        "base_r": -0.48999057344417635,
+        "base_p": 1.0954428544321413e-06,
+        "base_significant": false,
+        "dti": 1,
+        "dti_censored_above": null,
+        "layers": [
+          {
+            "q": 0,
+            "retained_count": 89,
+            "subset_count": 1,
+            "defined_count": 1,
+            "minimum_r": -0.48999057344417635,
+            "maximum_r": -0.48999057344417635,
+            "minimum_abs_r": 0.48999057344417635,
+            "maximum_abs_r": 0.48999057344417635,
+            "critical_abs_r": 0.4969724179508801,
+            "any_significant": false,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 1,
+            "retained_count": 88,
+            "subset_count": 89,
+            "defined_count": 89,
+            "minimum_r": -0.5120460299710304,
+            "maximum_r": -0.46978501660228417,
+            "minimum_abs_r": 0.46978501660228417,
+            "maximum_abs_r": 0.5120460299710304,
+            "critical_abs_r": 0.49947470186379805,
+            "any_significant": true,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 2,
+            "retained_count": 87,
+            "subset_count": 3916,
+            "defined_count": 3916,
+            "minimum_r": -0.5324675338654546,
+            "maximum_r": -0.4476222164623206,
+            "minimum_abs_r": 0.4476222164623206,
+            "maximum_abs_r": 0.5324675338654546,
+            "critical_abs_r": 0.5020147482070574,
+            "any_significant": true,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 3,
+            "retained_count": 86,
+            "subset_count": 113564,
+            "defined_count": 113564,
+            "minimum_r": -0.5514755379925204,
+            "maximum_r": -0.4291125476227677,
+            "minimum_abs_r": 0.4291125476227677,
+            "maximum_abs_r": 0.5514755379925204,
+            "critical_abs_r": 0.5045935032720616,
+            "any_significant": true,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 4,
+            "retained_count": 85,
+            "subset_count": 2441626,
+            "defined_count": 2441626,
+            "minimum_r": -0.5693947270841182,
+            "maximum_r": -0.4131114938301626,
+            "minimum_abs_r": 0.4131114938301626,
+            "maximum_abs_r": 0.5693947270841182,
+            "critical_abs_r": 0.5072119462938056,
+            "any_significant": true,
+            "any_nonsignificant": true
+          },
+          {
+            "q": 5,
+            "retained_count": 84,
+            "subset_count": 41507642,
+            "defined_count": 41507642,
+            "minimum_r": -0.58648417686989,
+            "maximum_r": -0.39638868847959274,
+            "minimum_abs_r": 0.39638868847959274,
+            "maximum_abs_r": 0.58648417686989,
+            "critical_abs_r": 0.5098710909052566,
+            "any_significant": true,
+            "any_nonsignificant": true
+          }
+        ]
+      }
+    }
+  ],
+  "top_hits": [
+    {
+      "chromosome": 2,
+      "snp": "rs2222162",
+      "position": 10602,
+      "n": 89,
+      "r": 0.5706409563517131,
+      "pvalue": 5.27259602755809e-09,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 21,
+      "snp": "rs219746",
+      "position": 81525,
+      "n": 89,
+      "r": -0.4899905734441772,
+      "pvalue": 1.0954428544320884e-06,
+      "one_deletion_unstable": true
+    },
+    {
+      "chromosome": 7,
+      "snp": "rs1922519",
+      "position": 37137,
+      "n": 89,
+      "r": -0.4396157852325781,
+      "pvalue": 1.630357151450094e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 2,
+      "snp": "rs2969348",
+      "position": 12225,
+      "n": 89,
+      "r": -0.42785785097410894,
+      "pvalue": 2.8857303693904038e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 3,
+      "snp": "rs6773558",
+      "position": 18546,
+      "n": 89,
+      "r": 0.42329945753273357,
+      "pvalue": 3.580539057170158e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 10,
+      "snp": "rs3862003",
+      "position": 53636,
+      "n": 89,
+      "r": 0.4225083508484121,
+      "pvalue": 3.715968899494176e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 8,
+      "snp": "rs660416",
+      "position": 43171,
+      "n": 89,
+      "r": 0.42033112294262137,
+      "pvalue": 4.1137634163230625e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 14,
+      "snp": "rs2526935",
+      "position": 66325,
+      "n": 89,
+      "r": -0.41969948745507835,
+      "pvalue": 4.236390669589693e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 6,
+      "snp": "rs7774115",
+      "position": 32685,
+      "n": 89,
+      "r": 0.4179801916307366,
+      "pvalue": 4.587656254213306e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 19,
+      "snp": "rs4090553",
+      "position": 78201,
+      "n": 89,
+      "r": -0.41281943055868475,
+      "pvalue": 5.811824414271907e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 8,
+      "snp": "rs10081534",
+      "position": 42190,
+      "n": 89,
+      "r": -0.41270428221301825,
+      "pvalue": 5.8423206754048973e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 13,
+      "snp": "rs7326528",
+      "position": 64624,
+      "n": 89,
+      "r": -0.4115741207923832,
+      "pvalue": 6.149640412010249e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 10,
+      "snp": "rs1853618",
+      "position": 53631,
+      "n": 89,
+      "r": 0.41141541845059304,
+      "pvalue": 6.193980222100363e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 10,
+      "snp": "rs7079175",
+      "position": 53634,
+      "n": 89,
+      "r": 0.41141541845059304,
+      "pvalue": 6.193980222100363e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 11,
+      "snp": "rs1648222",
+      "position": 54931,
+      "n": 89,
+      "r": 0.40930730350629974,
+      "pvalue": 6.811883141355226e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 18,
+      "snp": "rs6506386",
+      "position": 73998,
+      "n": 89,
+      "r": -0.4090774037687102,
+      "pvalue": 6.882626900068481e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 13,
+      "snp": "rs1379831",
+      "position": 62782,
+      "n": 89,
+      "r": 0.40791535952285984,
+      "pvalue": 7.250774405589958e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 11,
+      "snp": "rs10768140",
+      "position": 55419,
+      "n": 89,
+      "r": -0.40527202158732367,
+      "pvalue": 8.157421438328589e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 17,
+      "snp": "rs180517",
+      "position": 73195,
+      "n": 88,
+      "r": 0.40556816091181075,
+      "pvalue": 8.853917993865436e-05,
+      "one_deletion_unstable": false
+    },
+    {
+      "chromosome": 3,
+      "snp": "rs7621054",
+      "position": 15360,
+      "n": 89,
+      "r": -0.403399636124071,
+      "pvalue": 8.862154155115275e-05,
+      "one_deletion_unstable": false
+    }
+  ]
+}

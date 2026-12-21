@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "purpose": "Stable manuscript-to-artifact mappings for empirical claims, tables, and figures",
+  "input_checksum_manifest": "experiments/results/gcp-expanded-input-checksums.sha256",
+  "claims": [
+    {
+      "id": "COHORT-01",
+      "manuscript_locator": "Short paper sec:gwas-audit, sec:ptr-baselines, app:biobank, app:other-cohorts and fig:cohortscale",
+      "driver": "experiments/cohort_scale.py",
+      "seed": 20261212,
+      "environment": "experiments/results/cohort-scale/run.json",
+      "synthetic": false,
+      "input_checksum_manifest": "experiments/results/cohort-scale/input-checksums.sha256",
+      "input_manifest_entries": ["BMX_J.XPT", "BPX_J.XPT", "DEMO_J.XPT", "diabetes130.zip", "mdp_numeric.txt", "mdp_traits.txt"],
+      "published_counts": "Lehrer and Rheinstein (2021), Table 2, DOI 10.1016/j.banm.2021.09.001",
+      "evidence": [
+        {"file": "experiments/results/cohort-scale/run.json", "json_pointers": ["/observed", "/simulation", "/validation_checks"]},
+        {"file": "experiments/results/cohort-scale/uk_biobank_radius.json", "json_pointers": ["/first_reversal", "/distance_to_instability", "/endpoints"]}
+      ]
+    },
+    {
+      "id": "LATTICE-01",
+      "manuscript_locator": "sec:experiments exact discrete reachability and fig:removalscaling",
+      "driver": "experiments/benchmark_removal.py",
+      "seed": 20261114,
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/removal_scaling-figure-summary.json", "json_pointers": ["/runs", "/median_total_seconds", "/log_state_time_correlation"]}]
+    },
+    {
+      "id": "GWAS-01",
+      "manuscript_locator": "Short paper sec:gwas-audit and fig:gwasmanhattan; monograph SupplementaryGWASCaseStudy and fig:gwasmanhattan",
+      "driver": "experiments/gwas_hapmap.py",
+      "seed": "all complete tutorial records; local input channel seed 20261212",
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["hapmap1.zip", "hapmap1/hapmap1.map", "hapmap1/hapmap1.ped", "hapmap1/qt.phe"],
+      "evidence": [
+        {"file": "experiments/results/gwas/gwas_results.json", "json_pointers": ["/data/samples", "/data/markers", "/number_of_defined_tests", "/bonferroni_alpha", "/selected/0/profile/dti", "/selected/1/profile/dti"]},
+        {"file": "experiments/results/gwas/deletion_baselines.json", "json_pointers": ["/rs2222162/layers", "/rs2222162/uniform_success_probability", "/rs2222162/greedy_witness_size", "/rs219746/layers", "/rs219746/greedy_witness_size"]},
+        {"file": "experiments/results/gwas/bounded_edits.json", "json_pointers": ["/trait_range", "/loci/rs2222162", "/loci/rs219746"]},
+        {"file": "experiments/results/gwas/local_inputs.json", "json_pointers": ["/seed", "/privacy", "/loci/rs2222162/rows", "/loci/rs219746/rows"]}
+      ]
+    },
+    {
+      "id": "GWAS-RECON-01",
+      "manuscript_locator": "SupplementaryGWASCaseStudy source-reconciliation note",
+      "driver": "experiments/reconcile_plink_gwas.py",
+      "seed": "not applicable",
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["hapmap1.zip", "hapmap1/hapmap1.map", "hapmap1/hapmap1.ped", "hapmap1/qt.phe"],
+      "evidence": [{"file": "experiments/results/gwas/plink_reconciliation.json", "json_pointers": ["/status", "/source/archive_sha256", "/plink/version", "/plink/variants/rs2222162/p", "/plink/variants/rs219746/p", "/independent_pearson_ols/rs2222162/p", "/independent_pearson_ols/rs219746/p"]}]
+    },
+    {
+      "id": "EXACT-01",
+      "manuscript_locator": "exact rational anchors and certified PCC paragraphs",
+      "driver": "experiments/closed_form_endpoint_suite.py",
+      "seed": 20261118,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/closed-form/closed_form_endpoints.json", "json_pointers": ["/summary/mean_certificates", "/summary/variance_certificates", "/summary/all_exact_checks_passed", "/pcc_certificate/minimum/correlation", "/pcc_certificate/maximum/correlation"]}]
+    },
+    {
+      "id": "CONTINUOUS-01",
+      "manuscript_locator": "continuous endpoint localization, tab:kktstrata, and fig:expandedcontinuousvalidation",
+      "driver": "experiments/expanded_continuous_validation.py",
+      "seed": 20261118,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/continuous/expanded_continuous_validation.json", "json_pointers": ["/relaxation/summary/endpoints", "/relaxation/summary/tight_fraction", "/relaxation/summary/stratified", "/replacement/summary/radius_cases", "/replacement/summary/maximum_release_polish_gap"]}]
+    },
+    {
+      "id": "GLOBAL-OLS-01",
+      "manuscript_locator": "cor:varianceglobalcertificate, thm:olsstrata, and fig:globalcertificateols",
+      "driver": "experiments/global_certificate_ols.py",
+      "seed": 20261120,
+      "environment": "experiments/results/venue-suite/global-ols/environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["concrete-slump.zip"],
+      "evidence": [{"file": "experiments/results/venue-suite/global-ols/global_certificate_ols.json", "json_pointers": ["/global_certificate/summary/radius_cases", "/global_certificate/summary/containment_checks", "/global_certificate/summary/maximum_upper_gap", "/ols/summary/radius_cases", "/ols/summary/grid_containment_checks_passed", "/ols/datasets/3/provenance/archive_sha256"]}]
+    },
+    {
+      "id": "MULTIVARIATE-TRACE-01",
+      "manuscript_locator": "cor:traceglobalcertificate and fig:multivariatetracecertificate",
+      "driver": "experiments/multivariate_trace_certificate.py",
+      "seed": 20261151,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/multivariate-trace/multivariate_trace_certificate.json", "json_pointers": ["/summary/radius_cases", "/summary/containment_checks", "/summary/exact_lower_endpoint_checks", "/summary/median_upper_gap", "/summary/active_set_systems"]}]
+    },
+    {
+      "id": "CERTIFIED-OLS-01",
+      "manuscript_locator": "prop:olsoneaddition and exact one-replacement OLS coefficient paragraph",
+      "driver": "experiments/certified_ols_coefficient.py",
+      "seed": "declared rational instance; no sampling",
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/certified-ols/certified_ols_coefficient.json", "json_pointers": ["/coverage/positive_dimensional_unresolved_branches", "/coverage/corners", "/coverage/edge_roots", "/coverage/interior_roots", "/coefficients"]}]
+    },
+    {
+      "id": "OLS-BATCH-Q2-01",
+      "manuscript_locator": "thm:olsbatchcoefficients and exact two-record OLS batch paragraph",
+      "driver": "experiments/research/ols-batch/certified_simple_ols_q2.py",
+      "seed": "declared rational instance; no sampling in the certificate",
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [
+        {"file": "experiments/results/venue-suite/ols-batch-q2/certified_simple_ols_q2.json", "json_pointers": ["/coverage/removal_pairs", "/coverage/response_vertices_per_removal", "/coverage/corners", "/coverage/edge_roots", "/coverage/interior_roots", "/coefficients"]},
+        {"file": "experiments/results/venue-suite/ols-batch-q2/q2_numerical_crosscheck.json", "json_pointers": ["/optimizations", "/maximum_absolute_error"]}
+      ]
+    },
+    {
+      "id": "PCC-TWO-SUPPORT-01",
+      "manuscript_locator": "thm:eightsupport and rem:certifiedpccbatch",
+      "driver": "experiments/research/pcc-support/support_compatibility.py",
+      "seed": "exact rational grid and declared exact algebraic instance",
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [
+        {"file": "experiments/results/venue-suite/pcc-two-support/support_compatibility.json", "json_pointers": ["/grid/cases", "/maximum_compatible_labels", "/all_checks_passed"]},
+        {"file": "experiments/results/venue-suite/pcc-two-support/sharpness_certificate.json", "json_pointers": ["/maximum_pattern", "/maximizer_count", "/strict_gap", "/two_support_bound_is_sharp"]}
+      ]
+    },
+    {
+      "id": "VALIDATED-DISTRIBUTIONS-01",
+      "manuscript_locator": "validated boundaries paragraph",
+      "driver": "experiments/validated_distribution_boundaries.py",
+      "seed": "not applicable",
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/validated-distributions/validated_distribution_boundaries.json", "json_pointers": ["/summary/certificates", "/summary/all_order_checks_passed", "/bisection_steps", "/cases"]}]
+    },
+    {
+      "id": "CERTIFIED-BOUNDARIES-01",
+      "manuscript_locator": "prop:certifiedboundarycomparison and directed-rounding distribution boundaries paragraph",
+      "driver": "experiments/research/certified-boundaries/certified_endpoint_comparison.py",
+      "seed": "not applicable",
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/certified-boundaries/certified_endpoint_comparison.json", "json_pointers": ["/summary/strict_endpoint_comparisons", "/summary/certified_crossing_intervals", "/summary/real_algebraic_examples_certified", "/summary/exact_equality_returned_unresolved", "/summary/maximum_precision_bits"]}]
+    },
+    {
+      "id": "TREEWIDTH-01",
+      "manuscript_locator": "thm:treewidthreachability and fig:interactiontreewidth",
+      "driver": "experiments/interaction_treewidth.py",
+      "seed": 20261167,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/interaction-treewidth/interaction_treewidth.json", "json_pointers": ["/summary/exhaustive_checks", "/summary/exhaustive_matches", "/summary/largest_n", "/summary/largest_treewidth", "/scaling"]}]
+    },
+    {
+      "id": "FINITE-RANK-INTERACTIONS-01",
+      "manuscript_locator": "thm:finiterankinteractionlift and fig:finiterankinteractions",
+      "driver": "experiments/finite_rank_interactions.py",
+      "seed": 20261203,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/finite-rank-interactions/finite_rank_interactions.json", "json_pointers": ["/summary/identity_checks", "/summary/identity_matches", "/summary/reachability_checks", "/summary/reachability_matches", "/summary/largest_n", "/summary/maximum_interaction_order"]}]
+    },
+    {
+      "id": "FAST-DTI-01",
+      "manuscript_locator": "thm:fastcertificate, prop:fastmomentbox, cor:fastcertificateptr, and fig:fastdticertificate",
+      "driver": "experiments/fast_dti_certificate.py",
+      "seed": 20261120,
+      "environment": "experiments/results/venue-suite/fast-dti-certificate/environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["penguins.csv", "auto-mpg.zip", "wine-quality.zip", "concrete-slump.zip", "BMX_J.XPT", "BPX_J.XPT", "DEMO_J.XPT"],
+      "evidence": [{"file": "experiments/results/venue-suite/fast-dti-certificate/fast_dti_certificate.json", "json_pointers": ["/method", "/exact_validation/summary", "/exact_validation/cases", "/real_data", "/scaling", "/ptr_release_grid"]}]
+    },
+    {
+      "id": "FAST-DTI-STRESS-01",
+      "manuscript_locator": "Monograph fast-certificate adversarial validation and figs:fastdtiadversarial,fastdtiselectiveutility; supplementary exact-radius comparison",
+      "driver": "experiments/fast_dti_stress.py",
+      "seed": 20261121,
+      "environment": "experiments/results/venue-suite/fast-dti-stress/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [
+        {"file": "experiments/results/venue-suite/fast-dti-stress/fast_dti_stress.json", "json_pointers": ["/pcc_exhaustive/summary", "/pcc_exhaustive/stratified_cases", "/non_pcc/summary", "/selective_utility/summary", "/runtime_and_domain/summary"]},
+        {"file": "experiments/results/radial_laplace.json", "json_pointers": ["/rows", "/cells_with_positive_gain", "/median_gain_percentage_points", "/maximum_gain_percentage_points"]}
+      ]
+    },
+    {
+      "id": "BAYESIAN-DTI-01",
+      "manuscript_locator": "thm:bayesiancertificategap, cor:quotientprivatechannel, and fig:bayesiandti",
+      "driver": "experiments/bayesian_dti.py",
+      "seed": 20261122,
+      "environment": "experiments/results/venue-suite/bayesian-dti/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/bayesian-dti/bayesian_dti.json", "json_pointers": ["/privacy_claim", "/summary", "/rows"]}]
+    },
+    {
+      "id": "MATCHED-PRIVACY-01",
+      "manuscript_locator": "matched direct-summary benchmark and fig:matchedprivacy",
+      "driver": "experiments/matched_privacy_benchmark.py",
+      "seed": 20261123,
+      "environment": "experiments/results/venue-suite/matched-privacy/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/matched-privacy/matched_privacy_benchmark.json", "json_pointers": ["/privacy_claim", "/design", "/summary", "/covariance_fits", "/rows"]}]
+    },
+    {
+      "id": "MATCHED-REGRESSION-01",
+      "manuscript_locator": "matched OLS benchmark and fig:matchedregression",
+      "driver": "experiments/matched_privacy_regression.py",
+      "seed": 20261124,
+      "environment": "experiments/results/venue-suite/matched-regression/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/venue-suite/matched-regression/matched_privacy_regression.json", "json_pointers": ["/privacy_claim", "/design", "/summary", "/covariance_fits", "/rows"]}]
+    },
+    {
+      "id": "OLS-BASELINES-01",
+      "manuscript_locator": "OLS deletion controls paragraph and fig:olsbaselinecomparison",
+      "driver": "experiments/ols_baseline_comparison.py",
+      "seed": 20261187,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["concrete-slump.zip"],
+      "evidence": [{"file": "experiments/results/venue-suite/ols-baselines/ols_baseline_comparison.json", "json_pointers": ["/summary/datasets", "/summary/profiles", "/summary/exact_subsets", "/summary/median_normalized_worst_gap", "/rows"]}]
+    },
+    {
+      "id": "REPLACEMENT-01",
+      "manuscript_locator": "full replacement variance/PCC paragraph and fig:fullreplacementvalidation",
+      "driver": "experiments/full_replacement_validation.py",
+      "seed": 20261117,
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [{"file": "experiments/results/full-replacement/full_replacement_results.json", "json_pointers": ["/pcc/summary/radius_cases", "/pcc/summary/maximum_absolute_cross_check_gap", "/variance_case/replacement/dti", "/variance_case/deletion/dti", "/privacy/rows"]}]
+    },
+    {
+      "id": "PRIVACY-01",
+      "manuscript_locator": "Short paper sec:ptr-small-sample, app:small-variance and tab:ptr-direct; monograph powered private utility paragraphs and figs:expandedprivacyutility,privacyfrontier",
+      "driver": "experiments/expanded_privacy_utility.py",
+      "seed": 20261118,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": true,
+      "input_manifest_entries": [],
+      "evidence": [
+        {"file": "experiments/results/venue-suite/privacy/expanded_privacy_utility.json", "json_pointers": ["/summary/profiles", "/summary/mechanism_budget_rows", "/summary/maximum_reported_reject_se", "/rows"]},
+        {"file": "experiments/results/ptr_small_sample_bound.json", "json_pointers": ["/exact_radii", "/censored", "/expected_ptr_answers", "/selectively_correct_upper"]}
+      ]
+    },
+    {
+      "id": "CATEGORICAL-01",
+      "manuscript_locator": "real-data categorical replacement paragraph and fig:categoricalfullreplacement",
+      "driver": "experiments/categorical_full_replacement.py",
+      "seed": 20261118,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["cross-domain/criteo-research-uplift-v2.1.csv.gz", "cross-domain/hmda_champaign_2023.csv"],
+      "evidence": [{"file": "experiments/results/venue-suite/categorical-replacement/categorical_full_replacement.json", "json_pointers": ["/summary/canonical_criteo_deletion_dti", "/summary/canonical_criteo_replacement_dti", "/summary/canonical_hmda_deletion_dti", "/summary/canonical_hmda_replacement_dti", "/summary/replication_profiles"]}]
+    },
+    {
+      "id": "ORACLE-01",
+      "manuscript_locator": "SupplementaryOracleReuseStudy and figs:oracleapplications,oracleapplicationsprivacy",
+      "driver": "experiments/oracle_applications.py",
+      "seed": 20261118,
+      "environment": "experiments/results/venue-suite/environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["cross-domain/criteo-research-uplift-v2.1.csv.gz", "cross-domain/hmda_champaign_2023.csv"],
+      "evidence": [{"file": "experiments/results/oracle-applications/oracle_applications_results.json", "json_pointers": ["/applications", "/downstream/reuse", "/downstream/privacy_rows"]}]
+    },
+    {
+      "id": "REALDATA-01",
+      "manuscript_locator": "public-data breadth study and figs:realprofiles,gwasexample",
+      "driver": "experiments/real_data_robustness.py",
+      "seed": 20261114,
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["penguins.csv", "auto-mpg.zip", "wine-quality.zip", "concrete-slump.zip", "BMX_J.XPT", "BPX_J.XPT", "DEMO_J.XPT"],
+      "evidence": [{"file": "experiments/results/real-data/real_data_results.json", "json_pointers": ["/design/canonical_n", "/design/canonical_k", "/datasets"]}]
+    },
+    {
+      "id": "ATLAS-01",
+      "manuscript_locator": "further real-data families, six-family atlas, and figs:familyatlas,familystability",
+      "driver": "experiments/family_atlas.py",
+      "seed": 20261116,
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["penguins.csv", "auto-mpg.zip", "wine-quality.zip", "concrete-slump.zip", "BMX_J.XPT", "BPX_J.XPT", "DEMO_J.XPT"],
+      "evidence": [{"file": "experiments/results/family-atlas/family_atlas_results.json", "json_pointers": ["/synthetic/deterministic", "/synthetic/simulations", "/real_data/cases", "/privacy/rows", "/compactness/rows"]}]
+    },
+    {
+      "id": "CONTROLS-01",
+      "manuscript_locator": "cross-domain profiles, controlled tables, negative controls, compactness, and graph obstruction",
+      "driver": "experiments/additive_stress.py",
+      "seed": 20261114,
+      "environment": "experiments/results/gcp-expanded-environment.json",
+      "synthetic": false,
+      "input_manifest_entries": ["cross-domain/criteo-research-uplift-v2.1.csv.gz", "cross-domain/hmda_champaign_2023.csv", "cross-domain/10_Industry_Portfolios_Daily_CSV.zip", "cross-domain/facebook_combined.txt.gz"],
+      "evidence": [{"file": "experiments/results/additive-stress/additive_stress_results.json", "json_pointers": ["/criteo/canonical", "/hmda/canonical", "/finance/profiles", "/stress", "/method_comparisons", "/graph_obstruction/rows"]}]
+    }
+  ]
+}

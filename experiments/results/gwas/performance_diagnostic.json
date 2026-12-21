@@ -1,0 +1,85 @@
+{
+  "marker": "rs2222162",
+  "local": {
+    "epsilon": 8,
+    "runs_per_design": 20000,
+    "n": 89,
+    "trait_sd": 2.2210876327770497,
+    "observed_r": 0.570640956351714,
+    "synthetic_trait_fit": {
+      "intercept": 4.876881901378327,
+      "slope": 1.729127853374525,
+      "residual_sd": 1.8344089902934853
+    },
+    "median_correlations": {
+      "dosage_only": 0.5449425214714496,
+      "trait_only": 0.2887906961799872,
+      "both": 0.2723989018394801,
+      "simulated_raw": 0.5730470497514468,
+      "simulated_private": 0.2709448220112231
+    },
+    "rows": [
+      {
+        "alpha": 0.05,
+        "critical_abs_r": 0.2084145548937157,
+        "observed_positive_reports": {
+          "both": 15036,
+          "dosage_only": 20000,
+          "trait_only": 16181
+        },
+        "simulated_original_positives": 19999,
+        "simulated_recovered_positives": 14677
+      },
+      {
+        "alpha": 7.275161144819358e-07,
+        "critical_abs_r": 0.49697241795220864,
+        "observed_positive_reports": {
+          "both": 87,
+          "dosage_only": 17163,
+          "trait_only": 136
+        },
+        "simulated_original_positives": 17171,
+        "simulated_recovered_positives": 154
+      },
+      {
+        "alpha": 5e-08,
+        "critical_abs_r": 0.5391709201148436,
+        "observed_positive_reports": {
+          "both": 15,
+          "dosage_only": 11204,
+          "trait_only": 29
+        },
+        "simulated_original_positives": 13774,
+        "simulated_recovered_positives": 48
+      }
+    ]
+  },
+  "central_signs": {
+    "n": 80,
+    "population_correlation": 0.6,
+    "epsilon": 2,
+    "delta": 0.0001,
+    "rows": [
+      {
+        "alpha": 0.05,
+        "coverage": 0.9933919429247264
+      },
+      {
+        "alpha": 7.275161144819358e-07,
+        "coverage": 0.3092330308572094
+      },
+      {
+        "alpha": 5e-08,
+        "coverage": 0.1941804014600429
+      }
+    ]
+  },
+  "variance_reversal_radius_counts_at_alpha_0.05": {
+    "1": 12525,
+    "2": 8896,
+    "3": 1802,
+    "4": 593,
+    "5": 166,
+    "above_five": 18
+  }
+}

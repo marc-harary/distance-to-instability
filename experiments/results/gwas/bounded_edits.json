@@ -1,0 +1,70 @@
+{
+  "dosages": [
+    0,
+    1,
+    2
+  ],
+  "trait_range": [
+    0.0,
+    12.0
+  ],
+  "cutoff": 7.275161144819358e-07,
+  "loci": {
+    "rs2222162": {
+      "one_insertion_p_range": [
+        1.4294426806521715e-09,
+        5.782920328441578e-07
+      ],
+      "insertion_radius": 2,
+      "insertion_witness": {
+        "added": [
+          [
+            0,
+            12.0
+          ],
+          [
+            0,
+            12.0
+          ]
+        ],
+        "p_value": 6.259333152031137e-06
+      },
+      "replacement_radius": 1,
+      "replacement_witness": {
+        "added": [
+          [
+            0,
+            12.0
+          ]
+        ],
+        "p_value": 7.337956875377123e-07
+      }
+    },
+    "rs219746": {
+      "one_insertion_p_range": [
+        2.3558816622308616e-07,
+        9.754901668913634e-05
+      ],
+      "insertion_radius": 1,
+      "insertion_witness": {
+        "added": [
+          [
+            0,
+            12.0
+          ]
+        ],
+        "p_value": 2.3558816622308616e-07
+      },
+      "replacement_radius": 1,
+      "replacement_witness": {
+        "added": [
+          [
+            0,
+            12.0
+          ]
+        ],
+        "p_value": 2.672384169965623e-07
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-14",
+  "implementation": "CPython standard-library prototype",
+  "machine": {
+    "cloud": "Google Cloud Platform",
+    "machine_type": "e2-standard-4",
+    "logical_cpus": 4,
+    "memory_kib": 16386272,
+    "operating_system": "Debian 12",
+    "python": "3.11.2"
+  },
+  "runs": 5,
+  "seed": 20261114,
+  "total_seconds_median": 1.205212,
+  "validation": {
+    "seeded_cases_per_run": 24,
+    "removal_radius": 4,
+    "all_state_counts_match": true,
+    "maximum_endpoint_absolute_error": 0.0,
+    "median_of_run_median_speedups": 6.5702
+  },
+  "repeated_nine_point_alphabet": {
+    "largest_n": 1024,
+    "removal_radius": 4,
+    "state_counts_q_0_through_4": [1, 9, 45, 163, 471],
+    "median_seconds": 0.147622292
+  },
+  "near_collision_free": {
+    "largest_n": 36,
+    "removal_radius": 4,
+    "state_counts_q_0_through_4": [1, 36, 630, 7140, 58905],
+    "four_subset_count": 58905,
+    "collision_ratio": 1.0,
+    "median_seconds": 0.061564749
+  },
+  "coordinate_range": {
+    "n": 32,
+    "largest_coordinate_bound": 64,
+    "removal_radius": 4,
+    "state_counts_q_0_through_4": [1, 32, 496, 4960, 35960],
+    "four_subset_count": 35960,
+    "collision_ratio": 1.0,
+    "median_seconds": 0.035265225
+  }
+}

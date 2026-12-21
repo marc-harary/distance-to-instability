@@ -1,0 +1,7 @@
+# Convenience constraints for exploratory work.  Reproduction and CI use
+# requirements-lock.txt, which defines the canonical Debian-compatible
+# Python 3.11 rerun environment.
+matplotlib>=3.6,<3.7
+numpy>=1.24,<1.25
+pandas>=1.5,<1.6
+scipy>=1.10,<1.11

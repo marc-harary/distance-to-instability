@@ -1,0 +1,3057 @@
+{
+  "schema_version": 1,
+  "seed": 20261120,
+  "method": {
+    "summary": "exact-rational sorted-score Taylor and adjacency-coherent moment-box certificates",
+    "record_domain": "publicly normalized and winsorized [-1,1]^2",
+    "pcc_margin": "covariance^2 - threshold^2 variance_x variance_y",
+    "global_gradient_norm_squared_bound": 38,
+    "global_hessian_operator_norm_bound": 16,
+    "box_feature_diameter_squared_bound": 14,
+    "box_certificate_sensitivity": "48/n + 224h/n^2",
+    "ptr_score": "maximum of the normalized Taylor score and the moment-box outer DTI; globally 1-Lipschitz",
+    "rounding": "all safety comparisons are exact rational; displayed decimals are directed outward",
+    "undefined_convention": "zero variance and exact threshold equality are nonreleasable boundary states"
+  },
+  "exact_validation": {
+    "summary": {
+      "cases": 30,
+      "all_intervals_contain_exact_dti": true,
+      "all_radius_certificates_dominate_exact_maxima": true,
+      "all_ptr_scores_below_exact_dti": true,
+      "same_label_sensitivity_checks": 297,
+      "combined_score_sensitivity_checks": 99,
+      "maximum_observed_sensitivity_to_bound_ratio": 0.03222811434285
+    },
+    "cases": [
+      {
+        "case": 0,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          3
+        ],
+        "certified_dti": [
+          0,
+          2
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 3,
+          "coordinate": "x",
+          "target": {
+            "numerator": 1,
+            "denominator": 1,
+            "decimal_lower": "1.000000000000",
+            "decimal_upper": "1.000000000000",
+            "float": 1.0
+          },
+          "changed_indices": [
+            3,
+            4,
+            5
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 1,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            2
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 11,
+            "denominator": 1029,
+            "decimal_lower": "0.010689990281",
+            "decimal_upper": "0.010689990282",
+            "float": 0.010689990281827016
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 2,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 160,
+            "denominator": 2401,
+            "decimal_lower": "0.066638900458",
+            "decimal_upper": "0.066638900459",
+            "float": 0.06663890045814244
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 3,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 0,
+                "denominator": 1,
+                "decimal_lower": "0.000000000000",
+                "decimal_upper": "0.000000000000",
+                "float": 0.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 29,
+            "denominator": 7203,
+            "decimal_lower": "0.004026100236",
+            "decimal_upper": "0.004026100237",
+            "float": 0.004026100236012772
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 4,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            5
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 29,
+            "denominator": 7203,
+            "decimal_lower": "0.004026100236",
+            "decimal_upper": "0.004026100237",
+            "float": 0.004026100236012772
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 5,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          3
+        ],
+        "certified_dti": [
+          0,
+          2
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 3,
+          "coordinate": "y",
+          "target": {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal_lower": "-1.000000000000",
+            "decimal_upper": "-1.000000000000",
+            "float": -1.0
+          },
+          "changed_indices": [
+            0,
+            2,
+            5
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 6,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 2,
+          "denominator": 3,
+          "decimal_lower": "0.666666666666",
+          "decimal_upper": "0.666666666667",
+          "float": 0.6666666666666666
+        },
+        "exact_decision_radius": 2,
+        "exact_dti": 1,
+        "certified_decision_radius": [
+          1,
+          2
+        ],
+        "certified_dti": [
+          0,
+          1
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 2,
+          "changed_indices": [
+            0,
+            5
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 443,
+            "denominator": 7203,
+            "decimal_lower": "0.061502151881",
+            "decimal_upper": "0.061502151882",
+            "float": 0.06150215188116063
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 7,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 159,
+            "denominator": 2401,
+            "decimal_lower": "0.066222407330",
+            "decimal_upper": "0.066222407331",
+            "float": 0.06622240733027905
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 8,
+        "label": "significant",
+        "threshold": {
+          "numerator": 2,
+          "denominator": 3,
+          "decimal_lower": "0.666666666666",
+          "decimal_upper": "0.666666666667",
+          "float": 0.6666666666666666
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            5
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 127,
+            "denominator": 2401,
+            "decimal_lower": "0.052894627238",
+            "decimal_upper": "0.052894627239",
+            "float": 0.052894627238650564
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 9,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 2092,
+            "denominator": 7203,
+            "decimal_lower": "0.290434541163",
+            "decimal_upper": "0.290434541164",
+            "float": 0.2904345411634041
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 10,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 577,
+            "denominator": 2401,
+            "decimal_lower": "0.240316534777",
+            "decimal_upper": "0.240316534778",
+            "float": 0.24031653477717618
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 11,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 260,
+            "denominator": 7203,
+            "decimal_lower": "0.036096071081",
+            "decimal_upper": "0.036096071082",
+            "float": 0.03609607108149382
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 12,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 2,
+          "denominator": 3,
+          "decimal_lower": "0.666666666666",
+          "decimal_upper": "0.666666666667",
+          "float": 0.6666666666666666
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            1
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 155,
+            "denominator": 7203,
+            "decimal_lower": "0.021518811606",
+            "decimal_upper": "0.021518811607",
+            "float": 0.021518811606275164
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 13,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            3
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": 0,
+                "denominator": 1,
+                "decimal_lower": "0.000000000000",
+                "decimal_upper": "0.000000000000",
+                "float": 0.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 52,
+            "denominator": 2401,
+            "decimal_lower": "0.021657642648",
+            "decimal_upper": "0.021657642649",
+            "float": 0.021657642648896292
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 14,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          3
+        ],
+        "certified_dti": [
+          0,
+          2
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 3,
+          "coordinate": "x",
+          "target": {
+            "numerator": 1,
+            "denominator": 1,
+            "decimal_lower": "1.000000000000",
+            "decimal_upper": "1.000000000000",
+            "float": 1.0
+          },
+          "changed_indices": [
+            0,
+            2,
+            3
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 15,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            5
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 19,
+            "denominator": 147,
+            "decimal_lower": "0.129251700680",
+            "decimal_upper": "0.129251700681",
+            "float": 0.1292517006802721
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 16,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            3
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 52,
+            "denominator": 2401,
+            "decimal_lower": "0.021657642648",
+            "decimal_upper": "0.021657642649",
+            "float": 0.021657642648896292
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 17,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 2,
+          "denominator": 3,
+          "decimal_lower": "0.666666666666",
+          "decimal_upper": "0.666666666667",
+          "float": 0.6666666666666666
+        },
+        "exact_decision_radius": 2,
+        "exact_dti": 1,
+        "certified_decision_radius": [
+          1,
+          3
+        ],
+        "certified_dti": [
+          0,
+          2
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 3,
+          "changed_indices": [
+            5,
+            6,
+            3
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 0,
+                "denominator": 1,
+                "decimal_lower": "0.000000000000",
+                "decimal_upper": "0.000000000000",
+                "float": 0.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "decimal_lower": "0.000000000000",
+              "decimal_upper": "0.000000000000",
+              "float": 0.0
+            }
+          ],
+          "result_label": "undefined",
+          "oriented_margin": {
+            "numerator": 0,
+            "denominator": 1,
+            "decimal_lower": "0.000000000000",
+            "decimal_upper": "0.000000000000",
+            "float": 0.0
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 18,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            5
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 9,
+            "denominator": 2401,
+            "decimal_lower": "0.003748438150",
+            "decimal_upper": "0.003748438151",
+            "float": 0.003748438150770512
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 19,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            0
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 128,
+            "denominator": 2401,
+            "decimal_lower": "0.053311120366",
+            "decimal_upper": "0.053311120367",
+            "float": 0.053311120366513955
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 20,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            4
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 33,
+            "denominator": 343,
+            "decimal_lower": "0.096209912536",
+            "decimal_upper": "0.096209912537",
+            "float": 0.09620991253644315
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 21,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            0
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": 0,
+                "denominator": 1,
+                "decimal_lower": "0.000000000000",
+                "decimal_upper": "0.000000000000",
+                "float": 0.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 136,
+            "denominator": 2401,
+            "decimal_lower": "0.056643065389",
+            "decimal_upper": "0.056643065390",
+            "float": 0.05664306538942107
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 22,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            0
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 55,
+            "denominator": 1029,
+            "decimal_lower": "0.053449951409",
+            "decimal_upper": "0.053449951410",
+            "float": 0.05344995140913508
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 23,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            2
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 2489,
+            "denominator": 21609,
+            "decimal_lower": "0.115183488361",
+            "decimal_upper": "0.115183488362",
+            "float": 0.11518348836133092
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 24,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 1,
+          "coordinate": "y",
+          "target": {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal_lower": "-1.000000000000",
+            "decimal_upper": "-1.000000000000",
+            "float": -1.0
+          },
+          "changed_indices": [
+            5
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 25,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            0
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 128,
+            "denominator": 7203,
+            "decimal_lower": "0.017770373455",
+            "decimal_upper": "0.017770373456",
+            "float": 0.01777037345550465
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 26,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 2,
+          "decimal_lower": "0.500000000000",
+          "decimal_upper": "0.500000000000",
+          "float": 0.5
+        },
+        "exact_decision_radius": 2,
+        "exact_dti": 1,
+        "certified_decision_radius": [
+          1,
+          4
+        ],
+        "certified_dti": [
+          0,
+          3
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 4,
+          "coordinate": "x",
+          "target": {
+            "numerator": 1,
+            "denominator": 1,
+            "decimal_lower": "1.000000000000",
+            "decimal_upper": "1.000000000000",
+            "float": 1.0
+          },
+          "changed_indices": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 27,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            4
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": 1,
+                "denominator": 1,
+                "decimal_lower": "1.000000000000",
+                "decimal_upper": "1.000000000000",
+                "float": 1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "nonsignificant",
+          "oriented_margin": {
+            "numerator": 197,
+            "denominator": 7203,
+            "decimal_lower": "0.027349715396",
+            "decimal_upper": "0.027349715397",
+            "float": 0.027349715396362627
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 28,
+        "label": "nonsignificant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          1
+        ],
+        "certified_dti": [
+          0,
+          0
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "common_score_linear",
+          "radius": 1,
+          "changed_indices": [
+            6
+          ],
+          "removed_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "replacement_point": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal_lower": "1.000000000000",
+              "decimal_upper": "1.000000000000",
+              "float": 1.0
+            },
+            {
+              "numerator": -1,
+              "denominator": 1,
+              "decimal_lower": "-1.000000000000",
+              "decimal_upper": "-1.000000000000",
+              "float": -1.0
+            }
+          ],
+          "result_label": "significant",
+          "oriented_margin": {
+            "numerator": 4001,
+            "denominator": 21609,
+            "decimal_lower": "0.185154333842",
+            "decimal_upper": "0.185154333843",
+            "float": 0.1851543338423805
+          }
+        },
+        "certificate_contains_exact": true
+      },
+      {
+        "case": 29,
+        "label": "significant",
+        "threshold": {
+          "numerator": 1,
+          "denominator": 3,
+          "decimal_lower": "0.333333333333",
+          "decimal_upper": "0.333333333334",
+          "float": 0.3333333333333333
+        },
+        "exact_decision_radius": 1,
+        "exact_dti": 0,
+        "certified_decision_radius": [
+          1,
+          3
+        ],
+        "certified_dti": [
+          0,
+          2
+        ],
+        "box_dti_lower": 0,
+        "taylor_dti_lower": 0,
+        "ptr_score": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_lower": "0.000000000000",
+          "decimal_upper": "0.000000000000",
+          "float": 0.0
+        },
+        "upper_witness": {
+          "kind": "zero_variance",
+          "radius": 3,
+          "coordinate": "x",
+          "target": {
+            "numerator": -1,
+            "denominator": 1,
+            "decimal_lower": "-1.000000000000",
+            "decimal_upper": "-1.000000000000",
+            "float": -1.0
+          },
+          "changed_indices": [
+            0,
+            4,
+            5
+          ],
+          "replacement_points": [
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ],
+            [
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              },
+              {
+                "numerator": -1,
+                "denominator": 1,
+                "decimal_lower": "-1.000000000000",
+                "decimal_upper": "-1.000000000000",
+                "float": -1.0
+              }
+            ]
+          ],
+          "rule": "replace each nonmodal record by the lexicographically first domain point on the target slice",
+          "result_label": "undefined"
+        },
+        "certificate_contains_exact": true
+      }
+    ]
+  },
+  "real_data": [
+    {
+      "key": "penguins",
+      "label": "Palmer penguins",
+      "source": "Horst, Hill, and Gorman (2020), doi:10.5281/zenodo.3960218",
+      "records": 342,
+      "public_bounds": [
+        150.0,
+        250.0,
+        2500.0,
+        6500.0
+      ],
+      "winsorized_records": 0,
+      "fixed_point_scale": 1000000,
+      "correlation": 0.8712017673060114,
+      "critical_abs_correlation": {
+        "numerator": 21214378153,
+        "denominator": 200000000000,
+        "decimal_lower": "0.106071890765",
+        "decimal_upper": "0.106071890765",
+        "float": 0.106071890765
+      },
+      "base_decision": "significant",
+      "certified_decision_radius": [
+        17,
+        19
+      ],
+      "certified_dti": [
+        16,
+        18
+      ],
+      "interval_width": 2,
+      "box_dti_lower": 16,
+      "taylor_dti_lower": 2,
+      "ptr_score": {
+        "numerator": 16,
+        "denominator": 1,
+        "decimal_lower": "16.000000000000",
+        "decimal_upper": "16.000000000000",
+        "float": 16.0
+      },
+      "ptr_radius": 16,
+      "degeneracy_radius": 320,
+      "linear_witness_radius": 19,
+      "runtime_seconds": 0.050091082986909896
+    },
+    {
+      "key": "auto_mpg",
+      "label": "Auto MPG",
+      "source": "Quinlan (1993), UCI Auto MPG, doi:10.24432/C5859H",
+      "records": 392,
+      "public_bounds": [
+        40.0,
+        250.0,
+        5.0,
+        50.0
+      ],
+      "winsorized_records": 0,
+      "fixed_point_scale": 1000000,
+      "correlation": -0.7784268402596252,
+      "critical_abs_correlation": {
+        "numerator": 49532930971,
+        "denominator": 500000000000,
+        "decimal_lower": "0.099065861942",
+        "decimal_upper": "0.099065861942",
+        "float": 0.099065861942
+      },
+      "base_decision": "significant",
+      "certified_decision_radius": [
+        13,
+        16
+      ],
+      "certified_dti": [
+        12,
+        15
+      ],
+      "interval_width": 3,
+      "box_dti_lower": 12,
+      "taylor_dti_lower": 2,
+      "ptr_score": {
+        "numerator": 12,
+        "denominator": 1,
+        "decimal_lower": "12.000000000000",
+        "decimal_upper": "12.000000000000",
+        "float": 12.0
+      },
+      "ptr_radius": 12,
+      "degeneracy_radius": 370,
+      "linear_witness_radius": 16,
+      "runtime_seconds": 0.040818292007315904
+    },
+    {
+      "key": "wine",
+      "label": "Wine quality",
+      "source": "Cortez et al. (2009), UCI Wine Quality, doi:10.24432/C56S3T",
+      "records": 1599,
+      "public_bounds": [
+        8.0,
+        15.0,
+        0.0,
+        10.0
+      ],
+      "winsorized_records": 0,
+      "fixed_point_scale": 1000000,
+      "correlation": 0.476166299400371,
+      "critical_abs_correlation": {
+        "numerator": 12255821279,
+        "denominator": 250000000000,
+        "decimal_lower": "0.049023285116",
+        "decimal_upper": "0.049023285116",
+        "float": 0.049023285116
+      },
+      "base_decision": "significant",
+      "certified_decision_radius": [
+        17,
+        19
+      ],
+      "certified_dti": [
+        16,
+        18
+      ],
+      "interval_width": 2,
+      "box_dti_lower": 16,
+      "taylor_dti_lower": 2,
+      "ptr_score": {
+        "numerator": 16,
+        "denominator": 1,
+        "decimal_lower": "16.000000000000",
+        "decimal_upper": "16.000000000000",
+        "float": 16.0
+      },
+      "ptr_radius": 16,
+      "degeneracy_radius": 918,
+      "linear_witness_radius": 19,
+      "runtime_seconds": 0.15080929201212712
+    },
+    {
+      "key": "concrete_slump",
+      "label": "Concrete slump",
+      "source": "Yeh (2007), UCI Concrete Slump Test, doi:10.24432/C5FG7D",
+      "records": 103,
+      "public_bounds": [
+        100.0,
+        300.0,
+        0.0,
+        35.0
+      ],
+      "winsorized_records": 0,
+      "fixed_point_scale": 1000000,
+      "correlation": 0.4665683219688789,
+      "critical_abs_correlation": {
+        "numerator": 193652098207,
+        "denominator": 1000000000000,
+        "decimal_lower": "0.193652098207",
+        "decimal_upper": "0.193652098207",
+        "float": 0.193652098207
+      },
+      "base_decision": "significant",
+      "certified_decision_radius": [
+        2,
+        2
+      ],
+      "certified_dti": [
+        1,
+        1
+      ],
+      "interval_width": 0,
+      "box_dti_lower": 1,
+      "taylor_dti_lower": 0,
+      "ptr_score": {
+        "numerator": 1,
+        "denominator": 1,
+        "decimal_lower": "1.000000000000",
+        "decimal_upper": "1.000000000000",
+        "float": 1.0
+      },
+      "ptr_radius": 1,
+      "degeneracy_radius": 92,
+      "linear_witness_radius": 2,
+      "runtime_seconds": 0.010552124993409961
+    },
+    {
+      "key": "nhanes",
+      "label": "NHANES adults",
+      "source": "CDC/NCHS NHANES 2017-2018 body measures and blood pressure",
+      "records": 4935,
+      "public_bounds": [
+        10.0,
+        80.0,
+        70.0,
+        240.0
+      ],
+      "winsorized_records": 1,
+      "fixed_point_scale": 1000000,
+      "correlation": 0.13268352082070214,
+      "critical_abs_correlation": {
+        "numerator": 5580331319,
+        "denominator": 200000000000,
+        "decimal_lower": "0.027901656595",
+        "decimal_upper": "0.027901656595",
+        "float": 0.027901656595
+      },
+      "base_decision": "significant",
+      "certified_decision_radius": [
+        9,
+        19
+      ],
+      "certified_dti": [
+        8,
+        18
+      ],
+      "interval_width": 10,
+      "box_dti_lower": 8,
+      "taylor_dti_lower": 2,
+      "ptr_score": {
+        "numerator": 8,
+        "denominator": 1,
+        "decimal_lower": "8.000000000000",
+        "decimal_upper": "8.000000000000",
+        "float": 8.0
+      },
+      "ptr_radius": 8,
+      "degeneracy_radius": 4840,
+      "linear_witness_radius": 19,
+      "runtime_seconds": 0.5389856249967124
+    }
+  ],
+  "scaling": [
+    {
+      "records": 100,
+      "correlation": 0.2360660320761888,
+      "threshold": 0.28606603,
+      "certified_dti": [
+        0,
+        0
+      ],
+      "interval_width": 0,
+      "box_dti_lower": 0,
+      "taylor_dti_lower": 0,
+      "ptr_score": 0.0,
+      "runtime_seconds": 0.00973008299479261
+    },
+    {
+      "records": 1000,
+      "correlation": 0.3669507928233549,
+      "threshold": 0.41695079,
+      "certified_dti": [
+        3,
+        5
+      ],
+      "interval_width": 2,
+      "box_dti_lower": 3,
+      "taylor_dti_lower": 1,
+      "ptr_score": 3.0,
+      "runtime_seconds": 0.11835395899834111
+    },
+    {
+      "records": 10000,
+      "correlation": 0.3050608275137709,
+      "threshold": 0.35506083,
+      "certified_dti": [
+        31,
+        47
+      ],
+      "interval_width": 16,
+      "box_dti_lower": 31,
+      "taylor_dti_lower": 15,
+      "ptr_score": 31.0,
+      "runtime_seconds": 1.0853629170160275
+    },
+    {
+      "records": 100000,
+      "correlation": 0.30227536842062885,
+      "threshold": 0.35227537,
+      "certified_dti": [
+        317,
+        492
+      ],
+      "interval_width": 175,
+      "box_dti_lower": 317,
+      "taylor_dti_lower": 156,
+      "ptr_score": 317.0,
+      "runtime_seconds": 12.31974549998995
+    }
+  ],
+  "ptr_release_grid": [
+    {
+      "dataset": "penguins",
+      "epsilon": 0.25,
+      "delta": 1e-06,
+      "release_probability": 2.729907501657213e-05
+    },
+    {
+      "dataset": "penguins",
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "release_probability": 0.001490478993520865
+    },
+    {
+      "dataset": "penguins",
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "release_probability": 0.9437324126403704
+    },
+    {
+      "dataset": "penguins",
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "release_probability": 0.9999999936679173
+    },
+    {
+      "dataset": "penguins",
+      "epsilon": 4.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    },
+    {
+      "dataset": "penguins",
+      "epsilon": 8.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 0.25,
+      "delta": 1e-06,
+      "release_probability": 1.004276846159384e-05
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "release_probability": 0.00020171439674636767
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "release_probability": 0.081377395709502
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "release_probability": 0.9999811243272786
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 4.0,
+      "delta": 1e-06,
+      "release_probability": 0.9999999999999993
+    },
+    {
+      "dataset": "auto_mpg",
+      "epsilon": 8.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 0.25,
+      "delta": 1e-06,
+      "release_probability": 2.729907501657213e-05
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "release_probability": 0.001490478993520865
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "release_probability": 0.9437324126403704
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "release_probability": 0.9999999936679173
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 4.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    },
+    {
+      "dataset": "wine",
+      "epsilon": 8.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 0.25,
+      "delta": 1e-06,
+      "release_probability": 6.42012708343871e-07
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "release_probability": 8.243606353500645e-07
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "release_probability": 1.3591409142295233e-06
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "release_probability": 3.694528049465327e-06
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 4.0,
+      "delta": 1e-06,
+      "release_probability": 2.729907501657213e-05
+    },
+    {
+      "dataset": "concrete_slump",
+      "epsilon": 8.0,
+      "delta": 1e-06,
+      "release_probability": 0.001490478993520865
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 0.25,
+      "delta": 1e-06,
+      "release_probability": 3.694528049465327e-06
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "release_probability": 2.729907501657213e-05
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "release_probability": 0.001490478993520865
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "release_probability": 0.9437324126403704
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 4.0,
+      "delta": 1e-06,
+      "release_probability": 0.9999999936679173
+    },
+    {
+      "dataset": "nhanes",
+      "epsilon": 8.0,
+      "delta": 1e-06,
+      "release_probability": 1.0
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

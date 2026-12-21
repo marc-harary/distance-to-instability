@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "seed": 20261121,
+  "method": "independent SciPy differential evolution on every removal and response vertex",
+  "optimizations": 120,
+  "exact_endpoint_approximations": {
+    "intercept": [
+      -0.60905604446287,
+      0.6358731674265218
+    ],
+    "slope": [
+      -0.5494334377738355,
+      1.362583837406014
+    ]
+  },
+  "numerical_endpoints": {
+    "intercept": [
+      -0.6090560444627131,
+      0.6358731674264952
+    ],
+    "slope": [
+      -0.5494334377737878,
+      1.3625838374059165
+    ]
+  },
+  "absolute_errors": {
+    "intercept": [
+      1.5687451337953462e-13,
+      2.653433028854124e-14
+    ],
+    "slope": [
+      4.7628567756419216e-14,
+      9.747758156208874e-14
+    ]
+  },
+  "maximum_absolute_error": 1.5687451337953462e-13
+}

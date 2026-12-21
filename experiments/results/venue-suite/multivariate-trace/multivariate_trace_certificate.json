@@ -1,0 +1,2539 @@
+{
+  "schema_version": 1,
+  "seed": 20261151,
+  "status": "exact rational projected-convex certificate for two-dimensional total scatter",
+  "domain": "continuous box [-1,1]^2",
+  "feature_map": "psi(z)=(z_1,z_2,z_1^2+z_2^2)",
+  "summary": {
+    "datasets": 10,
+    "radius_cases": 30,
+    "containment_checks": 30,
+    "exact_lower_endpoint_checks": 30,
+    "tight_upper_fraction": 0.1,
+    "median_upper_gap": 0.045,
+    "maximum_upper_gap": 0.19428571428571428,
+    "active_set_systems": 1543558
+  },
+  "cases": [
+    {
+      "n": 6,
+      "q": 1,
+      "records": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "retained_states": 6,
+      "unique_projected_states": 6,
+      "projected_facets": 7,
+      "actual": {
+        "minimum": "28/5",
+        "maximum": "125/12",
+        "minimum_removed": [
+          1
+        ],
+        "minimum_added_location": [
+          "3/10",
+          "-3/10"
+        ],
+        "maximum_removed": [
+          2
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "28/5",
+        "maximum": "21/2",
+        "maximum_projected_state": [
+          "1/2",
+          "-1/2",
+          "17/2"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 1447,
+        "feasible_candidates": 67
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/12",
+      "upper_gap_float": 0.08333333333333333,
+      "actual_maximum_float": 10.416666666666666,
+      "convex_maximum_float": 10.5,
+      "dataset_id": 0
+    },
+    {
+      "n": 6,
+      "q": 2,
+      "records": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "retained_states": 15,
+      "unique_projected_states": 14,
+      "projected_facets": 15,
+      "actual": {
+        "minimum": "23/8",
+        "maximum": "12",
+        "minimum_removed": [
+          0,
+          1
+        ],
+        "minimum_added_location": [
+          "5/8",
+          "-1/8"
+        ],
+        "maximum_removed": [
+          2,
+          5
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "23/8",
+        "maximum": "12",
+        "maximum_projected_state": [
+          "0",
+          "0",
+          "8"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 8439,
+        "feasible_candidates": 92
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "0",
+      "upper_gap_float": 0.0,
+      "actual_maximum_float": 12.0,
+      "convex_maximum_float": 12.0,
+      "dataset_id": 0
+    },
+    {
+      "n": 6,
+      "q": 3,
+      "records": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "retained_states": 20,
+      "unique_projected_states": 18,
+      "projected_facets": 16,
+      "actual": {
+        "minimum": "1",
+        "maximum": "12",
+        "minimum_removed": [
+          0,
+          1,
+          4
+        ],
+        "minimum_added_location": [
+          "1/2",
+          "-1/2"
+        ],
+        "maximum_removed": [
+          0,
+          2,
+          5
+        ],
+        "maximum_corner_counts": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "1",
+        "maximum": "12",
+        "maximum_projected_state": [
+          "-1",
+          "-1",
+          "6"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 9934,
+        "feasible_candidates": 72
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "0",
+      "upper_gap_float": 0.0,
+      "actual_maximum_float": 12.0,
+      "convex_maximum_float": 12.0,
+      "dataset_id": 0
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "2/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "3/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 7,
+      "projected_facets": 10,
+      "actual": {
+        "minimum": "726/175",
+        "maximum": "323/40",
+        "minimum_removed": [
+          0
+        ],
+        "minimum_added_location": [
+          "13/35",
+          "-6/35"
+        ],
+        "maximum_removed": [
+          1
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "726/175",
+        "maximum": "3231/400",
+        "maximum_projected_state": [
+          "17/10",
+          "-19/10",
+          "156/25"
+        ],
+        "maximum_regions": [
+          1,
+          -1
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 3169,
+        "feasible_candidates": 115
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/400",
+      "upper_gap_float": 0.0025,
+      "actual_maximum_float": 8.075,
+      "convex_maximum_float": 8.0775,
+      "dataset_id": 1
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "2/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "3/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 22,
+      "projected_facets": 23,
+      "actual": {
+        "minimum": "449/150",
+        "maximum": "1967/200",
+        "minimum_removed": [
+          0,
+          4
+        ],
+        "minimum_added_location": [
+          "1/2",
+          "-1/15"
+        ],
+        "maximum_removed": [
+          1,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "449/150",
+        "maximum": "6148/625",
+        "maximum_projected_state": [
+          "238/125",
+          "-62/25",
+          "3666/625"
+        ],
+        "maximum_regions": [
+          0,
+          -1
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 25607,
+        "feasible_candidates": 260
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "9/5000",
+      "upper_gap_float": 0.0018,
+      "actual_maximum_float": 9.835,
+      "convex_maximum_float": 9.8368,
+      "dataset_id": 1
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "2/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "-1/5",
+          "3/5"
+        ],
+        [
+          "1",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 41,
+      "projected_facets": 35,
+      "actual": {
+        "minimum": "234/125",
+        "maximum": "563/50",
+        "minimum_removed": [
+          0,
+          4,
+          6
+        ],
+        "minimum_added_location": [
+          "16/25",
+          "-1/5"
+        ],
+        "maximum_removed": [
+          1,
+          5,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          2,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "234/125",
+        "maximum": "284/25",
+        "maximum_projected_state": [
+          "7/5",
+          "-11/5",
+          "134/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 80519,
+        "feasible_candidates": 351
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/10",
+      "upper_gap_float": 0.1,
+      "actual_maximum_float": 11.26,
+      "convex_maximum_float": 11.36,
+      "dataset_id": 1
+    },
+    {
+      "n": 6,
+      "q": 1,
+      "records": [
+        [
+          "2/5",
+          "-1"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "-2/5",
+          "1"
+        ],
+        [
+          "-3/5",
+          "-1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "retained_states": 6,
+      "unique_projected_states": 6,
+      "projected_facets": 8,
+      "actual": {
+        "minimum": "566/125",
+        "maximum": "644/75",
+        "minimum_removed": [
+          5
+        ],
+        "minimum_added_location": [
+          "1/5",
+          "-7/25"
+        ],
+        "maximum_removed": [
+          3
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "566/125",
+        "maximum": "218/25",
+        "maximum_projected_state": [
+          "3/5",
+          "-1/5",
+          "168/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 1922,
+        "feasible_candidates": 102
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "2/15",
+      "upper_gap_float": 0.13333333333333333,
+      "actual_maximum_float": 8.586666666666666,
+      "convex_maximum_float": 8.72,
+      "dataset_id": 2
+    },
+    {
+      "n": 6,
+      "q": 2,
+      "records": [
+        [
+          "2/5",
+          "-1"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "-2/5",
+          "1"
+        ],
+        [
+          "-3/5",
+          "-1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "retained_states": 15,
+      "unique_projected_states": 15,
+      "projected_facets": 20,
+      "actual": {
+        "minimum": "203/100",
+        "maximum": "724/75",
+        "minimum_removed": [
+          2,
+          5
+        ],
+        "minimum_added_location": [
+          "7/20",
+          "-3/5"
+        ],
+        "maximum_removed": [
+          3,
+          4
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "203/100",
+        "maximum": "242/25",
+        "maximum_projected_state": [
+          "-2/5",
+          "0",
+          "142/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 17684,
+        "feasible_candidates": 146
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "2/75",
+      "upper_gap_float": 0.02666666666666667,
+      "actual_maximum_float": 9.653333333333334,
+      "convex_maximum_float": 9.68,
+      "dataset_id": 2
+    },
+    {
+      "n": 6,
+      "q": 3,
+      "records": [
+        [
+          "2/5",
+          "-1"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "-2/5",
+          "1"
+        ],
+        [
+          "-3/5",
+          "-1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "retained_states": 20,
+      "unique_projected_states": 20,
+      "projected_facets": 24,
+      "actual": {
+        "minimum": "46/75",
+        "maximum": "1577/150",
+        "minimum_removed": [
+          2,
+          3,
+          5
+        ],
+        "minimum_added_location": [
+          "2/3",
+          "-11/15"
+        ],
+        "maximum_removed": [
+          0,
+          3,
+          4
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "46/75",
+        "maximum": "263/25",
+        "maximum_projected_state": [
+          "-4/5",
+          "1",
+          "113/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 28698,
+        "feasible_candidates": 168
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/150",
+      "upper_gap_float": 0.006666666666666667,
+      "actual_maximum_float": 10.513333333333334,
+      "convex_maximum_float": 10.52,
+      "dataset_id": 2
+    },
+    {
+      "n": 7,
+      "q": 1,
+      "records": [
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-1/5"
+        ],
+        [
+          "3/5",
+          "2/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "0",
+          "2/5"
+        ]
+      ],
+      "retained_states": 7,
+      "unique_projected_states": 7,
+      "projected_facets": 10,
+      "actual": {
+        "minimum": "173/75",
+        "maximum": "972/175",
+        "minimum_removed": [
+          0
+        ],
+        "minimum_added_location": [
+          "7/30",
+          "1/30"
+        ],
+        "maximum_removed": [
+          3
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "173/75",
+        "maximum": "976/175",
+        "maximum_projected_state": [
+          "7/5",
+          "-3/5",
+          "18/5"
+        ],
+        "maximum_regions": [
+          1,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 3169,
+        "feasible_candidates": 78
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "4/175",
+      "upper_gap_float": 0.022857142857142857,
+      "actual_maximum_float": 5.554285714285714,
+      "convex_maximum_float": 5.577142857142857,
+      "dataset_id": 3
+    },
+    {
+      "n": 7,
+      "q": 2,
+      "records": [
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-1/5"
+        ],
+        [
+          "3/5",
+          "2/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "0",
+          "2/5"
+        ]
+      ],
+      "retained_states": 21,
+      "unique_projected_states": 21,
+      "projected_facets": 26,
+      "actual": {
+        "minimum": "184/125",
+        "maximum": "1268/175",
+        "minimum_removed": [
+          0,
+          1
+        ],
+        "minimum_added_location": [
+          "2/5",
+          "1/25"
+        ],
+        "maximum_removed": [
+          3,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "184/125",
+        "maximum": "186/25",
+        "maximum_projected_state": [
+          "7/5",
+          "-1",
+          "86/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 35609,
+        "feasible_candidates": 305
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "34/175",
+      "upper_gap_float": 0.19428571428571428,
+      "actual_maximum_float": 7.2457142857142856,
+      "convex_maximum_float": 7.44,
+      "dataset_id": 3
+    },
+    {
+      "n": 7,
+      "q": 3,
+      "records": [
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-1/5"
+        ],
+        [
+          "3/5",
+          "2/5"
+        ],
+        [
+          "3/5",
+          "-2/5"
+        ],
+        [
+          "0",
+          "2/5"
+        ]
+      ],
+      "retained_states": 35,
+      "unique_projected_states": 35,
+      "projected_facets": 34,
+      "actual": {
+        "minimum": "19/20",
+        "maximum": "1564/175",
+        "minimum_removed": [
+          0,
+          1,
+          3
+        ],
+        "minimum_added_location": [
+          "11/20",
+          "1/10"
+        ],
+        "maximum_removed": [
+          1,
+          3,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          2,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "19/20",
+        "maximum": "227/25",
+        "maximum_projected_state": [
+          "2",
+          "-1",
+          "77/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 74293,
+        "feasible_candidates": 286
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/7",
+      "upper_gap_float": 0.14285714285714285,
+      "actual_maximum_float": 8.937142857142858,
+      "convex_maximum_float": 9.08,
+      "dataset_id": 3
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-4/5",
+          "1/5"
+        ],
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "-3/5",
+          "-3/5"
+        ],
+        [
+          "-1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-2/5"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1/5",
+          "-4/5"
+        ],
+        [
+          "2/5",
+          "-1"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "506/175",
+        "maximum": "283/40",
+        "minimum_removed": [
+          4
+        ],
+        "minimum_added_location": [
+          "-8/35",
+          "-19/35"
+        ],
+        "maximum_removed": [
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "506/175",
+        "maximum": "177/25",
+        "maximum_projected_state": [
+          "-4/5",
+          "-17/5",
+          "29/5"
+        ],
+        "maximum_regions": [
+          0,
+          -1
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 4872,
+        "feasible_candidates": 83
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/200",
+      "upper_gap_float": 0.005,
+      "actual_maximum_float": 7.075,
+      "convex_maximum_float": 7.08,
+      "dataset_id": 4
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-4/5",
+          "1/5"
+        ],
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "-3/5",
+          "-3/5"
+        ],
+        [
+          "-1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-2/5"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1/5",
+          "-4/5"
+        ],
+        [
+          "2/5",
+          "-1"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 32,
+      "actual": {
+        "minimum": "28/15",
+        "maximum": "1871/200",
+        "minimum_removed": [
+          0,
+          4
+        ],
+        "minimum_added_location": [
+          "-2/15",
+          "-2/3"
+        ],
+        "maximum_removed": [
+          3,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "28/15",
+        "maximum": "47/5",
+        "maximum_projected_state": [
+          "-3/5",
+          "-18/5",
+          "143/25"
+        ],
+        "maximum_regions": [
+          0,
+          -1
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 62822,
+        "feasible_candidates": 354
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "9/200",
+      "upper_gap_float": 0.045,
+      "actual_maximum_float": 9.355,
+      "convex_maximum_float": 9.4,
+      "dataset_id": 4
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-4/5",
+          "1/5"
+        ],
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "-3/5",
+          "-3/5"
+        ],
+        [
+          "-1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-2/5"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1/5",
+          "-4/5"
+        ],
+        [
+          "2/5",
+          "-1"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 44,
+      "actual": {
+        "minimum": "24/25",
+        "maximum": "272/25",
+        "minimum_removed": [
+          0,
+          3,
+          4
+        ],
+        "minimum_added_location": [
+          "-3/25",
+          "-21/25"
+        ],
+        "maximum_removed": [
+          0,
+          3,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          2,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "24/25",
+        "maximum": "2201/200",
+        "maximum_projected_state": [
+          "1/20",
+          "-16/5",
+          "501/100"
+        ],
+        "maximum_regions": [
+          0,
+          -1
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 152888,
+        "feasible_candidates": 675
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/8",
+      "upper_gap_float": 0.125,
+      "actual_maximum_float": 10.88,
+      "convex_maximum_float": 11.005,
+      "dataset_id": 4
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "-2/5",
+          "0"
+        ],
+        [
+          "-1",
+          "4/5"
+        ],
+        [
+          "2/5",
+          "0"
+        ],
+        [
+          "-2/5",
+          "2/5"
+        ],
+        [
+          "1",
+          "4/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "568/175",
+        "maximum": "151/20",
+        "minimum_removed": [
+          7
+        ],
+        "minimum_added_location": [
+          "-11/35",
+          "-2/35"
+        ],
+        "maximum_removed": [
+          1
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "568/175",
+        "maximum": "1519/200",
+        "maximum_projected_state": [
+          "-6/5",
+          "2/5",
+          "28/5"
+        ],
+        "maximum_regions": [
+          -1,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 4872,
+        "feasible_candidates": 121
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "9/200",
+      "upper_gap_float": 0.045,
+      "actual_maximum_float": 7.55,
+      "convex_maximum_float": 7.595,
+      "dataset_id": 5
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "-2/5",
+          "0"
+        ],
+        [
+          "-1",
+          "4/5"
+        ],
+        [
+          "2/5",
+          "0"
+        ],
+        [
+          "-2/5",
+          "2/5"
+        ],
+        [
+          "1",
+          "4/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 32,
+      "actual": {
+        "minimum": "46/25",
+        "maximum": "47/5",
+        "minimum_removed": [
+          4,
+          7
+        ],
+        "minimum_added_location": [
+          "-1/5",
+          "-1/5"
+        ],
+        "maximum_removed": [
+          1,
+          5
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "46/25",
+        "maximum": "236/25",
+        "maximum_projected_state": [
+          "-8/5",
+          "2/5",
+          "136/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 62822,
+        "feasible_candidates": 376
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/25",
+      "upper_gap_float": 0.04,
+      "actual_maximum_float": 9.4,
+      "convex_maximum_float": 9.44,
+      "dataset_id": 5
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-3/5",
+          "-4/5"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "-2/5",
+          "0"
+        ],
+        [
+          "-1",
+          "4/5"
+        ],
+        [
+          "2/5",
+          "0"
+        ],
+        [
+          "-2/5",
+          "2/5"
+        ],
+        [
+          "1",
+          "4/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 42,
+      "actual": {
+        "minimum": "152/125",
+        "maximum": "1123/100",
+        "minimum_removed": [
+          0,
+          4,
+          7
+        ],
+        "minimum_added_location": [
+          "-3/25",
+          "-2/25"
+        ],
+        "maximum_removed": [
+          1,
+          3,
+          5
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "152/125",
+        "maximum": "282/25",
+        "maximum_projected_state": [
+          "-6/5",
+          "2/5",
+          "132/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 134097,
+        "feasible_candidates": 355
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/20",
+      "upper_gap_float": 0.05,
+      "actual_maximum_float": 11.23,
+      "convex_maximum_float": 11.28,
+      "dataset_id": 5
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "0"
+        ],
+        [
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "0",
+          "1/5"
+        ],
+        [
+          "0",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "1",
+          "2/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "576/175",
+        "maximum": "283/40",
+        "minimum_removed": [
+          0
+        ],
+        "minimum_added_location": [
+          "9/35",
+          "1/35"
+        ],
+        "maximum_removed": [
+          1
+        ],
+        "maximum_corner_counts": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "576/175",
+        "maximum": "177/25",
+        "maximum_projected_state": [
+          "4/5",
+          "3/5",
+          "127/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 4872,
+        "feasible_candidates": 164
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/200",
+      "upper_gap_float": 0.005,
+      "actual_maximum_float": 7.075,
+      "convex_maximum_float": 7.08,
+      "dataset_id": 6
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "0"
+        ],
+        [
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "0",
+          "1/5"
+        ],
+        [
+          "0",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "1",
+          "2/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 32,
+      "actual": {
+        "minimum": "136/75",
+        "maximum": "1787/200",
+        "minimum_removed": [
+          0,
+          6
+        ],
+        "minimum_added_location": [
+          "1/3",
+          "1/5"
+        ],
+        "maximum_removed": [
+          2,
+          4
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "136/75",
+        "maximum": "226/25",
+        "maximum_projected_state": [
+          "1",
+          "3/5",
+          "126/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 62822,
+        "feasible_candidates": 384
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "21/200",
+      "upper_gap_float": 0.105,
+      "actual_maximum_float": 8.935,
+      "convex_maximum_float": 9.04,
+      "dataset_id": 6
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "0"
+        ],
+        [
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1",
+          "-1/5"
+        ],
+        [
+          "0",
+          "1/5"
+        ],
+        [
+          "0",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "-1"
+        ],
+        [
+          "1",
+          "2/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 44,
+      "actual": {
+        "minimum": "136/125",
+        "maximum": "1091/100",
+        "minimum_removed": [
+          0,
+          3,
+          6
+        ],
+        "minimum_added_location": [
+          "1/5",
+          "7/25"
+        ],
+        "maximum_removed": [
+          1,
+          2,
+          4
+        ],
+        "maximum_corner_counts": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "136/125",
+        "maximum": "274/25",
+        "maximum_projected_state": [
+          "4/5",
+          "2/5",
+          "124/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 152888,
+        "feasible_candidates": 409
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/20",
+      "upper_gap_float": 0.05,
+      "actual_maximum_float": 10.91,
+      "convex_maximum_float": 10.96,
+      "dataset_id": 6
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "0",
+          "2/5"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "4/5",
+          "-1/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "-1/5",
+          "4/5"
+        ],
+        [
+          "-4/5",
+          "3/5"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "566/175",
+        "maximum": "1311/200",
+        "minimum_removed": [
+          2
+        ],
+        "minimum_added_location": [
+          "-12/35",
+          "-2/35"
+        ],
+        "maximum_removed": [
+          0
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "566/175",
+        "maximum": "1311/200",
+        "maximum_projected_state": [
+          "-8/5",
+          "-1",
+          "23/5"
+        ],
+        "maximum_regions": [
+          -1,
+          -1
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 4872,
+        "feasible_candidates": 139
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "0",
+      "upper_gap_float": 0.0,
+      "actual_maximum_float": 6.555,
+      "convex_maximum_float": 6.555,
+      "dataset_id": 7
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "0",
+          "2/5"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "4/5",
+          "-1/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "-1/5",
+          "4/5"
+        ],
+        [
+          "-4/5",
+          "3/5"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 32,
+      "actual": {
+        "minimum": "353/150",
+        "maximum": "1627/200",
+        "minimum_removed": [
+          2,
+          4
+        ],
+        "minimum_added_location": [
+          "-11/30",
+          "-1/5"
+        ],
+        "maximum_removed": [
+          0,
+          7
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "353/150",
+        "maximum": "206/25",
+        "maximum_projected_state": [
+          "-1",
+          "-1",
+          "106/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 62822,
+        "feasible_candidates": 360
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "21/200",
+      "upper_gap_float": 0.105,
+      "actual_maximum_float": 8.135,
+      "convex_maximum_float": 8.24,
+      "dataset_id": 7
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "0",
+          "2/5"
+        ],
+        [
+          "-1/5",
+          "-4/5"
+        ],
+        [
+          "4/5",
+          "-1/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "-1/5",
+          "4/5"
+        ],
+        [
+          "-4/5",
+          "3/5"
+        ],
+        [
+          "-3/5",
+          "0"
+        ],
+        [
+          "-1/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 42,
+      "actual": {
+        "minimum": "34/25",
+        "maximum": "979/100",
+        "minimum_removed": [
+          2,
+          4,
+          5
+        ],
+        "minimum_added_location": [
+          "-7/25",
+          "-9/25"
+        ],
+        "maximum_removed": [
+          0,
+          6,
+          7
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "34/25",
+        "maximum": "246/25",
+        "maximum_projected_state": [
+          "-4/5",
+          "-2/5",
+          "96/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 134097,
+        "feasible_candidates": 375
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/20",
+      "upper_gap_float": 0.05,
+      "actual_maximum_float": 9.79,
+      "convex_maximum_float": 9.84,
+      "dataset_id": 7
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-3/5",
+          "1/5"
+        ],
+        [
+          "-1",
+          "-4/5"
+        ],
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "0",
+          "-2/5"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "1/5",
+          "2/5"
+        ],
+        [
+          "-4/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "114/35",
+        "maximum": "823/100",
+        "minimum_removed": [
+          5
+        ],
+        "minimum_added_location": [
+          "-3/5",
+          "-1/7"
+        ],
+        "maximum_removed": [
+          4
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "114/35",
+        "maximum": "206/25",
+        "maximum_projected_state": [
+          "-17/5",
+          "-9/5",
+          "176/25"
+        ],
+        "maximum_regions": [
+          -1,
+          -1
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 4872,
+        "feasible_candidates": 89
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/100",
+      "upper_gap_float": 0.01,
+      "actual_maximum_float": 8.23,
+      "convex_maximum_float": 8.24,
+      "dataset_id": 8
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-3/5",
+          "1/5"
+        ],
+        [
+          "-1",
+          "-4/5"
+        ],
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "0",
+          "-2/5"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "1/5",
+          "2/5"
+        ],
+        [
+          "-4/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 31,
+      "actual": {
+        "minimum": "13/6",
+        "maximum": "1059/100",
+        "minimum_removed": [
+          5,
+          6
+        ],
+        "minimum_added_location": [
+          "-11/15",
+          "-7/30"
+        ],
+        "maximum_removed": [
+          1,
+          4
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "13/6",
+        "maximum": "2119/200",
+        "maximum_projected_state": [
+          "-3",
+          "-9/5",
+          "168/25"
+        ],
+        "maximum_regions": [
+          -1,
+          0
+        ],
+        "maximum_active_constraints": 2,
+        "active_set_systems": 57559,
+        "feasible_candidates": 395
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/200",
+      "upper_gap_float": 0.005,
+      "actual_maximum_float": 10.59,
+      "convex_maximum_float": 10.595,
+      "dataset_id": 8
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-1",
+          "-2/5"
+        ],
+        [
+          "-3/5",
+          "1/5"
+        ],
+        [
+          "-1",
+          "-4/5"
+        ],
+        [
+          "-1",
+          "3/5"
+        ],
+        [
+          "0",
+          "-2/5"
+        ],
+        [
+          "3/5",
+          "-1"
+        ],
+        [
+          "1/5",
+          "2/5"
+        ],
+        [
+          "-4/5",
+          "-3/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 41,
+      "actual": {
+        "minimum": "156/125",
+        "maximum": "2487/200",
+        "minimum_removed": [
+          3,
+          5,
+          6
+        ],
+        "minimum_added_location": [
+          "-17/25",
+          "-2/5"
+        ],
+        "maximum_removed": [
+          1,
+          4,
+          6
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "156/125",
+        "maximum": "2503/200",
+        "maximum_projected_state": [
+          "-16/5",
+          "-11/5",
+          "163/25"
+        ],
+        "maximum_regions": [
+          -1,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 125309,
+        "feasible_candidates": 429
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "2/25",
+      "upper_gap_float": 0.08,
+      "actual_maximum_float": 12.435,
+      "convex_maximum_float": 12.515,
+      "dataset_id": 8
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "records": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "4/5",
+          "2/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "1/5",
+          "1"
+        ],
+        [
+          "-1",
+          "1/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "-2/5",
+          "3/5"
+        ]
+      ],
+      "retained_states": 8,
+      "unique_projected_states": 8,
+      "projected_facets": 12,
+      "actual": {
+        "minimum": "738/175",
+        "maximum": "859/100",
+        "minimum_removed": [
+          3
+        ],
+        "minimum_added_location": [
+          "-2/35",
+          "3/5"
+        ],
+        "maximum_removed": [
+          7
+        ],
+        "maximum_corner_counts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "738/175",
+        "maximum": "1727/200",
+        "maximum_projected_state": [
+          "-2/5",
+          "14/5",
+          "176/25"
+        ],
+        "maximum_regions": [
+          0,
+          1
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 4872,
+        "feasible_candidates": 103
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "9/200",
+      "upper_gap_float": 0.045,
+      "actual_maximum_float": 8.59,
+      "convex_maximum_float": 8.635,
+      "dataset_id": 9
+    },
+    {
+      "n": 8,
+      "q": 2,
+      "records": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "4/5",
+          "2/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "1/5",
+          "1"
+        ],
+        [
+          "-1",
+          "1/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "-2/5",
+          "3/5"
+        ]
+      ],
+      "retained_states": 28,
+      "unique_projected_states": 28,
+      "projected_facets": 32,
+      "actual": {
+        "minimum": "449/150",
+        "maximum": "2063/200",
+        "minimum_removed": [
+          0,
+          3
+        ],
+        "minimum_added_location": [
+          "1/10",
+          "8/15"
+        ],
+        "maximum_removed": [
+          2,
+          7
+        ],
+        "maximum_corner_counts": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "449/150",
+        "maximum": "259/25",
+        "maximum_projected_state": [
+          "-3/5",
+          "2",
+          "159/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 62822,
+        "feasible_candidates": 477
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "9/200",
+      "upper_gap_float": 0.045,
+      "actual_maximum_float": 10.315,
+      "convex_maximum_float": 10.36,
+      "dataset_id": 9
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "records": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "4/5",
+          "2/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ],
+        [
+          "-2/5",
+          "-4/5"
+        ],
+        [
+          "1/5",
+          "1"
+        ],
+        [
+          "-1",
+          "1/5"
+        ],
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "-2/5",
+          "3/5"
+        ]
+      ],
+      "retained_states": 56,
+      "unique_projected_states": 56,
+      "projected_facets": 44,
+      "actual": {
+        "minimum": "176/125",
+        "maximum": "579/50",
+        "minimum_removed": [
+          0,
+          3,
+          5
+        ],
+        "minimum_added_location": [
+          "8/25",
+          "3/5"
+        ],
+        "maximum_removed": [
+          2,
+          6,
+          7
+        ],
+        "maximum_corner_counts": [
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      "convex_certificate": {
+        "minimum": "176/125",
+        "maximum": "292/25",
+        "maximum_projected_state": [
+          "-7/5",
+          "9/5",
+          "142/25"
+        ],
+        "maximum_regions": [
+          0,
+          0
+        ],
+        "maximum_active_constraints": 3,
+        "active_set_systems": 152888,
+        "feasible_candidates": 539
+      },
+      "containment": true,
+      "minimum_is_exact": true,
+      "upper_gap": "1/10",
+      "upper_gap_float": 0.1,
+      "actual_maximum_float": 11.58,
+      "convex_maximum_float": 11.68,
+      "dataset_id": 9
+    }
+  ]
+}

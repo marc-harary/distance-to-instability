@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "seed": 20261203,
+  "guarantee": "exact partition-lattice additive lift and exact finite-alphabet edit-ball reachability",
+  "kernel_families": [
+    "pair",
+    "triple",
+    "quadruple",
+    "mixed"
+  ],
+  "mixed_terms": [
+    {
+      "coefficient": "3/2",
+      "exponents": [
+        1,
+        2
+      ]
+    },
+    {
+      "coefficient": "-2/3",
+      "exponents": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "coefficient": "5/4",
+      "exponents": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "summary": {
+    "identity_checks": 32,
+    "identity_matches": 32,
+    "reachability_checks": 12,
+    "reachability_matches": 12,
+    "largest_n": 1024,
+    "maximum_interaction_order": 4,
+    "required_power_sums": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "identity_validation": [
+    {
+      "family": "pair",
+      "case": 0,
+      "n": 5,
+      "records": [
+        -1,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "direct": "-3/2",
+      "lifted": "-3/2",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 1,
+      "n": 4,
+      "records": [
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "direct": "-3/2",
+      "lifted": "-3/2",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 2,
+      "n": 8,
+      "records": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        0
+      ],
+      "direct": "9",
+      "lifted": "9",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 3,
+      "n": 6,
+      "records": [
+        -1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "direct": "9/2",
+      "lifted": "9/2",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 4,
+      "n": 5,
+      "records": [
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "direct": "3/2",
+      "lifted": "3/2",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 5,
+      "n": 7,
+      "records": [
+        -1,
+        0,
+        -1,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "direct": "-9/2",
+      "lifted": "-9/2",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 6,
+      "n": 6,
+      "records": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "pair",
+      "case": 7,
+      "n": 4,
+      "records": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "direct": "-9/2",
+      "lifted": "-9/2",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 0,
+      "n": 6,
+      "records": [
+        -1,
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "direct": "8/9",
+      "lifted": "8/9",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 1,
+      "n": 6,
+      "records": [
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "direct": "4/3",
+      "lifted": "4/3",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 2,
+      "n": 4,
+      "records": [
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 3,
+      "n": 4,
+      "records": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 4,
+      "n": 5,
+      "records": [
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "direct": "2/9",
+      "lifted": "2/9",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 5,
+      "n": 5,
+      "records": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "direct": "-2/3",
+      "lifted": "-2/3",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 6,
+      "n": 5,
+      "records": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "direct": "-4/3",
+      "lifted": "-4/3",
+      "match": true
+    },
+    {
+      "family": "triple",
+      "case": 7,
+      "n": 5,
+      "records": [
+        1,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "direct": "2/9",
+      "lifted": "2/9",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 0,
+      "n": 5,
+      "records": [
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "direct": "5/4",
+      "lifted": "5/4",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 1,
+      "n": 4,
+      "records": [
+        1,
+        -1,
+        0,
+        -1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 2,
+      "n": 6,
+      "records": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "direct": "5/4",
+      "lifted": "5/4",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 3,
+      "n": 7,
+      "records": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 4,
+      "n": 8,
+      "records": [
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        0,
+        -1
+      ],
+      "direct": "15/4",
+      "lifted": "15/4",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 5,
+      "n": 5,
+      "records": [
+        -1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 6,
+      "n": 4,
+      "records": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "direct": "5/4",
+      "lifted": "5/4",
+      "match": true
+    },
+    {
+      "family": "quadruple",
+      "case": 7,
+      "n": 6,
+      "records": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 0,
+      "n": 5,
+      "records": [
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "direct": "-5/12",
+      "lifted": "-5/12",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 1,
+      "n": 6,
+      "records": [
+        -1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "direct": "47/12",
+      "lifted": "47/12",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 2,
+      "n": 5,
+      "records": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "direct": "91/12",
+      "lifted": "91/12",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 3,
+      "n": 4,
+      "records": [
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "direct": "-31/6",
+      "lifted": "-31/6",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 4,
+      "n": 7,
+      "records": [
+        1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "direct": "47/12",
+      "lifted": "47/12",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 5,
+      "n": 5,
+      "records": [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 6,
+      "n": 6,
+      "records": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "direct": "31/18",
+      "lifted": "31/18",
+      "match": true
+    },
+    {
+      "family": "mixed",
+      "case": 7,
+      "n": 4,
+      "records": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "direct": "0",
+      "lifted": "0",
+      "match": true
+    }
+  ],
+  "reachability_validation": [
+    {
+      "case": 0,
+      "n": 5,
+      "observed": [
+        0,
+        0,
+        1,
+        -1,
+        1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        14
+      ],
+      "match": true
+    },
+    {
+      "case": 1,
+      "n": 6,
+      "observed": [
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 15,
+      "maximum_layer_states": 15,
+      "reachable_values": [
+        1,
+        5,
+        11
+      ],
+      "match": true
+    },
+    {
+      "case": 2,
+      "n": 5,
+      "observed": [
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 20,
+      "maximum_layer_states": 20,
+      "reachable_values": [
+        1,
+        5,
+        10
+      ],
+      "match": true
+    },
+    {
+      "case": 3,
+      "n": 7,
+      "observed": [
+        -1,
+        -1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 4,
+      "n": 6,
+      "observed": [
+        1,
+        1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 5,
+      "n": 6,
+      "observed": [
+        1,
+        0,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 6,
+      "n": 7,
+      "observed": [
+        1,
+        -1,
+        -1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 20,
+      "maximum_layer_states": 20,
+      "reachable_values": [
+        1,
+        7,
+        13
+      ],
+      "match": true
+    },
+    {
+      "case": 7,
+      "n": 6,
+      "observed": [
+        -1,
+        0,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 8,
+      "n": 6,
+      "observed": [
+        -1,
+        0,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 9,
+      "n": 5,
+      "observed": [
+        -1,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 10,
+      "n": 7,
+      "observed": [
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        -1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        16
+      ],
+      "match": true
+    },
+    {
+      "case": 11,
+      "n": 5,
+      "observed": [
+        0,
+        -1,
+        1,
+        0,
+        1
+      ],
+      "maximum_edits": 2,
+      "powers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "terminal_summary_states": 23,
+      "maximum_layer_states": 23,
+      "reachable_values": [
+        1,
+        7,
+        14
+      ],
+      "match": true
+    }
+  ],
+  "scaling": [
+    {
+      "n": 32,
+      "maximum_edits": 3,
+      "seconds": 0.003879208001308143,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "-10003/36",
+      "maximum": "847/6"
+    },
+    {
+      "n": 64,
+      "maximum_edits": 3,
+      "seconds": 0.00583020897465758,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "-1456/3",
+      "maximum": "19481/36"
+    },
+    {
+      "n": 128,
+      "maximum_edits": 3,
+      "seconds": 0.010623708018101752,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "-651/4",
+      "maximum": "36421/18"
+    },
+    {
+      "n": 256,
+      "maximum_edits": 3,
+      "seconds": 0.021360916987759992,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "30968/9",
+      "maximum": "96019/12"
+    },
+    {
+      "n": 512,
+      "maximum_edits": 3,
+      "seconds": 0.05587483401177451,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "266399/12",
+      "maximum": "62909/2"
+    },
+    {
+      "n": 1024,
+      "maximum_edits": 3,
+      "seconds": 0.13663512500352226,
+      "terminal_summary_states": 63,
+      "maximum_layer_states": 63,
+      "reachable_dense_statistic_values": 37,
+      "minimum": "320264/3",
+      "maximum": "501809/4"
+    }
+  ]
+}

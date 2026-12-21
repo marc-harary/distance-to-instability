@@ -1,0 +1,16 @@
+{
+  "epsilon": 2,
+  "delta": 0.0001,
+  "alpha": 0.05,
+  "exact_radii": {
+    "1": 12525,
+    "2": 8896,
+    "3": 1802,
+    "4": 593,
+    "5": 166
+  },
+  "censored": 18,
+  "expected_ptr_answers": 107.02862414128134,
+  "selectively_correct_upper": 122.95057580702438,
+  "coverage_delta_inverse_n_squared": 0.06593245534743107
+}

@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "arithmetic": "fractions.Fraction; every comparison exact",
+  "claim_tested": "the first-order localized candidate set for a nonperfect PCC addition maximum has cardinality at most two",
+  "grid": {
+    "positive_boundary_distances": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1",
+      "5/4",
+      "3/2",
+      "7/4",
+      "2"
+    ],
+    "correlations": [
+      "-7/8",
+      "-3/4",
+      "-5/8",
+      "-1/2",
+      "-3/8",
+      "-1/4",
+      "-1/8",
+      "0",
+      "1/8",
+      "1/4",
+      "3/8",
+      "1/2",
+      "5/8",
+      "3/4",
+      "7/8"
+    ],
+    "cases": 61440
+  },
+  "maximum_compatible_labels": 2,
+  "distinct_compatible_label_sets": 9,
+  "observed_label_sets": [
+    [
+      "B",
+      "R"
+    ],
+    [
+      "B",
+      "T"
+    ],
+    [
+      "L",
+      "R"
+    ],
+    [
+      "LB",
+      "R"
+    ],
+    [
+      "LB",
+      "RT"
+    ],
+    [
+      "LB",
+      "T"
+    ],
+    [
+      "RT",
+      "B"
+    ],
+    [
+      "RT",
+      "L"
+    ],
+    [
+      "T",
+      "L"
+    ]
+  ],
+  "maximizing_examples": [
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-7/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-3/4",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-5/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-1/2",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-3/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-1/4",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "-1/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "0",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "1/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "1/4",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "3/8",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    },
+    {
+      "box_distances": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "rho": "1/2",
+      "labels": [
+        "LB",
+        "RT"
+      ]
+    }
+  ],
+  "all_checks_passed": true
+}

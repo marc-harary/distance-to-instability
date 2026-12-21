@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "guarantee": "strict decisions use complete Arb enclosures; equality or an exhausted precision budget returns an explicit unresolved state",
+  "summary": {
+    "cutoff_cases": 26,
+    "strict_endpoint_comparisons": 52,
+    "certified_crossing_intervals": 26,
+    "real_algebraic_examples": 4,
+    "real_algebraic_examples_certified": 4,
+    "exact_equality_returned_unresolved": true,
+    "maximum_precision_bits": 192
+  },
+  "cutoff_checks": [
+    {
+      "name": "two-sided normal",
+      "parameters": {},
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 5
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 10
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 30
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 1
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 2
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 5
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 10
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 1,
+        "denominator_degrees_of_freedom": 5
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 1,
+        "denominator_degrees_of_freedom": 10
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 5
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 10
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 30
+      },
+      "alpha": "1/20",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "two-sided normal",
+      "parameters": {},
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 5
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 10
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "two-sided Student t",
+      "parameters": {
+        "degrees_of_freedom": 30
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 1
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 2
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 5
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "chi-square upper tail",
+      "parameters": {
+        "degrees_of_freedom": 10
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 1,
+        "denominator_degrees_of_freedom": 5
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 1,
+        "denominator_degrees_of_freedom": 10
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 192
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 5
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 10
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    },
+    {
+      "name": "F upper tail",
+      "parameters": {
+        "numerator_degrees_of_freedom": 2,
+        "denominator_degrees_of_freedom": 30
+      },
+      "alpha": "1/100",
+      "lower_relation": "tail_above_alpha",
+      "upper_relation": "tail_below_alpha",
+      "interval_classification": "crosses_boundary",
+      "comparison_precision_bits": 96
+    }
+  ],
+  "real_algebraic_examples": [
+    {
+      "name": "normal at sqrt(2)",
+      "relation": "tail_above_alpha",
+      "endpoint": {
+        "kind": "real-algebraic",
+        "decimal_interval": "1.414213562373095?",
+        "minimal_polynomial": "x^2 - 2"
+      },
+      "precision_bits": 96
+    },
+    {
+      "name": "Student t(10) at sqrt(5)",
+      "relation": "tail_below_alpha",
+      "endpoint": {
+        "kind": "real-algebraic",
+        "decimal_interval": "2.236067977499790?",
+        "minimal_polynomial": "x^2 - 5"
+      },
+      "precision_bits": 96
+    },
+    {
+      "name": "chi-square(2) at sqrt(2)",
+      "relation": "tail_above_alpha",
+      "endpoint": {
+        "kind": "real-algebraic",
+        "decimal_interval": "1.414213562373095?",
+        "minimal_polynomial": "x^2 - 2"
+      },
+      "precision_bits": 96
+    },
+    {
+      "name": "F(2,10) at sqrt(5)",
+      "relation": "tail_above_alpha",
+      "endpoint": {
+        "kind": "real-algebraic",
+        "decimal_interval": "2.236067977499790?",
+        "minimal_polynomial": "x^2 - 5"
+      },
+      "precision_bits": 96
+    }
+  ],
+  "equality_check": {
+    "relation": "boundary_equal_or_unresolved",
+    "certified": false,
+    "endpoint": {
+      "kind": "rational",
+      "value": "1"
+    },
+    "alpha": "1/2",
+    "attempts": [
+      {
+        "precision_bits": 64,
+        "endpoint_ball": "1.000000000000000000",
+        "tail_ball": "0.5000000000000000000",
+        "tail_lower": "0.500000000000000000",
+        "tail_upper": "0.500000000000000000"
+      },
+      {
+        "precision_bits": 128,
+        "endpoint_ball": "1.00000000000000000000000000000000000000",
+        "tail_ball": "0.500000000000000000000000000000000000000",
+        "tail_lower": "0.50000000000000000000000000000000000000",
+        "tail_upper": "0.50000000000000000000000000000000000000"
+      },
+      {
+        "precision_bits": 256,
+        "endpoint_ball": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_ball": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_lower": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_upper": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "precision_bits": 512,
+        "endpoint_ball": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_ball": "0.50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_lower": "0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tail_upper": "0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  }
+}

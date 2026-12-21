@@ -1,0 +1,83 @@
+{
+  "claim_id": "GWAS-RECON-01",
+  "committed_pipeline": {
+    "rs219746": {
+      "correlation": -0.4899905734441772,
+      "n": 89,
+      "p": 1.0954428544320884e-06
+    },
+    "rs2222162": {
+      "correlation": 0.5706409563517131,
+      "n": 89,
+      "p": 5.27259602755809e-09
+    }
+  },
+  "conclusion": "Current raw PLINK qassoc, independent Pearson/OLS, and the committed pipeline agree. Regression signs may reverse with allele orientation. The legacy adjusted-file example is not used.",
+  "independent_pearson_ols": {
+    "rs219746": {
+      "correlation": -0.489990573444176,
+      "dosage_allele_code": 2,
+      "n": 89,
+      "ols_slope": -1.518688573097961,
+      "p": 1.0954428544321595e-06,
+      "t": -5.242838613015435
+    },
+    "rs2222162": {
+      "correlation": 0.5706409563517142,
+      "dosage_allele_code": 2,
+      "n": 89,
+      "ols_slope": 1.7291278533745251,
+      "p": 5.2725960275576906e-09,
+      "t": 6.4814742308111954
+    }
+  },
+  "legacy_tutorial_adjusted_file": {
+    "explanation": "The official PLINK 1.07 changelog records: Fixed bug in --adjust with quantitative trait --assoc.",
+    "file": "quant1.qassoc.adjust",
+    "reported_unadjusted_p": {
+      "rs219746": 1.581e-07,
+      "rs2222162": 9.083e-11
+    }
+  },
+  "plink": {
+    "binary_sha256": "13a7fc9b908d0feb968d0835108b7fa5416fe27f44cad9bb7a0887676a644c40",
+    "command": "plink --file hapmap1 --assoc --adjust --pheno qt.phe --out quant1",
+    "qassoc_adjusted_sha256": "4c8196f65bff9a77f2a137a64608945adee13934d36b84b7a592f1acb342c1c8",
+    "qassoc_sha256": "c725871904b6c858f8f0ff12605b6b4ff5e4a4a401c9a70458196949d28c0fb6",
+    "variants": {
+      "rs219746": {
+        "beta": 1.519,
+        "n": 89,
+        "p": 1.095e-06,
+        "r_squared": 0.2401,
+        "standard_error": 0.2897,
+        "t": 5.243
+      },
+      "rs2222162": {
+        "beta": -1.729,
+        "n": 89,
+        "p": 5.273e-09,
+        "r_squared": 0.3256,
+        "standard_error": 0.2668,
+        "t": -6.481
+      }
+    },
+    "version": "PLINK v1.9.0 64-bit (27 Sep 2026)"
+  },
+  "reconciled_on": "2026-11-18",
+  "schema_version": 1,
+  "source": {
+    "archive_sha256": "ece80a18bb9418318dc41e6e2afbf80fc386bbb51809c75f35f1238385b84c70",
+    "archive_url": "https://web.archive.org/web/20220408071012id_/https://zzz.bwh.harvard.edu/plink/hapmap1.zip",
+    "extracted_sha256": {
+      "hapmap1.map": "440cb432168a87b99735eebbee4d758579304e41f123cc1a1c668db75236c6c4",
+      "hapmap1.ped": "fa46e439946f330790298636f1e89d68932d65453f60564663dc59a258de5d5d",
+      "pop.phe": "59f1cd6480b9e63b88f8ce2439b795ecf955e06233491444f13da96e3284c268",
+      "qt.phe": "ac89a91a2e32197e0a5ce75e0dc21db594a9c023d95538c3c168aa413e3c5288"
+    },
+    "legacy_changelog_url": "https://zzz.nyspi.org/plink/changelog.shtml",
+    "source_access_date": "2026-11-18",
+    "tutorial_url": "https://zzz.bwh.harvard.edu/plink/dist/plink-doc-1.07.pdf"
+  },
+  "status": "resolved"
+}

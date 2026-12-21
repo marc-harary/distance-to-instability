@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this paper, formalization, or reproducibility package, please cite it. Correspondence: hararymarc2@gmail.com."
+title: "Computing Distance to Instability from Additive Summaries"
+type: article
+authors:
+  - family-names: Harary
+    given-names: Marc
+    email: "mharary2@illinois.edu"
+    affiliation: "Department of Computer Science, University of Illinois Urbana-Champaign"
+contact:
+  - family-names: Harary
+    given-names: Marc
+    email: "hararymarc2@gmail.com"
+version: 0.4.0
+repository-code: "https://github.com/marc-harary/distance-to-instability"
+url: "https://github.com/marc-harary/distance-to-instability"

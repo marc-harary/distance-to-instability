@@ -1,0 +1,33 @@
+{
+  "n": 479035,
+  "threshold": 5e-08,
+  "first_reversal": 1272,
+  "distance_to_instability": 1271,
+  "removed": "TT, type 2 diabetes",
+  "added": "CC, type 2 diabetes",
+  "endpoints": [
+    {
+      "replacements": 0,
+      "r": 0.041226425456449944,
+      "p": 3.1635676782515136e-179
+    },
+    {
+      "replacements": 1271,
+      "r": 0.007891099653036202,
+      "p": 4.716320692610109e-08,
+      "two_sided_p_bounds": [
+        4.6963399698902085e-08,
+        4.878172596662285e-08
+      ]
+    },
+    {
+      "replacements": 1272,
+      "r": 0.007864727020404116,
+      "p": 5.226348228496614e-08,
+      "two_sided_p_bounds": [
+        5.204085381769643e-08,
+        5.406754768742105e-08
+      ]
+    }
+  ]
+}

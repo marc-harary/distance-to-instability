@@ -1,0 +1,412 @@
+{
+  "schema_version": 2,
+  "purpose": "Auditable mapping from monograph and short-paper results to Lean declarations and paper-only proofs",
+  "root_module": "formalization/DistanceToInstability.lean",
+  "default_manuscript": "monograph",
+  "manuscripts": {
+    "monograph": "paper/distance_to_instability.tex",
+    "short-paper": "paper/short_theory_paper.tex"
+  },
+  "verification_guides": {
+    "short-paper": "formalization/SHORT_PAPER.md"
+  },
+  "results": [
+    {
+      "id": "FORMAL-RAW-MOMENTS",
+      "paper_locator": "lem:merge",
+      "title": "Raw-moment and PCC merge identities",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/Basic.lean"],
+      "declarations": ["qx_add", "qy_add", "qxy_add"]
+    },
+    {
+      "id": "FORMAL-TRACE-SCATTER",
+      "paper_locator": "cor:traceglobalcertificate",
+      "title": "Multivariate trace-scatter merge and exact lower construction",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/Scatter.lean"],
+      "declarations": ["traceScatter_add", "traceScatter_add_atomicBatch_at_mean"]
+    },
+    {
+      "id": "FORMAL-ATTAINABILITY",
+      "paper_locator": "eq:reachablestateprofile",
+      "title": "Radius-ball and attainable-set nesting",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/Attainability.lean"],
+      "declarations": ["editBall_mono", "attainable_mono"]
+    },
+    {
+      "id": "FORMAL-PCC-DERIVATIVES",
+      "paper_locator": "eq:xderivative,eq:yderivative",
+      "title": "PCC slice derivatives and stationarity",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/FirstOrder.lean"],
+      "declarations": ["hasDerivAt_xSlice", "hasDerivAt_ySlice"]
+    },
+    {
+      "id": "FORMAL-PCC-LOCALIZATION",
+      "paper_locator": "thm:eightsupport",
+      "title": "Nonperfect PCC endpoint localization under the stated endpoint hypotheses",
+      "coverage": "full",
+      "sources": [
+        "formalization/DistanceToInstability/Localization.lean",
+        "formalization/DistanceToInstability/Endpoint.lean"
+      ],
+      "declarations": ["card_batchSupport_le_nine_of_endpoint"]
+    },
+    {
+      "id": "FORMAL-MEAN-SADDLE",
+      "paper_locator": "eq:meansaddlemove",
+      "title": "Mean-saddle sign kernel",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/FirstOrder.lean"],
+      "declarations": ["meanSaddleForm_pos_diag", "meanSaddleForm_neg_antidiag"]
+    },
+    {
+      "id": "FORMAL-PCC-TWO-SUPPORT-KERNEL",
+      "paper_locator": "thm:eightsupport",
+      "title": "PCC two-support normal-cone incompatibility kernels",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/SupportTwo.lean"],
+      "declarations": [
+        "bottom_left_edges_incompatible",
+        "top_right_edges_incompatible",
+        "negativeCorr_upperLeft_incompatible",
+        "negativeCorr_lowerRight_incompatible"
+      ]
+    },
+    {
+      "id": "FORMAL-FAST-CERTIFICATE-KERNEL",
+      "paper_locator": "thm:fastcertificate,prop:fastmomentbox",
+      "title": "Normalized fast safety score, maximum closure, and DTI domination",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/FastCertificate.lean"],
+      "declarations": [
+        "normalizedSafety_diff_le_one",
+        "max_diff_le_one",
+        "safetyScore_le_unstableDistance",
+        "combinedSafety_diff_le_one"
+      ]
+    },
+    {
+      "id": "FORMAL-DENSE-PAIR-LIFT",
+      "paper_locator": "thm:finiterankinteractionlift",
+      "title": "Dense rank-one pair-interaction additive lift",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/DenseInteractions.lean"],
+      "declarations": ["pairInteraction_eq_additiveLift"]
+    },
+    {
+      "id": "FORMAL-OBSERVABLE-REDUCTION",
+      "paper_locator": "prop:optimizationclosure",
+      "title": "Reachable-state observable reduction",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/Optimization.lean"],
+      "declarations": ["reachableValues_eq_image", "optimization_observable_closure"]
+    },
+    {
+      "id": "FORMAL-BAD-SET-REDUCTION",
+      "paper_locator": "prop:stabilityoracle",
+      "title": "Bad-set reachability reduction",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/Optimization.lean"],
+      "declarations": ["badSetHit_iff_exists_witness", "outer_avoids_bad_certifies"]
+    },
+    {
+      "id": "FORMAL-ROBUST-RISK",
+      "paper_locator": "lem:robustrisk",
+      "title": "Label-aware adversarial-risk event kernel",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/RobustDecision.lean"],
+      "declarations": ["adversariallyWrong_iff"]
+    },
+    {
+      "id": "FORMAL-MAXIMAL-SELECTOR",
+      "paper_locator": "prop:maxcertifiedtest",
+      "title": "Maximal certified selector",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/RobustDecision.lean"],
+      "declarations": ["sound_selector_abstains_if_unstable"]
+    },
+    {
+      "id": "FORMAL-THRESHOLD-MONOTONICITY",
+      "paper_locator": "lem:thresholdmonotonicity",
+      "title": "Threshold monotonicity",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/RobustDecision.lean"],
+      "declarations": ["rejectStable_anti", "acceptStable_mono"]
+    },
+    {
+      "id": "FORMAL-ROBUST-ENVELOPE",
+      "paper_locator": "prop:robustp",
+      "title": "Robust envelope domination and minimality",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/RobustDecision.lean"],
+      "declarations": ["upperRadiusEnvelope_dominates_attack", "upperRadiusEnvelope_minimal"]
+    },
+    {
+      "id": "FORMAL-BAYES-COMPLETION",
+      "paper_locator": "thm:bayescompletion",
+      "title": "Bayes completion",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/Bayesian.lean"],
+      "declarations": ["bayesCompletion_dominates", "abstention_posterior_identity", "abstention_posterior_shift_identity", "bayesCompletion_regret_bound"]
+    },
+    {
+      "id": "FORMAL-COMPLETION-FRONTIER",
+      "paper_locator": "eq:completionfrontier",
+      "title": "Completion frontier",
+      "coverage": "full",
+      "sources": ["formalization/DistanceToInstability/Bayesian.lean"],
+      "declarations": ["completed_rate_bounds", "completed_rate_difference"]
+    },
+    {
+      "id": "PAPER-COMMON-SCORE",
+      "paper_locator": "thm:commonscore",
+      "title": "Common-score localization and envelope/KKT corollary",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-ADD-REMOVE-ATTAINABILITY",
+      "paper_locator": "thm:addremoveattainability",
+      "title": "Additive-summary attainability under symmetric add/remove adjacency",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-VARIANCE-GLOBAL-CERTIFICATE",
+      "paper_locator": "cor:varianceglobalcertificate,cor:traceglobalcertificate",
+      "title": "Executed projected-convex certificates for bounded variance and multivariate total scatter",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-OLS-STRATA",
+      "paper_locator": "thm:olsstrata,prop:olsoneaddition,thm:olsbatchcoefficients",
+      "title": "OLS additive state, rank strata, exact degeneracy radii, and fixed-batch coefficient reduction",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-TREEWIDTH-REACHABILITY",
+      "paper_locator": "thm:treewidthreachability",
+      "title": "Exact edit-ball reachability for bounded-treewidth interaction statistics",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-DENSE-FINITE-RANK",
+      "paper_locator": "thm:finiterankinteractionlift",
+      "title": "Exact additive lift for dense finite-rank interactions",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-CERTIFIED-BOUNDARY-COMPARISON",
+      "paper_locator": "prop:certifiedboundarycomparison",
+      "title": "Certified comparison of exact endpoints with transcendental test boundaries",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-SEMIALGEBRAIC-FALLBACK",
+      "paper_locator": "thm:globalexactfallback",
+      "title": "All-strata semialgebraic fallback",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-COMPLEXITY",
+      "paper_locator": "cor:dpcomplexity",
+      "title": "Projected hypersimplex, conditional KKT/parallel-depth bounds, and weak NP-completeness",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-SMOOTH-SENSITIVITY",
+      "paper_locator": "thm:exactss",
+      "title": "Metric distinguished-record reduction",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "PAPER-PRIVATE-MECHANISMS",
+      "paper_locator": "thm:optimalrelease",
+      "title": "Private recurrence, smooth sensitivity, pair lower bound, and finite-graph channel LP",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-REPLACEMENT-FACTORIZATION",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:factorization",
+      "title": "Exact bounded-replacement factorization",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-ADD-REMOVE-FACTORIZATION",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:add-remove",
+      "title": "Exact add/remove factorization",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-SCALAR-INTERVAL-PROFILES",
+      "manuscript": "short-paper",
+      "paper_locator": "prop:intervals",
+      "title": "Compact interval structure of scalar attainable profiles",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-COMMON-SCORE",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:common-score",
+      "title": "Common-score localization",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-POLYNOMIAL-BOX-BOUND",
+      "manuscript": "short-paper",
+      "paper_locator": "cor:box-bound",
+      "title": "Polynomial box support bound",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-PCC-DEGENERACY",
+      "manuscript": "short-paper",
+      "paper_locator": "prop:degeneracy",
+      "title": "Exact PCC degeneracy radius",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-PCC-TWO-SUPPORT-KERNEL",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:pcc-two",
+      "title": "PCC endpoint localization, mean-saddle, and normal-cone kernels for the sharp two-support theorem",
+      "coverage": "kernel",
+      "sources": [
+        "formalization/DistanceToInstability/FirstOrder.lean",
+        "formalization/DistanceToInstability/Endpoint.lean",
+        "formalization/DistanceToInstability/SupportTwo.lean"
+      ],
+      "declarations": [
+        "card_batchSupport_le_nine_of_endpoint",
+        "meanSaddleForm_pos_diag",
+        "meanSaddleForm_neg_antidiag",
+        "bottom_left_edges_incompatible",
+        "top_right_edges_incompatible",
+        "negativeCorr_upperLeft_incompatible",
+        "negativeCorr_lowerRight_incompatible"
+      ]
+    },
+    {
+      "id": "SHORT-PCC-ENDPOINTS",
+      "manuscript": "short-paper",
+      "paper_locator": "cor:pcc-endpoints",
+      "title": "Exact algebraic PCC addition endpoints",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-LATTICE-REACHABILITY",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:lattice",
+      "title": "Exact lattice reachability and convolution bounds",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-RUNTIME-DECOMPOSITION",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:runtime",
+      "title": "Work and parallel-depth decomposition",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-WEAK-NP-COMPLETENESS",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:hardness",
+      "title": "Weak NP-completeness of zero-PCC deletion and decision-change radius",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-PROJECTED-HYPERSIMPLEX",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:projected",
+      "title": "Projected-hypersimplex outer certificate",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-SORTED-MOMENT-BOXES",
+      "manuscript": "short-paper",
+      "paper_locator": "prop:boxes",
+      "title": "Adjacency-coherent sorted moment boxes",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-REACHABLE-STATE-REDUCTION",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:profile-to-dti",
+      "title": "Reachable-state and bad-set reduction kernel",
+      "coverage": "kernel",
+      "sources": ["formalization/DistanceToInstability/Optimization.lean"],
+      "declarations": [
+        "badSetHit_iff_exists_witness",
+        "outer_avoids_bad_certifies",
+        "reachableValues_eq_image"
+      ]
+    },
+    {
+      "id": "SHORT-PTR-SMOOTH-SENSITIVITY",
+      "manuscript": "short-paper",
+      "paper_locator": "cor:privacy",
+      "title": "PTR and categorical smooth sensitivity from exact decision radius",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    },
+    {
+      "id": "SHORT-SELECTIVE-RELEASE-FRONTIER",
+      "manuscript": "short-paper",
+      "paper_locator": "thm:selective-frontier",
+      "title": "Pointwise-optimal selectively correct private release",
+      "coverage": "paper-proof",
+      "sources": [],
+      "declarations": []
+    }
+  ]
+}

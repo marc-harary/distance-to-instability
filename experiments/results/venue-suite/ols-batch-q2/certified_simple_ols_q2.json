@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "claim": "exact q=2 replacement endpoints for the intercept and slope of simple OLS",
+  "domain": "each added (predictor,response) record lies in [-1,1]^2",
+  "arithmetic": "Sage real-algebraic root isolation and exact comparison",
+  "data": [
+    [
+      "-1",
+      "-1"
+    ],
+    [
+      "-2/3",
+      "-1/2"
+    ],
+    [
+      "-1/3",
+      "1/5"
+    ],
+    [
+      "1/5",
+      "-1/4"
+    ],
+    [
+      "3/5",
+      "4/5"
+    ],
+    [
+      "1",
+      "1/3"
+    ]
+  ],
+  "coverage": {
+    "batch_size": 2,
+    "removal_pairs": 15,
+    "response_vertices_per_removal": 4,
+    "coefficient_queries": 2,
+    "predictor_strata": "all corners, all edge stationary roots, and all interior stationary roots",
+    "corners": 480,
+    "edge_roots": 320,
+    "flat_edges": 0,
+    "interior_roots": 101,
+    "positive_dimensional_interior_branches": 0
+  },
+  "coefficients": [
+    {
+      "coefficient": "intercept",
+      "stationary_candidates_with_duplicates": 448,
+      "minimum": {
+        "value_decimal_interval": "-0.609056044462870?",
+        "value_minimal_polynomial": "x^2 + 8263/12120*x + 21469/484800",
+        "removed": [
+          4,
+          5
+        ],
+        "added": [
+          [
+            "0.4649302779112647?",
+            "-1"
+          ],
+          [
+            "0.4649302779112647?",
+            "-1"
+          ]
+        ],
+        "added_predictor_minimal_polynomials": [
+          "x^2 + 2623/4170*x - 21209/41700",
+          "x^2 + 2623/4170*x - 21209/41700"
+        ],
+        "stratum": "interior"
+      },
+      "maximum": {
+        "value_decimal_interval": "0.6358731674265218?",
+        "value_minimal_polynomial": "x^2 - 13109/25660*x - 61187/769800",
+        "removed": [
+          3,
+          5
+        ],
+        "added": [
+          [
+            "-0.3494523835449791?",
+            "1"
+          ],
+          [
+            "-0.3494523835449791?",
+            "1"
+          ]
+        ],
+        "added_predictor_minimal_polynomials": [
+          "x^2 + 19531/10*x + 102359/150",
+          "x^2 + 19531/10*x + 102359/150"
+        ],
+        "stratum": "interior"
+      }
+    },
+    {
+      "coefficient": "slope",
+      "stationary_candidates_with_duplicates": 453,
+      "minimum": {
+        "value_decimal_interval": "-0.5494334377738355?",
+        "value_minimal_polynomial": "x^2 + 775/2912*x - 87025/559104",
+        "removed": [
+          0,
+          1
+        ],
+        "added": [
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "-0.4015278688875851?",
+            "1"
+          ]
+        ],
+        "added_predictor_minimal_polynomials": [
+          "x - 1",
+          "x^2 - 8086/4425*x - 297013/331875"
+        ],
+        "stratum": "vertical edge"
+      },
+      "maximum": {
+        "value_decimal_interval": "1.362583837406014?",
+        "value_minimal_polynomial": "x^2 - 2829/2566*x - 7275/20528",
+        "removed": [
+          3,
+          5
+        ],
+        "added": [
+          [
+            "-0.6710811606520153?",
+            "-1"
+          ],
+          [
+            "0.0628186351240198?",
+            "1"
+          ]
+        ],
+        "added_predictor_minimal_polynomials": [
+          "x^2 - 1603/2425*x - 260141/291000",
+          "x^2 + 5941/2425*x - 15311/97000"
+        ],
+        "stratum": "interior"
+      }
+    }
+  ]
+}

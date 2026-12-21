@@ -1,0 +1,19 @@
+# Canonical Python 3.11 lock for rerunning the empirical atlas.  These are the
+# Debian 12 scientific-stack versions compatible with the recorded VM.  The
+# original run captured OS and Python but, regrettably, not package patches;
+# future runs close that provenance gap via capture_environment.py.
+contourpy==1.0.7
+cycler==0.11.0
+fonttools==4.38.0
+kiwisolver==1.4.4
+matplotlib==3.6.3
+numpy==1.24.2
+packaging==23.0
+pandas==1.5.3
+Pillow==9.4.0
+pip==24.0
+pyparsing==3.0.9
+python-dateutil==2.8.2
+pytz==2022.7.1
+scipy==1.10.1
+six==1.16.0

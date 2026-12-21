@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "purpose": "Claim-to-evidence registry for the monograph's modular extended empirical suite",
+  "empirical_claim_registry": "experiments/claim_evidence.json",
+  "packages": [
+    {
+      "id": "closed-form",
+      "claim": "Closed-form and algebraic addition endpoints provide exact anchors for the numerical pipeline",
+      "driver": "closed_form_endpoint_suite.py",
+      "evidence": [
+        "200 exact bounded-mean certificates",
+        "200 exact bounded-variance certificates",
+        "exact rational one-record PCC certificate"
+      ],
+      "status": "exact rational arithmetic",
+      "venue_tags": ["theory", "algorithms", "statistics", "privacy"]
+    },
+    {
+      "id": "continuous",
+      "claim": "KKT refinement is often tight but detectably nonexact, while support localization remains useful in full replacement",
+      "driver": "expanded_continuous_validation.py",
+      "evidence": [
+        "exhaustive deletion references",
+        "threshold-wide relaxation diagnostics",
+        "geometry-, sample-size-, and radius-stratified gap diagnostics",
+        "projected-hypersimplex geometry",
+        "degenerate and categorical stress cases",
+        "end-to-end PCC replacement scaling and unrestricted repolishing"
+      ],
+      "status": "exhaustive discrete references plus numerical continuous diagnostics",
+      "venue_tags": ["theory", "algorithms", "optimization", "machine-learning", "privacy"]
+    },
+    {
+      "id": "global-ols",
+      "claim": "The global convex certificate executes exactly for bounded variance, and rank-stratified two-predictor OLS executes under bounded replacement",
+      "driver": "global_certificate_ols.py",
+      "evidence": [
+        "120 exact rational projected-convex certificates on a continuous interval",
+        "exhaustive equal-weight endpoint comparisons and outer witnesses",
+        "seven two-predictor OLS replacement radius cases",
+        "49 exhaustive finite-grid endpoint containment checks",
+        "exact predictor-rank and response-degeneracy radii",
+        "UCI Concrete Slump replacement case"
+      ],
+      "status": "exact rational convex certificate and rank radii; exhaustive OLS grid anchors; numerical continuous OLS endpoints",
+      "venue_tags": ["theory", "algorithms", "optimization", "statistics", "privacy"]
+    },
+    {
+      "id": "certified-pcc-batch",
+      "claim": "The exact PCC addition theorem can be executed beyond one record on a nontrivial edge/multiplicity system",
+      "driver": "certified_pcc_batch_endpoint.py",
+      "evidence": [
+        "36 exact two-record multiplicity patterns",
+        "124 boundary/interior strata",
+        "89 real-algebraic stationary candidates",
+        "symbolic stationarity verification in Q(sqrt(21))"
+      ],
+      "status": "exact Sage real-algebraic certificate for the declared instance",
+      "venue_tags": ["theory", "algorithms", "statistics"]
+    },
+    {
+      "id": "pcc-two-support",
+      "claim": "Normal-cone compatibility sharpens the PCC addition support bound to a sharp two",
+      "driver": "research/pcc-support/support_compatibility.py",
+      "evidence": [
+        "61,440 exact rational sign configurations with at most two compatible labels",
+        "exact q=2 certificate with a unique two-location maximum",
+        "strict separation from every one-support pattern"
+      ],
+      "status": "exact rational sign audit and exact Sage real-algebraic sharpness certificate",
+      "venue_tags": ["theory", "algorithms", "statistics"]
+    },
+    {
+      "id": "multivariate-trace",
+      "claim": "The exact projected-convex construction extends from scalar variance to multivariate total scatter",
+      "driver": "multivariate_trace_certificate.py",
+      "evidence": [
+        "30 exact rational projected-polytope certificates",
+        "30 independent equal-weight endpoint containment checks",
+        "exact lower endpoints and measured convexification gaps"
+      ],
+      "status": "exact rational arithmetic on the continuous box [-1,1]^2",
+      "venue_tags": ["theory", "algorithms", "optimization", "statistics"]
+    },
+    {
+      "id": "certified-ols",
+      "claim": "A non-PCC continuous endpoint problem admits an exact all-strata real-algebraic certificate",
+      "driver": "certified_ols_coefficient.py",
+      "evidence": [
+        "all six removal choices and both response faces",
+        "96 corners, 57 edge roots, and nine interior roots",
+        "minimal polynomials and witnesses for both coefficient endpoints"
+      ],
+      "status": "exact Sage real-algebraic certificate for the declared one-replacement instance",
+      "venue_tags": ["theory", "algorithms", "statistics", "optimization"]
+    },
+    {
+      "id": "ols-batch-q2",
+      "claim": "The fixed-batch OLS response-vertex theorem yields exact two-record coefficient endpoints",
+      "driver": "research/ols-batch/certified_simple_ols_q2.py",
+      "evidence": [
+        "all 15 removal pairs and four response vertices",
+        "480 corners, 320 edge roots, and 101 interior roots",
+        "exact algebraic endpoints and witnesses for intercept and slope",
+        "120 independent numerical optimizations within 1.57e-13"
+      ],
+      "status": "exact Sage real-algebraic certificate plus independent numerical cross-check",
+      "venue_tags": ["theory", "algorithms", "statistics", "optimization"]
+    },
+    {
+      "id": "validated-distributions",
+      "claim": "Common hypothesis-test cutoffs can be isolated by directed-rounding special-function evaluation",
+      "driver": "validated_distribution_boundaries.py",
+      "evidence": [
+        "26 normal, Student-t, chi-square, and F certificates",
+        "exact dyadic bisection endpoints",
+        "Arb enclosures on both sides of alpha"
+      ],
+      "status": "certified real-ball arithmetic for the declared cutoffs",
+      "venue_tags": ["statistics", "numerical-analysis", "privacy"]
+    },
+    {
+      "id": "certified-boundaries",
+      "claim": "Exact rational and algebraic endpoints can be compared soundly with transcendental test boundaries",
+      "driver": "research/certified-boundaries/certified_endpoint_comparison.py",
+      "evidence": [
+        "52 strict endpoint comparisons",
+        "26 certified crossing intervals",
+        "four real-algebraic examples across normal, Student-t, chi-square, and F tails",
+        "explicit unresolved equality state"
+      ],
+      "status": "adaptive certified real-ball comparison",
+      "venue_tags": ["statistics", "numerical-analysis", "privacy"]
+    },
+    {
+      "id": "interaction-treewidth",
+      "claim": "Exact edit-ball reachability extends beyond recordwise additivity to bounded-treewidth interaction statistics",
+      "driver": "interaction_treewidth.py",
+      "evidence": [
+        "12 exhaustive reachability cross-checks",
+        "widths one through four",
+        "exact message-passing runs through 512 variables"
+      ],
+      "status": "exact integer dynamic programming; prototype timings",
+      "venue_tags": ["theory", "algorithms", "statistics", "optimization"]
+    },
+    {
+      "id": "finite-rank-interactions",
+      "claim": "Dense complete-graph finite-rank interactions admit exact fixed-dimensional additive lifts",
+      "driver": "finite_rank_interactions.py",
+      "evidence": [
+        "32 exact partition-lattice identity checks",
+        "12 exhaustive edit-ball reachability cross-checks",
+        "exact mixed order-four reachability through 1,024 records"
+      ],
+      "status": "exact rational identities and exact integer dynamic programming",
+      "venue_tags": ["theory", "algorithms", "statistics", "optimization"]
+    },
+    {
+      "id": "fast-dti-certificate",
+      "claim": "Sorted-score curvature and moment-box certificates give practical DTI intervals and a sensitivity-one PTR score without endpoint-branch enumeration",
+      "driver": "fast_dti_certificate.py",
+      "evidence": [
+        "30 exact finite-alphabet DTI containment checks",
+        "297 exact same-label sensitivity checks",
+        "99 exact combined-score sensitivity checks",
+        "five public-data PCC replacement certificates",
+        "exact-rational scaling through 100,000 records",
+        "classical-PTR release probabilities from a globally sensitivity-one score"
+      ],
+      "status": "exact rational safety comparisons, exhaustive finite-alphabet references, and analytic PTR probabilities",
+      "venue_tags": ["theory", "algorithms", "statistics", "privacy", "robustness"]
+    },
+    {
+      "id": "fast-dti-stress",
+      "claim": "The sorted-score certificate remains valid on complete nontrivial state spaces, extends beyond PCC, and retains selective utility at scale",
+      "driver": "fast_dti_stress.py",
+      "evidence": [
+        "5,041 complete-state PCC interval checks through exact DTI six",
+        "474,080 radiuswise sensitivity checks and 948,160 moment-box coherence inclusions",
+        "1,364 variance and studentized-mean states with singular strata included",
+        "6,000 simulated datasets across 288 mechanism-budget cells",
+        "replayable exact and certificate witnesses",
+        "repeated exact-rational timings through 100,000 records"
+      ],
+      "status": "exact rational finite-state and adjacency audit; simulated selective-utility and repeated-runtime study",
+      "venue_tags": ["theory", "algorithms", "statistics", "privacy", "robustness", "machine-learning"]
+    },
+    {
+      "id": "bayesian-dti",
+      "claim": "Public priors improve completion and private-channel utility without weakening worst-case DP, while exact identities quantify posterior distortion from conservative DTI scores",
+      "driver": "bayesian_dti.py",
+      "evidence": [
+        "2,233 complete histogram states across PCC, Studentized mean, and variance decisions",
+        "36 exact-enumeration prior--family--budget rows",
+        "completion-regret checks against the proved release-deficit bound",
+        "finite quotient-graph private-channel linear programs"
+      ],
+      "status": "complete multinomial state enumeration and numerically solved finite linear programs",
+      "venue_tags": ["theory", "statistics", "privacy", "decision-theory", "machine-learning"]
+    },
+    {
+      "id": "matched-privacy",
+      "claim": "A matched benchmark separates computational availability of DTI from its utility relative to jointly privatized sufficient summaries",
+      "driver": "matched_privacy_benchmark.py",
+      "evidence": [
+        "complete histogram spaces for ordinary and near-singular PCC, Studentized means, and variance decisions",
+        "joint-sensitivity analytic Gaussian covariance calibration with independent validation and evaluation streams",
+        "identical priors, privacy budgets, and abstention losses for direct release and PTR",
+        "population-truth and empirical-oracle risk--coverage comparisons"
+      ],
+      "status": "exact finite-state PTR risks and Monte Carlo evaluation of exact Gaussian-mixture Bayes postprocessing",
+      "venue_tags": ["statistics", "privacy", "decision-theory", "machine-learning"]
+    },
+    {
+      "id": "matched-regression",
+      "claim": "The matched comparison extends to regular and near-collinear two-predictor OLS while explicitly covering singular Gram strata",
+      "driver": "matched_privacy_regression.py",
+      "evidence": [
+        "25,883 complete OLS histogram states",
+        "832,832 exact adjacency checks for the six-moment box score",
+        "exact replacement-graph DTI including determinant-zero strata",
+        "jointly calibrated six-moment Gaussian and prior-optimal PTR comparisons"
+      ],
+      "status": "exact finite-state DTI and box-score audits; Monte Carlo Gaussian-mixture risk evaluation",
+      "venue_tags": ["statistics", "privacy", "decision-theory", "machine-learning", "robustness"]
+    },
+    {
+      "id": "ols-baselines",
+      "claim": "Exact deletion profiles expose the endpoint error of influence, greedy, and random OLS audit controls",
+      "driver": "ols_baseline_comparison.py",
+      "evidence": [
+        "141,768 exact subset endpoints",
+        "regular, near-collinear, high-leverage, and public-data designs",
+        "aligned edit graph and coefficient target"
+      ],
+      "status": "exhaustive numerical OLS deletion endpoints and transparent heuristic controls",
+      "venue_tags": ["statistics", "robustness", "algorithms", "machine-learning"]
+    },
+    {
+      "id": "privacy",
+      "claim": "Full-replacement radii support measurable privacy, power, error, and abstention tradeoffs",
+      "driver": "expanded_privacy_utility.py",
+      "evidence": [
+        "24,000 analytic-envelope replacement profiles",
+        "sample-size and effect-size grid",
+        "alpha, epsilon, and delta grids",
+        "five selective and nonselective mechanisms",
+        "explicit error-abstention frontier",
+        "Monte Carlo standard errors and right-censoring"
+      ],
+      "status": "exhaustive removal windows and analytic variance addition; numerical chi-square comparisons",
+      "venue_tags": ["privacy", "machine-learning", "statistics"]
+    },
+    {
+      "id": "categorical-replacement",
+      "claim": "The oracle can be executed end to end on public-data categorical tests under genuine replacement adjacency",
+      "driver": "categorical_full_replacement.py",
+      "evidence": [
+        "Criteo canonical table and 20 replications",
+        "HMDA canonical table and 20 replications",
+        "exact four-cell replacement balls",
+        "deletion-versus-replacement radius comparison"
+      ],
+      "status": "exact count-state reachability; numerical normal-tail comparisons",
+      "venue_tags": ["privacy", "statistics", "applied-machine-learning"]
+    },
+    {
+      "id": "baseline-atlas",
+      "claim": "One additive-state engine supports broad deletion robustness and profile reuse",
+      "driver": "reproduce.py full",
+      "evidence": [
+        "six statistic families",
+        "GWAS",
+        "Criteo, HMDA, and finance",
+        "portfolio, sensor, and voting profile reuse",
+        "nonadditive and compactness controls"
+      ],
+      "status": "mixed exact, exhaustive, and numerical evidence, explicitly labeled by experiment",
+      "venue_tags": ["theory", "machine-learning", "statistics", "applications"]
+    }
+  ]
+}

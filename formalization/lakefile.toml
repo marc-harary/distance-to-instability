@@ -1,0 +1,11 @@
+name = "computing_distance_to_instability"
+version = "0.1.0"
+defaultTargets = ["DistanceToInstability"]
+
+[[lean_lib]]
+name = "DistanceToInstability"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"

@@ -1,0 +1,238 @@
+{
+  "seed": 20261212,
+  "cap": 128,
+  "workers": 8,
+  "validation_checks": 249,
+  "observed": {
+    "hospital_encounters": 101766,
+    "hospital_distinct_patients": 71518,
+    "nhanes_adults": 4935,
+    "uk_biobank_people": 479035,
+    "maize_lines": 276,
+    "maize_input_markers": 3093
+  },
+  "simulation": [
+    {
+      "family": "variance",
+      "n": 100,
+      "scenario": "null",
+      "alpha": 0.05,
+      "generating_parameter": 0.3477007946161695,
+      "replicates": 500,
+      "median_box_score": 2.0
+    },
+    {
+      "family": "variance",
+      "n": 100,
+      "scenario": "fixed_effect",
+      "alpha": 0.05,
+      "generating_parameter": 0.42254781346362724,
+      "replicates": 500,
+      "median_box_score": 1.0
+    },
+    {
+      "family": "variance",
+      "n": 100,
+      "scenario": "boundary",
+      "alpha": 0.05,
+      "generating_parameter": 0.3989624825338024,
+      "replicates": 500,
+      "median_box_score": 1.0
+    },
+    {
+      "family": "variance",
+      "n": 1000,
+      "scenario": "null",
+      "alpha": 0.05,
+      "generating_parameter": 0.3477007946161695,
+      "replicates": 500,
+      "median_box_score": 7.0
+    },
+    {
+      "family": "variance",
+      "n": 1000,
+      "scenario": "fixed_effect",
+      "alpha": 0.05,
+      "generating_parameter": 0.42254781346362724,
+      "replicates": 500,
+      "median_box_score": 38.0
+    },
+    {
+      "family": "variance",
+      "n": 1000,
+      "scenario": "boundary",
+      "alpha": 0.05,
+      "generating_parameter": 0.36357781196588435,
+      "replicates": 500,
+      "median_box_score": 3.0
+    },
+    {
+      "family": "variance",
+      "n": 10000,
+      "scenario": "null",
+      "alpha": 0.05,
+      "generating_parameter": 0.3477007946161695,
+      "replicates": 500,
+      "median_box_score": 22.0
+    },
+    {
+      "family": "variance",
+      "n": 10000,
+      "scenario": "fixed_effect",
+      "alpha": 0.05,
+      "generating_parameter": 0.42254781346362724,
+      "replicates": 500,
+      "median_box_score": 128.0
+    },
+    {
+      "family": "variance",
+      "n": 10000,
+      "scenario": "boundary",
+      "alpha": 0.05,
+      "generating_parameter": 0.35269696647791987,
+      "replicates": 500,
+      "median_box_score": 10.0
+    },
+    {
+      "family": "variance",
+      "n": 100000,
+      "scenario": "null",
+      "alpha": 0.05,
+      "generating_parameter": 0.3477007946161695,
+      "replicates": 500,
+      "median_box_score": 71.0
+    },
+    {
+      "family": "variance",
+      "n": 100000,
+      "scenario": "fixed_effect",
+      "alpha": 0.05,
+      "generating_parameter": 0.42254781346362724,
+      "replicates": 500,
+      "median_box_score": 128.0
+    },
+    {
+      "family": "variance",
+      "n": 100000,
+      "scenario": "boundary",
+      "alpha": 0.05,
+      "generating_parameter": 0.34927852270227006,
+      "replicates": 500,
+      "median_box_score": 33.0
+    },
+    {
+      "family": "genetic",
+      "n": 100,
+      "scenario": "null",
+      "alpha": 5e-08,
+      "generating_parameter": 0.0,
+      "replicates": 500,
+      "median_box_score": 2.0
+    },
+    {
+      "family": "genetic",
+      "n": 100,
+      "scenario": "fixed_effect",
+      "alpha": 5e-08,
+      "generating_parameter": 0.05,
+      "replicates": 500,
+      "median_box_score": 2.0
+    },
+    {
+      "family": "genetic",
+      "n": 100,
+      "scenario": "boundary",
+      "alpha": 5e-08,
+      "generating_parameter": 0.5125307950064169,
+      "replicates": 500,
+      "median_box_score": 0.0
+    },
+    {
+      "family": "genetic",
+      "n": 1000,
+      "scenario": "null",
+      "alpha": 5e-08,
+      "generating_parameter": 0.0,
+      "replicates": 500,
+      "median_box_score": 9.0
+    },
+    {
+      "family": "genetic",
+      "n": 1000,
+      "scenario": "fixed_effect",
+      "alpha": 5e-08,
+      "generating_parameter": 0.05,
+      "replicates": 500,
+      "median_box_score": 7.0
+    },
+    {
+      "family": "genetic",
+      "n": 1000,
+      "scenario": "boundary",
+      "alpha": 5e-08,
+      "generating_parameter": 0.17132378244679047,
+      "replicates": 500,
+      "median_box_score": 1.0
+    },
+    {
+      "family": "genetic",
+      "n": 10000,
+      "scenario": "null",
+      "alpha": 5e-08,
+      "generating_parameter": 0.0,
+      "replicates": 500,
+      "median_box_score": 30.0
+    },
+    {
+      "family": "genetic",
+      "n": 10000,
+      "scenario": "fixed_effect",
+      "alpha": 5e-08,
+      "generating_parameter": 0.05,
+      "replicates": 500,
+      "median_box_score": 4.0
+    },
+    {
+      "family": "genetic",
+      "n": 10000,
+      "scenario": "boundary",
+      "alpha": 5e-08,
+      "generating_parameter": 0.05447943045322994,
+      "replicates": 500,
+      "median_box_score": 4.0
+    },
+    {
+      "family": "genetic",
+      "n": 100000,
+      "scenario": "null",
+      "alpha": 5e-08,
+      "generating_parameter": 0.0,
+      "replicates": 500,
+      "median_box_score": 94.0
+    },
+    {
+      "family": "genetic",
+      "n": 100000,
+      "scenario": "fixed_effect",
+      "alpha": 5e-08,
+      "generating_parameter": 0.05,
+      "replicates": 500,
+      "median_box_score": 128.0
+    },
+    {
+      "family": "genetic",
+      "n": 100000,
+      "scenario": "boundary",
+      "alpha": 5e-08,
+      "generating_parameter": 0.017237492046066307,
+      "replicates": 500,
+      "median_box_score": 11.0
+    }
+  ],
+  "elapsed_simulation_seconds": 9.67909206100012,
+  "platform": "Linux-6.1.0-54-cloud-amd64-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "numpy": "1.24.2",
+  "scipy": "1.10.1",
+  "pandas": "1.5.3"
+}

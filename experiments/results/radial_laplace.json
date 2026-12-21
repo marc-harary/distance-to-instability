@@ -1,0 +1,656 @@
+{
+  "cells": 72,
+  "cells_with_positive_gain": 72,
+  "median_gain_percentage_points": 0.04311511311162772,
+  "maximum_gain_percentage_points": 12.898226167406552,
+  "rows": [
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 1.1238864877685004e-06,
+      "calibrated_laplace": 2.247772975537001e-06,
+      "optimal": 4.1712135140042696e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 2.9797849223516313e-06,
+      "calibrated_laplace": 5.9595698447032635e-06,
+      "optimal": 8.845926190474913e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 3.057694800127716e-05,
+      "calibrated_laplace": 6.115389600255433e-05,
+      "optimal": 7.056904260414948e-05
+    },
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00011238864877684987,
+      "calibrated_laplace": 0.00022477729755369976,
+      "optimal": 0.0004171213514004271
+    },
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.00029797849223516274,
+      "calibrated_laplace": 0.0005959569844703257,
+      "optimal": 0.0008845926190474915
+    },
+    {
+      "n": 20,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.0030575844608983615,
+      "calibrated_laplace": 0.006114947283978173,
+      "optimal": 0.00705635443419033
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 9.935795664567683e-07,
+      "calibrated_laplace": 1.987159132913537e-06,
+      "optimal": 3.5088649750476406e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 2.4108090534179807e-06,
+      "calibrated_laplace": 4.821618106835961e-06,
+      "optimal": 7.045713047588894e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 2.28049187567165e-05,
+      "calibrated_laplace": 4.5609837513433e-05,
+      "optimal": 5.259206472153761e-05
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 9.935795664567671e-05,
+      "calibrated_laplace": 0.00019871591329135346,
+      "optimal": 0.0003508864975047642
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.00024108090534179775,
+      "calibrated_laplace": 0.00048216181068359555,
+      "optimal": 0.0007045713047588895
+    },
+    {
+      "n": 20,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.0022783761689938917,
+      "calibrated_laplace": 0.004552502529324872,
+      "optimal": 0.005248663793707655
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 8.302966999874819e-07,
+      "calibrated_laplace": 1.660593399974964e-06,
+      "optimal": 2.6789000949864686e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 1.7719495648956676e-06,
+      "calibrated_laplace": 3.5438991297913356e-06,
+      "optimal": 5.024391387134271e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 1.9242719848754274e-05,
+      "calibrated_laplace": 3.8485439697508555e-05,
+      "optimal": 4.4352572953226514e-05
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 8.302966999874809e-05,
+      "calibrated_laplace": 0.0001660593399974962,
+      "optimal": 0.000267890009498647
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.00017719495648956652,
+      "calibrated_laplace": 0.00035438991297913314,
+      "optimal": 0.0005024391387134272
+    },
+    {
+      "n": 20,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.0018781125287347829,
+      "calibrated_laplace": 0.0036635048053455964,
+      "optimal": 0.004205242280266621
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 1.073369968658961e-06,
+      "calibrated_laplace": 2.1467399373179224e-06,
+      "optimal": 3.914438611337563e-06
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 3.388379467807759e-06,
+      "calibrated_laplace": 6.776758935615519e-06,
+      "optimal": 1.0138700284610133e-05
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 9.364372702958561e-05,
+      "calibrated_laplace": 0.00018728745405917121,
+      "optimal": 0.00021644472783597475
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00010733699686589596,
+      "calibrated_laplace": 0.00021467399373179195,
+      "optimal": 0.0003914438611337563
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.00033883794678077545,
+      "calibrated_laplace": 0.000677675893561551,
+      "optimal": 0.0010138700284610135
+    },
+    {
+      "n": 20,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.0086974129865681,
+      "calibrated_laplace": 0.016055107565886486,
+      "optimal": 0.018320977187377872
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 2.127572994072842e-06,
+      "calibrated_laplace": 4.255145988145685e-06,
+      "optimal": 9.272934266671251e-06
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 1.244294048195094e-05,
+      "calibrated_laplace": 2.488588096390188e-05,
+      "optimal": 3.8786907307948313e-05
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.0007524443214485213,
+      "calibrated_laplace": 0.001503169989251092,
+      "optimal": 0.0017381323958209382
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00021275729940728396,
+      "calibrated_laplace": 0.0004255145988145679,
+      "optimal": 0.0009272934266671253
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.0012442936907949148,
+      "calibrated_laplace": 0.0024885826894020108,
+      "optimal": 0.0038786718105436424
+    },
+    {
+      "n": 40,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.06467081248066359,
+      "calibrated_laplace": 0.10886402766464962,
+      "optimal": 0.12235113402749612
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 1.5495602744548561e-06,
+      "calibrated_laplace": 3.0991205489097126e-06,
+      "optimal": 6.33490245359102e-06
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 7.878609484660805e-06,
+      "calibrated_laplace": 1.575721896932161e-05,
+      "optimal": 2.434557666763905e-05
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.0006767853603548168,
+      "calibrated_laplace": 0.001212009194401017,
+      "optimal": 0.0013877224767131963
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00015495602744548543,
+      "calibrated_laplace": 0.00030991205489097086,
+      "optimal": 0.0006334902453591022
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.0007877286168040873,
+      "calibrated_laplace": 0.0015745469417882641,
+      "optimal": 0.0024308366041600063
+    },
+    {
+      "n": 40,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.035993286478857286,
+      "calibrated_laplace": 0.05966806277980624,
+      "optimal": 0.06688254469824989
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 2.05011777248758e-06,
+      "calibrated_laplace": 4.10023554497516e-06,
+      "optimal": 8.879230292030208e-06
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 2.672572810593124e-05,
+      "calibrated_laplace": 5.345145621186248e-05,
+      "optimal": 8.39769819685449e-05
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.011857642027769311,
+      "calibrated_laplace": 0.01667880095404734,
+      "optimal": 0.01852184707018806
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00020501177724875774,
+      "calibrated_laplace": 0.00041002355449751553,
+      "optimal": 0.000887923029203021
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.0026409616264211067,
+      "calibrated_laplace": 0.005165755569697696,
+      "optimal": 0.007905053929089703
+    },
+    {
+      "n": 40,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.09282065146411572,
+      "calibrated_laplace": 0.11591116514248645,
+      "optimal": 0.12255140730569897
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 8.429589981025356e-06,
+      "calibrated_laplace": 1.6859179962050716e-05,
+      "optimal": 4.130601202744362e-05
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 0.0003550462808535287,
+      "calibrated_laplace": 0.0007100925617070574,
+      "optimal": 0.0011227679156348663
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.1583899594724655,
+      "calibrated_laplace": 0.19695049090885647,
+      "optimal": 0.21281672668145912
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.0008429589981025344,
+      "calibrated_laplace": 0.001685917996205069,
+      "optimal": 0.004130601202744362
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.032349474894581745,
+      "calibrated_laplace": 0.05863830493188331,
+      "optimal": 0.08392994383557531
+    },
+    {
+      "n": 40,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.5012198388233833,
+      "calibrated_laplace": 0.550960287715552,
+      "optimal": 0.5644204165345431
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 6.4674479707718506e-06,
+      "calibrated_laplace": 1.2934895941543701e-05,
+      "optimal": 3.1332467411125705e-05
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 0.00014586549519380248,
+      "calibrated_laplace": 0.0002917246500629317,
+      "optimal": 0.0004609140314027086
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.10464093611671979,
+      "calibrated_laplace": 0.14954239058840801,
+      "optimal": 0.1679307590971695
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.0006467447970022822,
+      "calibrated_laplace": 0.0012934895926611746,
+      "optimal": 0.0031332466801658144
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.014578746130572386,
+      "calibrated_laplace": 0.029152223027114003,
+      "optimal": 0.04605382493783433
+    },
+    {
+      "n": 80,
+      "correlation": 0.0,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.4848205858800655,
+      "calibrated_laplace": 0.5324963546334135,
+      "optimal": 0.545238457050382
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 3.5821319050603227e-06,
+      "calibrated_laplace": 7.164263810120612e-06,
+      "optimal": 1.666643999656392e-05
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 0.00016735388695837973,
+      "calibrated_laplace": 0.00031682873257225244,
+      "optimal": 0.00048576974734742943
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.040553551211335706,
+      "calibrated_laplace": 0.05458885808222952,
+      "optimal": 0.06023234212499426
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.00035821110626947303,
+      "calibrated_laplace": 0.0007163999778115903,
+      "optimal": 0.0016661026488536072
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.008864528910113164,
+      "calibrated_laplace": 0.015520658288347746,
+      "optimal": 0.02240823748675496
+    },
+    {
+      "n": 80,
+      "correlation": 0.2,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.19490075556010192,
+      "calibrated_laplace": 0.22523509014242998,
+      "optimal": 0.23371827286244867
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 4.288959373762375e-05,
+      "calibrated_laplace": 8.577918746757115e-05,
+      "optimal": 0.00021646579755942372
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 0.018050007084563773,
+      "calibrated_laplace": 0.028193827803391344,
+      "optimal": 0.038593565160829665
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.3881715727594849,
+      "calibrated_laplace": 0.42227946651192416,
+      "optimal": 0.4367693670223906
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.004278125961850033,
+      "calibrated_laplace": 0.008493786635011045,
+      "optimal": 0.020775941971335886
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.1927022225630552,
+      "calibrated_laplace": 0.24594875499061586,
+      "optimal": 0.2841220015173744
+    },
+    {
+      "n": 80,
+      "correlation": 0.4,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.6319440706932414,
+      "calibrated_laplace": 0.663320026757526,
+      "optimal": 0.6717712248852301
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 1e-06,
+      "laplace": 0.0008783114736784735,
+      "calibrated_laplace": 0.00175662261276791,
+      "optimal": 0.004462797063596716
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 1e-06,
+      "laplace": 0.3788063139353113,
+      "calibrated_laplace": 0.4581574196253563,
+      "optimal": 0.5253299753389935
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 1e-06,
+      "laplace": 0.9595618822640206,
+      "calibrated_laplace": 0.9672979313214773,
+      "optimal": 0.9707483098764995
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "laplace": 0.0803345456628563,
+      "calibrated_laplace": 0.14219095507452933,
+      "optimal": 0.27117321674859485
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "laplace": 0.8461343765695987,
+      "calibrated_laplace": 0.8874078153617898,
+      "optimal": 0.909235990273096
+    },
+    {
+      "n": 80,
+      "correlation": 0.6,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "laplace": 0.9916082724690857,
+      "calibrated_laplace": 0.9933919429247264,
+      "optimal": 0.9938415698330312
+    }
+  ]
+}

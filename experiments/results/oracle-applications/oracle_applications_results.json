@@ -1,0 +1,2030 @@
+{
+  "schema_version": 1,
+  "seed": 20261118,
+  "scope": {
+    "adjacency": "exhaustive fixed-cardinality record deletion in each declared window",
+    "real_data": "committed Criteo and HMDA count states from the public-data atlas",
+    "controlled": "fixed-seed portfolio, sensor, and voting boundary-stress examples",
+    "release_schedule": "diagnostic postprocessing of deletion first-hit radii; not a replacement-DP guarantee"
+  },
+  "machine": {
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.7"
+  },
+  "applications": [
+    {
+      "label": "Criteo visit lift",
+      "kind": "real categorical state",
+      "summary": "four group/outcome cell counts",
+      "n": 4096,
+      "max_q": 18,
+      "counts": [
+        606,
+        21,
+        3285,
+        184
+      ],
+      "state_evaluations": 7315,
+      "profile_seconds": 0.0037819999270141125,
+      "queries": [
+        {
+          "key": "significance",
+          "label": "significance decision",
+          "base_output": true,
+          "dti": 5,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "first_flip_fraction": 1.7360103841090217e-07
+        },
+        {
+          "key": "evidence_bin",
+          "label": "p-value evidence bin",
+          "base_output": 1,
+          "dti": 4,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "first_flip_fraction": 5.110600809558877e-10
+        },
+        {
+          "key": "lift_direction",
+          "label": "positive-lift direction",
+          "base_output": true,
+          "dti": null,
+          "censored_above": 18,
+          "first_witness": null,
+          "first_flip_fraction": null
+        },
+        {
+          "key": "practical_lift",
+          "label": "lift at least 2 points",
+          "base_output": false,
+          "dti": 1,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "first_flip_fraction": 0.005126953125
+        },
+        {
+          "key": "risk_ratio",
+          "label": "risk ratio at least 1.5",
+          "base_output": true,
+          "dti": 11,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            0,
+            11
+          ],
+          "first_flip_fraction": 4.415924619355891e-14
+        }
+      ],
+      "layers": [
+        {
+          "q": 0,
+          "reachable_states": 1,
+          "minimum_gap": 0.019548399287744767,
+          "maximum_gap": 0.019548399287744767,
+          "minimum_pvalue": 0.03883331642691477,
+          "maximum_pvalue": 0.03883331642691477
+        },
+        {
+          "q": 1,
+          "reachable_states": 4,
+          "minimum_gap": 0.019275343123458216,
+          "maximum_gap": 0.021092340465114566,
+          "minimum_pvalue": 0.025580619907250593,
+          "maximum_pvalue": 0.04119774556001875
+        },
+        {
+          "q": 2,
+          "reachable_states": 10,
+          "minimum_gap": 0.019002129441915087,
+          "maximum_gap": 0.022641222254251945,
+          "minimum_pvalue": 0.01638862019154284,
+          "maximum_pvalue": 0.04369437435378133
+        },
+        {
+          "q": 3,
+          "reachable_states": 20,
+          "minimum_gap": 0.01872875810677615,
+          "maximum_gap": 0.024195068408098097,
+          "minimum_pvalue": 0.010204162012378813,
+          "maximum_pvalue": 0.04632966735680061
+        },
+        {
+          "q": 4,
+          "reachable_states": 35,
+          "minimum_gap": 0.018455228981544773,
+          "maximum_gap": 0.02575390283210106,
+          "minimum_pvalue": 0.0061701640500631755,
+          "maximum_pvalue": 0.049110332779026086
+        },
+        {
+          "q": 5,
+          "reachable_states": 56,
+          "minimum_gap": 0.018181541929566725,
+          "maximum_gap": 0.027317749585441656,
+          "minimum_pvalue": 0.0036206149136829738,
+          "maximum_pvalue": 0.05204332588578169
+        },
+        {
+          "q": 6,
+          "reachable_states": 84,
+          "minimum_gap": 0.017907696814029928,
+          "maximum_gap": 0.02888663288227127,
+          "minimum_pvalue": 0.0020602331382126573,
+          "maximum_pvalue": 0.05513585190519043
+        },
+        {
+          "q": 7,
+          "reachable_states": 120,
+          "minimum_gap": 0.017633693497964224,
+          "maximum_gap": 0.030460577092961624,
+          "minimum_pvalue": 0.0011360057985832141,
+          "maximum_pvalue": 0.05839536839204903
+        },
+        {
+          "q": 8,
+          "reachable_states": 165,
+          "minimum_gap": 0.01735953184424116,
+          "maximum_gap": 0.03203960674536664,
+          "minimum_pvalue": 0.0006065345602553336,
+          "maximum_pvalue": 0.06182958698808826
+        },
+        {
+          "q": 9,
+          "reachable_states": 220,
+          "minimum_gap": 0.01708521171557375,
+          "maximum_gap": 0.03362374652609661,
+          "minimum_pvalue": 0.00031334328062448274,
+          "maximum_pvalue": 0.06544647451545096
+        },
+        {
+          "q": 10,
+          "reachable_states": 286,
+          "minimum_gap": 0.01681073297451624,
+          "maximum_gap": 0.03521302128180462,
+          "minimum_pvalue": 0.000156513507076595,
+          "maximum_pvalue": 0.0692542533371384
+        },
+        {
+          "q": 11,
+          "reachable_states": 364,
+          "minimum_gap": 0.0165360954834639,
+          "maximum_gap": 0.03680745602048571,
+          "minimum_pvalue": 7.553076371841574e-05,
+          "maximum_pvalue": 0.07326140091515511
+        },
+        {
+          "q": 12,
+          "reachable_states": 455,
+          "minimum_gap": 0.016261299104652786,
+          "maximum_gap": 0.03840707591278853,
+          "minimum_pvalue": 3.518903099065794e-05,
+          "maximum_pvalue": 0.07747664849413229
+        },
+        {
+          "q": 13,
+          "reachable_states": 560,
+          "minimum_gap": 0.015986343700159486,
+          "maximum_gap": 0.040011906293339894,
+          "minimum_pvalue": 1.5814998978676966e-05,
+          "maximum_pvalue": 0.08190897883537719
+        },
+        {
+          "q": 14,
+          "reachable_states": 680,
+          "minimum_gap": 0.015711229131900928,
+          "maximum_gap": 0.041621972662082285,
+          "minimum_pvalue": 6.851290132794159e-06,
+          "maximum_pvalue": 0.0865676229235937
+        },
+        {
+          "q": 15,
+          "reachable_states": 816,
+          "minimum_gap": 0.015435955261634104,
+          "maximum_gap": 0.043237300685624494,
+          "minimum_pvalue": 2.858743693115158e-06,
+          "maximum_pvalue": 0.09146205556600692
+        },
+        {
+          "q": 16,
+          "reachable_states": 969,
+          "minimum_gap": 0.0151605219509559,
+          "maximum_gap": 0.04485791619860546,
+          "minimum_pvalue": 1.1479715669085992e-06,
+          "maximum_pvalue": 0.09660198980131086
+        },
+        {
+          "q": 17,
+          "reachable_states": 1140,
+          "minimum_gap": 0.014884929061302787,
+          "maximum_gap": 0.046483845205071615,
+          "minimum_pvalue": 4.4329021127178674e-07,
+          "maximum_pvalue": 0.10199737003381769
+        },
+        {
+          "q": 18,
+          "reachable_states": 1330,
+          "minimum_gap": 0.014609176453950663,
+          "maximum_gap": 0.04811511387986771,
+          "minimum_pvalue": 1.6447072002861815e-07,
+          "maximum_pvalue": 0.10765836380642814
+        }
+      ]
+    },
+    {
+      "label": "HMDA approval audit",
+      "kind": "real categorical state",
+      "summary": "four group/outcome cell counts",
+      "n": 2371,
+      "max_q": 40,
+      "counts": [
+        302,
+        1780,
+        74,
+        215
+      ],
+      "state_evaluations": 135751,
+      "profile_seconds": 0.06560208299197257,
+      "queries": [
+        {
+          "key": "significance",
+          "label": "significance decision",
+          "base_output": true,
+          "dti": 24,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            24,
+            0
+          ],
+          "first_flip_fraction": 1.226989604941056e-38
+        },
+        {
+          "key": "evidence_bin",
+          "label": "p-value evidence bin",
+          "base_output": 0,
+          "dti": 19,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            19,
+            0
+          ],
+          "first_flip_fraction": 2.1065606280952642e-30
+        },
+        {
+          "key": "four_fifths",
+          "label": "four-fifths threshold",
+          "base_output": false,
+          "dti": null,
+          "censored_above": 40,
+          "first_witness": null,
+          "first_flip_fraction": null
+        },
+        {
+          "key": "practical_gap",
+          "label": "absolute gap at least 10 points",
+          "base_output": true,
+          "dti": 5,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            5,
+            0
+          ],
+          "first_flip_fraction": 2.5907084899324283e-08
+        },
+        {
+          "key": "odds_half",
+          "label": "odds ratio below one-half",
+          "base_output": true,
+          "dti": 2,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "first_flip_fraction": 0.0009613348353077891
+        }
+      ],
+      "layers": [
+        {
+          "q": 0,
+          "reachable_states": 1,
+          "minimum_gap": -0.11100252950815859,
+          "maximum_gap": -0.11100252950815859,
+          "minimum_pvalue": 1.2927812987178075e-06,
+          "maximum_pvalue": 1.2927812987178075e-06
+        },
+        {
+          "q": 1,
+          "reachable_states": 4,
+          "minimum_gap": -0.11189161063080366,
+          "maximum_gap": -0.10841938840858145,
+          "minimum_pvalue": 1.1082274285100722e-06,
+          "maximum_pvalue": 2.2976035078739347e-06
+        },
+        {
+          "q": 2,
+          "reachable_states": 10,
+          "minimum_gap": -0.11278688744071463,
+          "maximum_gap": -0.10581824632573211,
+          "minimum_pvalue": 9.485725371764689e-07,
+          "maximum_pvalue": 4.043947538690673e-06
+        },
+        {
+          "q": 3,
+          "reachable_states": 20,
+          "minimum_gap": -0.11368842492761799,
+          "maximum_gap": -0.10319891443810747,
+          "minimum_pvalue": 8.106677806636104e-07,
+          "maximum_pvalue": 7.047608378698744e-06
+        },
+        {
+          "q": 4,
+          "reachable_states": 35,
+          "minimum_gap": -0.11459628899337682,
+          "maximum_gap": -0.10056120127407853,
+          "minimum_pvalue": 6.91733467266081e-07,
+          "maximum_pvalue": 1.2159297723659516e-05
+        },
+        {
+          "q": 5,
+          "reachable_states": 56,
+          "minimum_gap": -0.11551054646804937,
+          "maximum_gap": -0.09790491266523249,
+          "minimum_pvalue": 5.893195773493154e-07,
+          "maximum_pvalue": 2.0764890173566532e-05
+        },
+        {
+          "q": 6,
+          "reachable_states": 84,
+          "minimum_gap": -0.11643126512628854,
+          "maximum_gap": -0.09522985169872678,
+          "minimum_pvalue": 5.012700390364575e-07,
+          "maximum_pvalue": 3.509364475437987e-05
+        },
+        {
+          "q": 7,
+          "reachable_states": 120,
+          "minimum_gap": -0.11735851370408978,
+          "maximum_gap": -0.0925358186686287,
+          "minimum_pvalue": 4.2569045610891315e-07,
+          "maximum_pvalue": 5.868507682672175e-05
+        },
+        {
+          "q": 8,
+          "reachable_states": 165,
+          "minimum_gap": -0.11829236191589665,
+          "maximum_gap": -0.08982261102621691,
+          "minimum_pvalue": 3.609190031907932e-07,
+          "maximum_pvalue": 9.708438682782024e-05
+        },
+        {
+          "q": 9,
+          "reachable_states": 220,
+          "minimum_gap": -0.11923288047207348,
+          "maximum_gap": -0.08709002332921634,
+          "minimum_pvalue": 3.0550022152507285e-07,
+          "maximum_pvalue": 0.0001588602809919609
+        },
+        {
+          "q": 10,
+          "reachable_states": 286,
+          "minimum_gap": -0.12018014109675346,
+          "maximum_gap": -0.08433784718994353,
+          "minimum_pvalue": 2.5816146626087937e-07,
+          "maximum_pvalue": 0.00025706730642117547
+        },
+        {
+          "q": 11,
+          "reachable_states": 364,
+          "minimum_gap": -0.12113421654607148,
+          "maximum_gap": -0.0815658712223305,
+          "minimum_pvalue": 2.1779177312159046e-07,
+          "maximum_pvalue": 0.0004113060467321448
+        },
+        {
+          "q": 12,
+          "reachable_states": 455,
+          "minimum_gap": -0.12209518062679248,
+          "maximum_gap": -0.07877388098780325,
+          "minimum_pvalue": 1.8342292858445693e-07,
+          "maximum_pvalue": 0.0006505656299549039
+        },
+        {
+          "q": 13,
+          "reachable_states": 560,
+          "minimum_gap": -0.12306310821534472,
+          "maximum_gap": -0.07596165893998241,
+          "minimum_pvalue": 1.5421254325409285e-07,
+          "maximum_pvalue": 0.0010170586948423338
+        },
+        {
+          "q": 14,
+          "reachable_states": 680,
+          "minimum_gap": -0.12403807527726829,
+          "maximum_gap": -0.07312898436817739,
+          "minimum_pvalue": 1.2942894293943388e-07,
+          "maximum_pvalue": 0.0015712711669188639
+        },
+        {
+          "q": 15,
+          "reachable_states": 816,
+          "minimum_gap": -0.12502015888708917,
+          "maximum_gap": -0.07027563333964393,
+          "minimum_pvalue": 1.0843770603922947e-07,
+          "maximum_pvalue": 0.002398436738060357
+        },
+        {
+          "q": 16,
+          "reachable_states": 969,
+          "minimum_gap": -0.12600943724863034,
+          "maximum_gap": -0.06740137864057172,
+          "minimum_pvalue": 9.068968920179195e-08,
+          "maximum_pvalue": 0.0036165947427222074
+        },
+        {
+          "q": 17,
+          "reachable_states": 1140,
+          "minimum_gap": -0.12700598971577104,
+          "maximum_gap": -0.06450598971577104,
+          "minimum_pvalue": 7.571039585326103e-08,
+          "maximum_pvalue": 0.005386284192879477
+        },
+        {
+          "q": 18,
+          "reachable_states": 1330,
+          "minimum_gap": -0.12800989681366548,
+          "maximum_gap": -0.061589232607023425,
+          "minimum_pvalue": 6.309055409193751e-08,
+          "maximum_pvalue": 0.007921750310810782
+        },
+        {
+          "q": 19,
+          "reachable_states": 1540,
+          "minimum_gap": -0.12902124026043327,
+          "maximum_gap": -0.05865086989006296,
+          "minimum_pvalue": 5.2477781635284135e-08,
+          "maximum_pvalue": 0.01150328094580119
+        },
+        {
+          "q": 20,
+          "reachable_states": 1771,
+          "minimum_gap": -0.13004010298933322,
+          "maximum_gap": -0.055690660610151044,
+          "minimum_pvalue": 4.3569225995600065e-08,
+          "maximum_pvalue": 0.016489945337880285
+        },
+        {
+          "q": 21,
+          "reachable_states": 2024,
+          "minimum_gap": -0.1310665691714339,
+          "maximum_gap": -0.05270836021620995,
+          "minimum_pvalue": 3.610507786776965e-08,
+          "maximum_pvalue": 0.023331587846596825
+        },
+        {
+          "q": 22,
+          "reachable_states": 2300,
+          "minimum_gap": -0.1321007242387937,
+          "maximum_gap": -0.04970372049347538,
+          "minimum_pvalue": 2.9862864858163844e-08,
+          "maximum_pvalue": 0.032578466050115766
+        },
+        {
+          "q": 23,
+          "reachable_states": 2600,
+          "minimum_gap": -0.1331426549081638,
+          "maximum_gap": -0.04667648949462988,
+          "minimum_pvalue": 2.4652441190236476e-08,
+          "maximum_pvalue": 0.04488647277561337
+        },
+        {
+          "q": 24,
+          "reachable_states": 2925,
+          "minimum_gap": -0.13419244920522722,
+          "maximum_gap": -0.04362641146937807,
+          "minimum_pvalue": 2.0311596913918838e-08,
+          "maximum_pvalue": 0.06101552840237301
+        },
+        {
+          "q": 25,
+          "reachable_states": 3276,
+          "minimum_gap": -0.13525019648938952,
+          "maximum_gap": -0.040553226792419794,
+          "minimum_pvalue": 1.6702217448369495e-08,
+          "maximum_pvalue": 0.08181857874619872
+        },
+        {
+          "q": 26,
+          "reachable_states": 3654,
+          "minimum_gap": -0.13631598747913487,
+          "maximum_gap": -0.0374566718897813,
+          "minimum_pvalue": 1.3706931027777146e-08,
+          "maximum_pvalue": 0.10821880118394361
+        },
+        {
+          "q": 27,
+          "reachable_states": 4060,
+          "minimum_gap": -0.13738991427796232,
+          "maximum_gap": -0.0343364791634585,
+          "minimum_pvalue": 1.1226187825416679e-08,
+          "maximum_pvalue": 0.1411732142793697
+        },
+        {
+          "q": 28,
+          "reachable_states": 4495,
+          "minimum_gap": -0.13847207040091858,
+          "maximum_gap": -0.031192376914328634,
+          "minimum_pvalue": 9.175720230019014e-09,
+          "maximum_pvalue": 0.1816219743883919
+        },
+        {
+          "q": 29,
+          "reachable_states": 4960,
+          "minimum_gap": -0.13956255080174385,
+          "maximum_gap": -0.02802408926328237,
+          "minimum_pvalue": 7.484338969086278e-09,
+          "maximum_pvalue": 0.23042422964916565
+        },
+        {
+          "q": 30,
+          "reachable_states": 5456,
+          "minimum_gap": -0.14066145190064494,
+          "maximum_gap": -0.02483133607052912,
+          "minimum_pvalue": 6.092024544226555e-09,
+          "maximum_pvalue": 0.28828339526824975
+        },
+        {
+          "q": 31,
+          "reachable_states": 5984,
+          "minimum_gap": -0.14176887161271579,
+          "maximum_gap": -0.02161383285302587,
+          "minimum_pvalue": 4.9482777918758885e-09,
+          "maximum_pvalue": 0.35566691004423756
+        },
+        {
+          "q": 32,
+          "reachable_states": 6545,
+          "minimum_gap": -0.1428849093770207,
+          "maximum_gap": -0.018371290699977894,
+          "minimum_pvalue": 4.010697336441e-09,
+          "maximum_pvalue": 0.4327276201524314
+        },
+        {
+          "q": 33,
+          "reachable_states": 7140,
+          "minimum_gap": -0.14400966618635924,
+          "maximum_gap": -0.015103416186359242,
+          "minimum_pvalue": 3.2437552887906143e-09,
+          "maximum_pvalue": 0.5192355220188775
+        },
+        {
+          "q": 34,
+          "reachable_states": 7770,
+          "minimum_gap": -0.14514324461773176,
+          "maximum_gap": -0.011809911284398455,
+          "minimum_pvalue": 2.617745787293962e-09,
+          "maximum_pvalue": 0.6145292729232481
+        },
+        {
+          "q": 35,
+          "reachable_states": 8436,
+          "minimum_gap": -0.14628574886352463,
+          "maximum_gap": -0.008490473272973365,
+          "minimum_pvalue": 2.107883906492316e-09,
+          "maximum_pvalue": 0.7174963014133803
+        },
+        {
+          "q": 36,
+          "reachable_states": 9139,
+          "minimum_gap": -0.14743728476343432,
+          "maximum_gap": -0.005144794644857287,
+          "minimum_pvalue": 1.6935350942662909e-09,
+          "maximum_pvalue": 0.8265883314958786
+        },
+        {
+          "q": 37,
+          "reachable_states": 9880,
+          "minimum_gap": -0.14859795983715285,
+          "maximum_gap": -0.0017725630117561009,
+          "minimum_pvalue": 1.3575576652496632e-09,
+          "maximum_pvalue": 0.9398757226080269
+        },
+        {
+          "q": 38,
+          "reachable_states": 10660,
+          "minimum_gap": -0.1497678833178333,
+          "maximum_gap": 0.001626538992923643,
+          "minimum_pvalue": 1.0857429983605414e-09,
+          "maximum_pvalue": 0.9448604512000917
+        },
+        {
+          "q": 39,
+          "reachable_states": 11480,
+          "minimum_gap": -0.15094716618635928,
+          "maximum_gap": 0.005052833813640745,
+          "minimum_pvalue": 8.663399806241217e-10,
+          "maximum_pvalue": 0.9643623448731807
+        },
+        {
+          "q": 40,
+          "reachable_states": 12341,
+          "minimum_gap": -0.1521359212064396,
+          "maximum_gap": 0.008506649074684902,
+          "minimum_pvalue": 6.896519277495298e-10,
+          "maximum_pvalue": 0.9839651451519563
+        }
+      ]
+    },
+    {
+      "label": "Portfolio allocation",
+      "kind": "controlled optimization",
+      "summary": "first and second moments of three returns",
+      "n": 20,
+      "max_q": 5,
+      "state_evaluations": 21700,
+      "profile_seconds": 0.35113841597922146,
+      "queries": [
+        {
+          "key": "top_asset",
+          "label": "largest portfolio weight",
+          "base_output": 2,
+          "dti": 4,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "first_flip_fraction": 0.0020639834881320948
+        },
+        {
+          "key": "short_sale",
+          "label": "short-sale status",
+          "base_output": false,
+          "dti": 1,
+          "censored_above": null,
+          "first_witness": [
+            5
+          ],
+          "first_flip_fraction": 0.1
+        },
+        {
+          "key": "return_target",
+          "label": "expected return at least 0.4%",
+          "base_output": true,
+          "dti": 2,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            3
+          ],
+          "first_flip_fraction": 0.005263157894736842
+        },
+        {
+          "key": "risk_limit",
+          "label": "risk below 1.2%",
+          "base_output": false,
+          "dti": 1,
+          "censored_above": null,
+          "first_witness": [
+            0
+          ],
+          "first_flip_fraction": 0.1
+        }
+      ],
+      "layers": [
+        {
+          "q": 0,
+          "reachable_subsets": 1
+        },
+        {
+          "q": 1,
+          "reachable_subsets": 20
+        },
+        {
+          "q": 2,
+          "reachable_subsets": 190
+        },
+        {
+          "q": 3,
+          "reachable_subsets": 1140
+        },
+        {
+          "q": 4,
+          "reachable_subsets": 4845
+        },
+        {
+          "q": 5,
+          "reachable_subsets": 15504
+        }
+      ]
+    },
+    {
+      "label": "Sensor trend alarm",
+      "kind": "controlled monitoring",
+      "summary": "time/measurement quadratic moments",
+      "n": 24,
+      "max_q": 5,
+      "state_evaluations": 55455,
+      "profile_seconds": 0.024748958181589842,
+      "queries": [
+        {
+          "key": "significance",
+          "label": "trend significance",
+          "base_output": true,
+          "dti": 1,
+          "censored_above": null,
+          "first_witness": [
+            2
+          ],
+          "first_flip_fraction": 0.041666666666666664
+        },
+        {
+          "key": "trend_direction",
+          "label": "positive trend",
+          "base_output": true,
+          "dti": null,
+          "censored_above": 5,
+          "first_witness": null,
+          "first_flip_fraction": null
+        },
+        {
+          "key": "alarm",
+          "label": "slope alarm above 0.05",
+          "base_output": true,
+          "dti": 2,
+          "censored_above": null,
+          "first_witness": [
+            2,
+            3
+          ],
+          "first_flip_fraction": 0.010869565217391304
+        },
+        {
+          "key": "fit_quality",
+          "label": "RMSE above 0.075",
+          "base_output": true,
+          "dti": 1,
+          "censored_above": null,
+          "first_witness": [
+            0
+          ],
+          "first_flip_fraction": 0.041666666666666664
+        }
+      ],
+      "layers": [
+        {
+          "q": 0,
+          "reachable_subsets": 1
+        },
+        {
+          "q": 1,
+          "reachable_subsets": 24
+        },
+        {
+          "q": 2,
+          "reachable_subsets": 276
+        },
+        {
+          "q": 3,
+          "reachable_subsets": 2024
+        },
+        {
+          "q": 4,
+          "reachable_subsets": 10626
+        },
+        {
+          "q": 5,
+          "reachable_subsets": 42504
+        }
+      ]
+    },
+    {
+      "label": "Plurality and runoff",
+      "kind": "controlled social choice",
+      "summary": "three candidate counts",
+      "n": 101,
+      "max_q": 12,
+      "counts": [
+        39,
+        35,
+        27
+      ],
+      "state_evaluations": 455,
+      "profile_seconds": 0.00041975011117756367,
+      "queries": [
+        {
+          "key": "winner",
+          "label": "plurality winner",
+          "base_output": 0,
+          "dti": 5,
+          "censored_above": null,
+          "first_witness": [
+            5,
+            0,
+            0
+          ],
+          "first_flip_fraction": 0.007268856488005207
+        },
+        {
+          "key": "top_two",
+          "label": "top-two slate",
+          "base_output": 1,
+          "dti": 5,
+          "censored_above": null,
+          "first_witness": [
+            5,
+            0,
+            0
+          ],
+          "first_flip_fraction": 0.007268856488005207
+        },
+        {
+          "key": "close_race",
+          "label": "winner margin at most five",
+          "base_output": true,
+          "dti": 2,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            2,
+            0
+          ],
+          "first_flip_fraction": 0.11782178217821782
+        },
+        {
+          "key": "runoff",
+          "label": "runoff required",
+          "base_output": true,
+          "dti": 4,
+          "censored_above": null,
+          "first_witness": [
+            0,
+            0,
+            4
+          ],
+          "first_flip_fraction": 0.13662876491730805
+        }
+      ],
+      "layers": [
+        {
+          "q": 0,
+          "reachable_states": 1
+        },
+        {
+          "q": 1,
+          "reachable_states": 3
+        },
+        {
+          "q": 2,
+          "reachable_states": 6
+        },
+        {
+          "q": 3,
+          "reachable_states": 10
+        },
+        {
+          "q": 4,
+          "reachable_states": 15
+        },
+        {
+          "q": 5,
+          "reachable_states": 21
+        },
+        {
+          "q": 6,
+          "reachable_states": 28
+        },
+        {
+          "q": 7,
+          "reachable_states": 36
+        },
+        {
+          "q": 8,
+          "reachable_states": 45
+        },
+        {
+          "q": 9,
+          "reachable_states": 55
+        },
+        {
+          "q": 10,
+          "reachable_states": 66
+        },
+        {
+          "q": 11,
+          "reachable_states": 78
+        },
+        {
+          "q": 12,
+          "reachable_states": 91
+        }
+      ]
+    }
+  ],
+  "downstream": {
+    "privacy_rows": [
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 0.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0362462218904634,
+        "ptr_release": 0.007389056098930702,
+        "categorical_smooth_sensitivity": 0.8767237549148016
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 0.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.16357630889786628,
+        "ptr_release": 0.05459815003314428,
+        "categorical_smooth_sensitivity": 0.768644542431909
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 0.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.7203815666728688,
+        "ptr_release": 0.40342879349273497,
+        "categorical_smooth_sensitivity": 0.6738889294356728
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 0.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9545002135120286,
+        "ptr_release": 0.9161343430243721,
+        "categorical_smooth_sensitivity": 0.5908144326103588
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9939343339019848,
+        "ptr_release": 0.9886500175593788,
+        "categorical_smooth_sensitivity": 0.5179810478160117
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9993811365970828,
+        "ptr_release": 0.998463946911668,
+        "categorical_smooth_sensitivity": 0.45412628921595727
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9997921178202241,
+        "categorical_smooth_sensitivity": 0.3981433054869392
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.5999999999999999,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999718662063202,
+        "categorical_smooth_sensitivity": 0.3490616937807003
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.7999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999961925050638,
+        "categorical_smooth_sensitivity": 0.3060306788683362
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 1.9999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999994847115944,
+        "categorical_smooth_sensitivity": 0.2683043658965735
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 2.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999302632977,
+        "categorical_smooth_sensitivity": 0.2352288111288788
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 2.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999905621636,
+        "categorical_smooth_sensitivity": 0.20623068655705523
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 2.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999987227277,
+        "categorical_smooth_sensitivity": 0.18080734189695896
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 2.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.99999999982714,
+        "categorical_smooth_sensitivity": 0.1585180917040662
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 3.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999766059,
+        "categorical_smooth_sensitivity": 0.13897657658071774
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 3.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.999999999996834,
+        "categorical_smooth_sensitivity": 0.12184406606505137
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 3.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999995716,
+        "categorical_smooth_sensitivity": 0.10682358711463896
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 3.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.999999999999942,
+        "categorical_smooth_sensitivity": 0.09365477640861468
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 3.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999999921,
+        "categorical_smooth_sensitivity": 0.08210936723866685
+      },
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "epsilon": 4.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999999989,
+        "categorical_smooth_sensitivity": 0.07198723275916238
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 0.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.5443040480622823,
+        "ptr_release": 0.09948431564193383,
+        "categorical_smooth_sensitivity": 0.7388978112798028
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 0.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9937138528691868,
+        "ptr_release": 0.9747401495407266,
+        "categorical_smooth_sensitivity": 0.5459699755140832
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 0.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9997460921322494,
+        "categorical_smooth_sensitivity": 0.4034160199318436
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 0.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999974477598191,
+        "categorical_smooth_sensitivity": 0.29808321416284855
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.999999974345301,
+        "categorical_smooth_sensitivity": 0.22025303452417752
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.2,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999997421232,
+        "categorical_smooth_sensitivity": 0.16274448513764966
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999974079,
+        "categorical_smooth_sensitivity": 0.12025154386606772
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.5999999999999999,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999999739,
+        "categorical_smooth_sensitivity": 0.08885360256565465
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.7999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999999999999998,
+        "categorical_smooth_sensitivity": 0.0656537324600877
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 1.9999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.04851139921710855
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 2.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.03584496670364227
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 2.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.02648576744271867
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 2.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.019570275593490682
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 2.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.014460433802172809
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 3.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.010684782886581963
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 3.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.00789496268889531
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 3.4,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.005833570650960449
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 3.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.0043104125859407694
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 3.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.0031849544254645514
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "epsilon": 4.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 1.0,
+        "categorical_smooth_sensitivity": 0.002353355854001678
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 0.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.00553534625619195,
+        "ptr_release": 0.0018221188003905153,
+        "categorical_smooth_sensitivity": 0.9612997562462477
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 0.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.008037482548870285,
+        "ptr_release": 0.0033201169227365934,
+        "categorical_smooth_sensitivity": 0.9240972213590954
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 0.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.012191883187540001,
+        "ptr_release": 0.006049647464412944,
+        "categorical_smooth_sensitivity": 0.8883344336403334
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 0.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.019201749733529193,
+        "ptr_release": 0.011023176380641653,
+        "categorical_smooth_sensitivity": 0.853955674523601
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.03119287485057736,
+        "ptr_release": 0.020085536923187708,
+        "categorical_smooth_sensitivity": 0.8209073817646378
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.051941527747056127,
+        "ptr_release": 0.036598234443677935,
+        "categorical_smooth_sensitivity": 0.7891380659910918
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.08818617777886686,
+        "ptr_release": 0.06668633104092514,
+        "categorical_smooth_sensitivity": 0.758598230481872
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.5999999999999999,
+        "delta": 0.001,
+        "optimal_selective_release": 0.1519959801402393,
+        "ptr_release": 0.12151041751873481,
+        "categorical_smooth_sensitivity": 0.7292402940510585
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.7999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.2650542981122778,
+        "ptr_release": 0.221406416204187,
+        "categorical_smooth_sensitivity": 0.7010185169162246
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 1.9999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.4664159996248098,
+        "ptr_release": 0.4034287934927345,
+        "categorical_smooth_sensitivity": 0.6738889294356728
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 2.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.8265710714063745,
+        "ptr_release": 0.6599079906130264,
+        "categorical_smooth_sensitivity": 0.6478092636035573
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 2.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9214866589978079,
+        "ptr_release": 0.81335354790583,
+        "categorical_smooth_sensitivity": 0.6227388871961609
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 2.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9403387069770965,
+        "ptr_release": 0.8975662552550534,
+        "categorical_smooth_sensitivity": 0.5986387404667289
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 2.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9567562042711295,
+        "ptr_release": 0.9437831689552879,
+        "categorical_smooth_sensitivity": 0.5754712752902275
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 3.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9713980426920594,
+        "ptr_release": 0.9691475489783301,
+        "categorical_smooth_sensitivity": 0.553200396663213
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 3.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9848518506266999,
+        "ptr_release": 0.9830678158772865,
+        "categorical_smooth_sensitivity": 0.5317914064676742
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 3.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9976575766269916,
+        "ptr_release": 0.9907074203289683,
+        "categorical_smooth_sensitivity": 0.5112109494112246
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 3.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9993095548081347,
+        "ptr_release": 0.994900124147207,
+        "categorical_smooth_sensitivity": 0.4914269610594231
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 3.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9995452910131386,
+        "ptr_release": 0.9972011287893523,
+        "categorical_smooth_sensitivity": 0.4724086178792577
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "epsilon": 4.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9997018395751308,
+        "ptr_release": 0.998463946911668,
+        "categorical_smooth_sensitivity": 0.4541262892159572
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 0.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.00222140275816017,
+        "ptr_release": 0.0012214027581601838,
+        "categorical_smooth_sensitivity": 0.9869298337587208
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 0.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0024918246976412704,
+        "ptr_release": 0.0014918246976413085,
+        "categorical_smooth_sensitivity": 0.9740304967630162
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 0.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.002822118800390509,
+        "ptr_release": 0.0018221188003905153,
+        "categorical_smooth_sensitivity": 0.9612997562462479
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 0.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.003225540928492468,
+        "ptr_release": 0.0022255409284924754,
+        "categorical_smooth_sensitivity": 0.9487354086244082
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0037182818284590452,
+        "ptr_release": 0.0027182818284590127,
+        "categorical_smooth_sensitivity": 0.9363352791146992
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0043201169227365475,
+        "ptr_release": 0.0033201169227365934,
+        "categorical_smooth_sensitivity": 0.9240972213590954
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0050551999668446744,
+        "ptr_release": 0.004055199966844669,
+        "categorical_smooth_sensitivity": 0.9120191170528279
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.5999999999999999,
+        "delta": 0.001,
+        "optimal_selective_release": 0.005953032424395114,
+        "ptr_release": 0.004953032424395154,
+        "categorical_smooth_sensitivity": 0.9000988755777227
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.7999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.007049647464412945,
+        "ptr_release": 0.006049647464412944,
+        "categorical_smooth_sensitivity": 0.8883344336403334
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 1.9999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.008389056098930649,
+        "ptr_release": 0.007389056098930702,
+        "categorical_smooth_sensitivity": 0.8767237549148016
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 2.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.010025013499434118,
+        "ptr_release": 0.009025013499434076,
+        "categorical_smooth_sensitivity": 0.8652648296903865
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 2.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.012023176380641602,
+        "ptr_release": 0.011023176380641653,
+        "categorical_smooth_sensitivity": 0.8539556745236011
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 2.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.014463738035001693,
+        "ptr_release": 0.013463738035001671,
+        "categorical_smooth_sensitivity": 0.8427943318948938
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 2.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.01744464677109705,
+        "ptr_release": 0.016444646771097027,
+        "categorical_smooth_sensitivity": 0.8317788698698197
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 3.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.02108553692318767,
+        "ptr_release": 0.020085536923187708,
+        "categorical_smooth_sensitivity": 0.8209073817646378
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 3.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.025532530197109344,
+        "ptr_release": 0.024532530197109326,
+        "categorical_smooth_sensitivity": 0.8101779858162808
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 3.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.03096410004739701,
+        "ptr_release": 0.029964100047397024,
+        "categorical_smooth_sensitivity": 0.7995888248566372
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 3.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.03759823444367799,
+        "ptr_release": 0.036598234443677935,
+        "categorical_smooth_sensitivity": 0.7891380659910918
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 3.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.045701184493300816,
+        "ptr_release": 0.04470118449330085,
+        "categorical_smooth_sensitivity": 0.7788239002812667
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "epsilon": 4.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.055598150033144236,
+        "ptr_release": 0.05459815003314428,
+        "categorical_smooth_sensitivity": 0.768644542431909
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 0.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.007760887184684417,
+        "ptr_release": 0.0022255409284924754,
+        "categorical_smooth_sensitivity": 0.9487354086244082
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 0.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.0129905149732654,
+        "ptr_release": 0.004953032424395154,
+        "categorical_smooth_sensitivity": 0.9000988755777227
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 0.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.023215059568181602,
+        "ptr_release": 0.011023176380641653,
+        "categorical_smooth_sensitivity": 0.8539556745236011
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 0.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.04373427993063856,
+        "ptr_release": 0.024532530197109326,
+        "categorical_smooth_sensitivity": 0.8101779858162808
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.08579102488372159,
+        "ptr_release": 0.05459815003314428,
+        "categorical_smooth_sensitivity": 0.768644542431909
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.2,
+        "delta": 0.001,
+        "optimal_selective_release": 0.17345194526579097,
+        "ptr_release": 0.12151041751873481,
+        "categorical_smooth_sensitivity": 0.7292402940510585
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.3586125852050195,
+        "ptr_release": 0.27042640742615276,
+        "categorical_smooth_sensitivity": 0.6918560883619145
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.5999999999999999,
+        "delta": 0.001,
+        "optimal_selective_release": 0.7538410180123211,
+        "ptr_release": 0.5846106817065161,
+        "categorical_smooth_sensitivity": 0.6563883687013257
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.7999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.8786795914629475,
+        "ptr_release": 0.81335354790583,
+        "categorical_smooth_sensitivity": 0.6227388871961609
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 1.9999999999999998,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9279225934619354,
+        "ptr_release": 0.9161343430243719,
+        "categorical_smooth_sensitivity": 0.5908144326103588
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 2.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9808943301187929,
+        "ptr_release": 0.9623167312261308,
+        "categorical_smooth_sensitivity": 0.5605265721437866
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 2.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9929681483516568,
+        "ptr_release": 0.9830678158772865,
+        "categorical_smooth_sensitivity": 0.5317914064676742
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 2.6,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9956430158645094,
+        "ptr_release": 0.9923918792478991,
+        "categorical_smooth_sensitivity": 0.5045293373180576
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 2.8,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9974311521362005,
+        "ptr_release": 0.9965814509835798,
+        "categorical_smooth_sensitivity": 0.4786648470034493
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 3.0,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9986257794644227,
+        "ptr_release": 0.998463946911668,
+        "categorical_smooth_sensitivity": 0.45412628921595727
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 3.1999999999999997,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9994232902493292,
+        "ptr_release": 0.9993098068569907,
+        "categorical_smooth_sensitivity": 0.4308456905663874
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 3.4,
+        "delta": 0.001,
+        "optimal_selective_release": 0.9999551989423715,
+        "ptr_release": 0.9996898762300108,
+        "categorical_smooth_sensitivity": 0.40875856229356683
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 3.6,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9998606524076826,
+        "categorical_smooth_sensitivity": 0.3878037216263127
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 3.8,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999373870906918,
+        "categorical_smooth_sensitivity": 0.367923122303206
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "epsilon": 4.0,
+        "delta": 0.001,
+        "optimal_selective_release": 1.0,
+        "ptr_release": 0.9999718662063202,
+        "categorical_smooth_sensitivity": 0.3490616937807002
+      }
+    ],
+    "robust_rows": [
+      {
+        "application": "Criteo visit lift",
+        "query": "risk ratio at least 1.5",
+        "rho": 11,
+        "first_flip_fraction": 4.415924619355891e-14,
+        "uniform_trials_for_95pct_detection": 67839298262091
+      },
+      {
+        "application": "HMDA approval audit",
+        "query": "significance decision",
+        "rho": 24,
+        "first_flip_fraction": 1.226989604941056e-38,
+        "uniform_trials_for_95pct_detection": 244153027987380909043023803048863465472
+      },
+      {
+        "application": "Portfolio allocation",
+        "query": "largest portfolio weight",
+        "rho": 4,
+        "first_flip_fraction": 0.0020639834881320948,
+        "uniform_trials_for_95pct_detection": 1450
+      },
+      {
+        "application": "Sensor trend alarm",
+        "query": "slope alarm above 0.05",
+        "rho": 2,
+        "first_flip_fraction": 0.010869565217391304,
+        "uniform_trials_for_95pct_detection": 275
+      },
+      {
+        "application": "Plurality and runoff",
+        "query": "plurality winner",
+        "rho": 5,
+        "first_flip_fraction": 0.007268856488005207,
+        "uniform_trials_for_95pct_detection": 411
+      }
+    ],
+    "reuse": [
+      {
+        "application": "Criteo visit lift",
+        "declared_queries": 5,
+        "shared_state_evaluations": 7315,
+        "query_by_query_state_evaluations": 36575,
+        "search_reuse_factor": 5
+      },
+      {
+        "application": "HMDA approval audit",
+        "declared_queries": 5,
+        "shared_state_evaluations": 135751,
+        "query_by_query_state_evaluations": 678755,
+        "search_reuse_factor": 5
+      },
+      {
+        "application": "Portfolio allocation",
+        "declared_queries": 4,
+        "shared_state_evaluations": 21700,
+        "query_by_query_state_evaluations": 86800,
+        "search_reuse_factor": 4
+      },
+      {
+        "application": "Sensor trend alarm",
+        "declared_queries": 4,
+        "shared_state_evaluations": 55455,
+        "query_by_query_state_evaluations": 221820,
+        "search_reuse_factor": 4
+      },
+      {
+        "application": "Plurality and runoff",
+        "declared_queries": 4,
+        "shared_state_evaluations": 455,
+        "query_by_query_state_evaluations": 1820,
+        "search_reuse_factor": 4
+      }
+    ]
+  },
+  "total_seconds": 0.46617720811627805
+}

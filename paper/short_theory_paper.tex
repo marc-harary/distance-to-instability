@@ -1,0 +1,1834 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{aliascnt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=1.6em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{theorem}{theorems}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{proposition}{proposition}{propositions}
+\crefname{corollary}{corollary}{corollaries}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\RepoURL}{https://github.com/marc-harary/distance-to-instability}
+
+\hypersetup{
+  pdftitle={Computing Distance to Instability from Additive Summaries},
+  pdfauthor={Marc Harary (mharary2@illinois.edu)},
+  pdfsubject={A concise theory of attainable summaries, finite-support addition, and distance to instability},
+  pdfkeywords={distance to instability, additive summaries, bounded replacement, Pearson correlation, robust statistics, differential privacy}
+}
+
+\title{Computing Distance to Instability from Additive Summaries}
+\author{Marc Harary\\[-1pt]
+\small Department of Computer Science, University of Illinois Urbana--Champaign\\[-1pt]
+\small \href{mailto:mharary2@illinois.edu}{\texttt{mharary2@illinois.edu}}\\[-1pt]
+\small Correspondence: \href{mailto:hararymarc2@gmail.com}{\texttt{hararymarc2@gmail.com}}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-.8em}
+
+\begin{abstract}
+A dataset is unstable for a statistical decision if replacing one record
+can change the decision. For decisions based on fixed-dimensional sums of
+record features, we compute the fewest replacements needed to reach an
+unstable dataset. This distance to instability (DTI) applies, for example,
+to tests of means, covariances, and regression coefficients. Each replacement
+subtracts an observed feature vector and adds one from the public domain.
+The attainable sums at each radius serve every decision on the same features.
+The construction is exact for real-algebraic record features and semialgebraic
+descriptions of the domain, feature map, and decision regions over an
+explicitly represented real-algebraic field.
+
+On a lattice, convolution computes removal sums in pseudopolynomial time.
+Weak NP-completeness rules out a general strongly polynomial exact algorithm
+unless $\mathrm P=\mathrm{NP}$. At a differentiable extremum, the added records
+are critical points of one score restricted to their respective strata.
+For degree-$\ell$ features on a $p$-dimensional box, an extremal batch uses
+at most $(\ell+1)^p$ distinct values if each face has finitely many critical
+points, all nonsingular. For Pearson correlation on a rectangle with positive
+retained variances, two points suffice and can be necessary. At fixed radius
+and feature family, the polynomially many subproblems can be solved in
+parallel. DTI determines categorical smooth sensitivity and the maximum
+probability of private release when every answer must agree with the observed
+decision and abstention is allowed.
+
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+Distance to instability; attainable regions; additive summaries; bounded
+replacement; robust statistics; propose--test--release; Pearson correlation.
+
+\smallskip
+\noindent\textbf{Disclosure.}
+The author conceived and directed the work, extending his earlier analysis of
+local and $k$-ary sensitivity of Pearson correlation \citep{harary2024efficient}.
+Generative-AI tools assisted with derivations, checking, software, experiments,
+formalization, and editing.  The author selected the claims, reviewed the
+arguments and artifacts, and assumes responsibility for the paper.
+
+\section{Introduction}
+
+How many replacements would make a significant correlation nonsignificant,
+or reverse the sign of a fitted regression coefficient? Each question asks
+how far the observed dataset lies from another with a different decision.
+Let $f$ be a categorical decision. On the undirected graph joining datasets
+that differ by one allowed edit, write $d$ for shortest-path distance. The distance from $D$ to a different label is
+
+\begin{equation}
+ \rho_f(D)=\min\{d(D,D'): f(D')\ne f(D)\}.
+ \label{eq:opposite-radius}
+\end{equation}
+A dataset is locally unstable if a neighbor has a different label. When
+$\rho_f(D)$ is finite, the penultimate dataset on a shortest path to an
+opposite label is unstable. No closer dataset can be unstable, since one
+more edit would then suffice to reach an opposite label. Thus the distance
+to instability is $d_{\rm inst}(D)=\rho_f(D)-1$. Both distances are infinite
+on a component with a single label.
+
+Classical propose--test--release (PTR) uses this distance because, wherever
+it is finite, one edit changes it by at most one. Even a useful lower bound
+can be difficult to compute \citep{dworkroth2014}. Exact algorithms exist
+for particular discrete problems. To our knowledge, this is the first exact
+method that applies across the class of moment-based decisions studied here.
+
+Each record $z$ contributes a feature vector $\psi(z)$. The statistic depends
+only on the sample size and the sum of these vectors,
+
+\begin{equation}
+ M_\psi(D)=\sum_{z\in D}\psi(z),\qquad
+ T(D)=\phi\bigl(|D|,M_\psi(D)\bigr),
+ \label{eq:additive-summary}
+\end{equation}
+where $\psi:\X\to\R^{d_\psi}$ has dimension independent of the sample size.
+The map $\phi$ may be nonlinear.  Means, variances, covariance matrices,
+Pearson correlation, fixed-dimensional least squares, finite contingency
+tables, and many moment tests have this form.
+
+To find the summaries reachable in $q$ replacements, subtract the feature
+sum of any $q$ observed records from $M_\psi(D)$ and add the feature sum
+of any $q$ records in the public domain (\cref{thm:factorization,fig:decomposition}).
+The first radius at which a reachable summary has a different label is
+$\rho_f(D)$. A subset and a replacement batch that realize that summary
+identify the edits. A new cutoff for the same statistic changes only which
+summaries carry the opposite label (\cref{thm:profile-to-dti,cor:privacy}).
+
+On a lattice, the removal sums form a multidimensional subset-sum problem.
+Exact convolution is pseudopolynomial in the coordinate ranges and admits
+parallel and sparse implementations.  The sparse running time depends on how many distinct pairs of subset size
+and feature sum occur across all subsets (\cref{thm:lattice}).  Weak
+NP-completeness rules out a general strongly polynomial exact algorithm
+unless $\mathrm P=\mathrm{NP}$ (\cref{thm:hardness}).  When certification
+suffices, sorting the observed coordinates gives outer boxes for all radii
+through $K$ in $O(d_\psi n\log n+d_\psi K)$ work.  A box contained in the
+observed decision region certifies stability.  A box extending outside it
+may contain summaries that no edits attain.
+
+For continuous additions the unknowns are the locations of the added
+records.  At a differentiable extremum the locations are critical points of a
+common score, each on its own stratum (\cref{thm:common-score}).  If the
+features have degree at most $\ell$ on a $p$-box and the score is
+face-regular, at most $(\ell+1)^p$ locations occur (\cref{cor:box-bound}).
+Pearson correlation (PCC) is our worked example.  On a rectangle with positive retained variances, two distinct record
+values suffice for either endpoint, and some endpoints require both (\cref{thm:pcc-two}).  For fixed
+edit radius and feature family the number of candidates is polynomial in
+the sample size.  Polylogarithmic parallel depth for the full computation
+requires a fixed-dimensional endpoint solver with that depth in the stated
+real-arithmetic model (\cref{thm:runtime}).
+
+\paragraph{Formal verification.}
+Lean~4 checks the moment identities for merging datasets, the nesting of
+attainable sets, the PCC derivatives, and the nine-candidate localization
+under its stated hypotheses. For the two-point bound, it checks the
+mean-saddle argument, the localization step, and the boundary signs. The
+assembly of that proof, the factorization, the general support and complexity
+bounds, and the private-release theorem have paper proofs. The
+\href{\RepoURL/blob/main/formalization/SHORT_PAPER.md}{verification table}
+identifies the formal statements. The \href{\RepoURL}{repository} provides
+the pinned build, theorem registry, longer monograph, and experiment code
+and data.
+
+\paragraph{Relation to prior work.}
+Classical robust statistics studies influence, contamination, and breakdown
+\citep{hampel1986robust,zuo2001breakdown}.
+\citet{keavellamedina2026threshold} study how much contamination suffices
+to cause a prescribed deviation and derive such thresholds for several
+estimators and tests.  Deletion audits estimate how few
+observations can overturn an empirical conclusion, including the sign of an
+ordinary least-squares coefficient
+\citep{broderick2023automatic,moitrarohatgi2023auditing}.
+\citet{dick2023subset} use performance on large subsets of the observed
+dataset to benchmark private estimators.  Our deletion profile retains the
+worst attainable value for a given statistic, and a realizing deletion set
+can be recovered from its construction.
+
+In differential privacy, distance-based PTR uses separation from an unstable
+set, and smooth sensitivity discounts local changes by their distance from
+the observed dataset \citep{dworklei2009,nissim2007smooth,dworkroth2014}.
+The score--test--release construction of \citet{shen2026efficientptr}
+lower-bounds the distance to a region of excessive local sensitivity using
+tractable, estimator-specific safety scores.  Here the target consists of summaries whose label differs from the observed
+one. The first exact set that meets the target gives the reversal radius. An
+outer set disjoint from the target certifies that more edits are needed.
+
+Finite moment representations often allow arbitrary nonnegative weights
+\citep{tchakaloff1957formules,winkler1988extreme}. Approximate optimal
+design likewise assigns real masses to design points
+\citep{kieferwolfowitz1960equivalence}. Each added record in a
+finite dataset has weight one.  Even when the record locations vary
+continuously, a location can occur only an integer number of times.  A
+free-weight moment representation need not correspond to a batch of the
+prescribed size.
+
+\section{Attainable summaries under bounded replacement}
+
+Let $D=(z_1,\ldots,z_n)$ be an indexed multiset in a public compact domain
+$\X\subset\R^p$.  For two size-$n$ multisets, define the replacement distance
+\begin{equation}
+d_{\rm rep}(D,D')=n-\max\{|A|:A\text{ is a common submultiset of }D,D'\}.
+ \label{eq:replacement-distance}
+\end{equation}
+Write $\A_K^{\rm rep}(D;T)$ for the values of $T$ on datasets at replacement
+distance at most $K$ from $D$.  For each integer $q\ge0$, define the possible
+removed and added feature sums by
+\begin{align}
+ \U_q(D)&=\left\{\sum_{i\in I}\psi(z_i):I\subseteq[n],\ |I|=q\right\},
+ \label{eq:removal-set}\\
+ \V_q(\X)&=\left\{\sum_{j=1}^q\psi(u_j):u_j\in\X\right\},
+ \label{eq:addition-set}
+\end{align}
+with $\U_0=\V_0=\{0\}$.  For $q\le n$, one may pad a shorter edit by
+replacing additional records with themselves.  The $q$-record layer thus
+contains all states at distance at most $q$.
+
+\begin{theorem}[Exact replacement factorization]
+\label{thm:factorization}
+For every statistic of the form \eqref{eq:additive-summary} and every integer
+$K\ge0$, write $K_*=\min\{K,n\}$.  Then
+\begin{equation}
+ \A_K^{\rm rep}(D;T)
+ =\bigcup_{q=0}^{K_*}
+ \left\{\phi\bigl(n,M_\psi(D)-u+v\bigr):
+ u\in\U_q(D),\ v\in\V_q(\X)\right\}.
+ \label{eq:factorization}
+\end{equation}
+The identity also holds before applying $\phi$, giving the exact reachable
+summary set.
+\end{theorem}
+
+\begin{proof}
+Take $D'$ at replacement distance $q\le K$ from $D$.  Removing a largest
+common submultiset from both datasets leaves $q$ original records and $q$
+new ones.  Their respective feature sums $u$ and $v$ satisfy
+$M_\psi(D')=M_\psi(D)-u+v$.  Conversely, choose a subset realizing
+$u\in\U_q(D)$ and a batch realizing $v\in\V_q(\X)$.  Replacing the subset
+with that batch takes at most $q$ edits and attains the stated summary.
+No two size-$n$ datasets are more than $n$ replacements apart.
+\end{proof}
+
+\paragraph{Add/remove adjacency.}
+For arbitrary finite multisets $D,D'$, define
+\[
+ d_\pm(D,D')=|D|+|D'|-2\max\{|A|:A\text{ is a common submultiset}\}.
+\]
+One edge inserts or deletes one record.  Write $\A_K^\pm(D;T)$ for the
+values attainable within $K$ such edits.
+\begin{corollary}[Add/remove factorization]
+\label{thm:add-remove}
+If $|D|=n$, then
+\begin{equation}
+ \A_K^\pm(D;T)=
+ \bigcup_{a=0}^{\min\{K,n\}}\ \bigcup_{b=0}^{K-a}
+ \left\{\phi\bigl(n-a+b,M_\psi(D)-u+v\bigr):
+ u\in\U_a(D),\ v\in\V_b(\X)\right\}.
+ \label{eq:add-remove}
+\end{equation}
+For fixed $(a,b,u)$, the addition problem has retained summary
+$M_\psi(D)-u$, batch size $b$, and final size $n-a+b$.  The localization
+result below applies when its differentiability hypotheses hold.
+\end{corollary}
+
+\begin{proof}
+For a largest common submultiset $A$, write $D=A\uplus R$ and
+$D'=A\uplus B$.  Then $|R|+|B|=d_\pm(D,D')$, and additivity gives the stated
+summary.  Conversely, delete the $a$ records realizing $u$ and insert the
+$b$ records realizing $v$.  This uses at most $K$ edits.
+\end{proof}
+
+A dataset at replacement distance $q$ lies on the slice $a=b=q$.  Its
+add/remove distance is $2q$.  The edit metric therefore affects both DTI and
+the associated privacy calibration.
+
+\begin{proposition}[Scalar interval profiles]
+\label{prop:intervals}
+Fixing the indices allowed to change defines a replacement cell. Suppose
+$\X$ is compact and path-connected and the scalar statistic $T$ is defined
+and continuous on every such cell at radius $K$.  Then
+$\A_K^{\rm rep}(D;T)$ is a compact interval.  Its endpoints are attained,
+and the intervals are nested in $K$.  For a partial statistic continuous on
+its defined cells, each compact connected defined cell has a compact interval
+as its image.  Undefined states receive separate categorical values.
+\end{proposition}
+
+\begin{proof}
+Fixing the edited indices gives a product of at most $K$ copies of $\X$,
+hence a compact path-connected cell.  Every cell contains $D$ by
+self-replacement, so their finite union is compact and path-connected.
+Its continuous scalar image is a compact interval.  Increasing $K$ enlarges
+the edit ball, so the images are nested.  On a compact connected defined
+cell, continuity gives the same interval and attainment conclusions.
+\end{proof}
+
+For a total continuous scalar statistic under \cref{prop:intervals}, a
+threshold decision changes within radius $K$ exactly when
+$[T_K^\downarrow,T_K^\uparrow]$ contains a value with the opposite label.
+At the threshold itself, use the label assigned by the decision rule.  For a partial
+statistic, test the defined cells and the reachable undefined labels
+separately.
+
+\paragraph{Three records and a mean threshold.}
+Take $D=(0,1,3)$, public domain $\X=[0,4]$, and the decision
+$f(D)=\one\{\bar z\ge3\}$.  Here $\psi(z)=z$, $M_\psi(D)=4$, and
+$\phi(n,m)=m/n$.  With one replacement,
+\[
+ \U_1(D)=\{0,1,3\},\qquad \V_1(\X)=[0,4],
+\]
+so the exact reachable sum set is
+$\bigcup_{u\in\U_1}[4-u,8-u]=[1,8]$.  Every radius-one mean is therefore at
+most $8/3$, and the observed label cannot change.  With two replacements,
+$\U_2(D)=\{1,3,4\}$ and $\V_2(\X)=[0,8]$, giving the reachable sum interval
+$[0,11]$.  Replacing $0$ by $4$ gives $(4,1,3)$, whose mean is $8/3$.
+Replacing $1$ by $4$ then gives $(4,4,3)$, whose mean is $11/3$.  Thus
+$\rho_f(D)=2$ and $d_{\rm inst}(D)=1$.  The first edit reaches a dataset
+where one further edit reverses the label.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,node distance=7mm and 15mm]
+\tikzset{box/.style={draw=blue!55!black,rounded corners=2pt,fill=blue!3,
+ minimum height=8mm,align=center,inner xsep=6pt},
+ arr/.style={->,blue!60!black,line width=.9pt}}
+\node[box] (m) {$M_\psi(D)$};
+\node[box,right=of m] (r) {$M_\psi(D)-u$\\[-2pt]{\scriptsize $u\in\U_q(D)$}};
+\node[box,right=of r] (a) {$M_\psi(D)-u+v$\\[-2pt]{\scriptsize $v\in\V_q(\X)$}};
+\node[box,right=of a] (o) {$\phi(n,\cdot)$\\attainable output};
+\draw[arr] (m)--node[above=2pt,font=\scriptsize] {remove $q$}(r);
+\draw[arr] (r)--node[above=2pt,font=\scriptsize] {add $q$}(a);
+\draw[arr] (a)--(o);
+\node[orange!75!black,below=3mm of r,align=center,font=\scriptsize]
+ {subset-sum reachability\\exact on a lattice};
+\node[green!40!black,below=3mm of a,align=center,font=\scriptsize]
+{common-score localization\\at regular endpoints};
+\end{tikzpicture}
+\caption{A replacement subtracts a sum of observed feature vectors and adds
+a sum of the same number of feasible feature vectors.  Both depend on
+$\psi$.  The final map $\phi$ determines which values are extremal.}
+\label{fig:decomposition}
+\end{figure}
+
+A single reachable set can answer several questions. For example, crossing
+a significance threshold and reaching a singular covariance matrix correspond
+to intersections with two different regions of the same moment space.
+
+A continuous objective attains both endpoints on a compact batch domain.
+Without bounds on the added records, a single observation can make a mean or
+variance arbitrarily large. Correlation illustrates a different difficulty.
+Adding $(t,t)$ or $(t,-t)$ to noncollinear bivariate data drives the correlation
+toward $1$ or $-1$, respectively, as $|t|\to\infty$. Neither value can occur
+after finitely many additions because the original records remain noncollinear.
+For attainment it also suffices that the reachable feature image be compact
+and the objective continuous there.
+
+\paragraph{Representative families.}
+\Cref{tab:families} records the feature maps behind several familiar
+statistics.  Here $\operatorname{vech}$ stores the upper triangle of a
+symmetric matrix and $x$ includes an intercept when appropriate.  A fixed
+monotone calibration of any displayed statistic can be absorbed into $\phi$,
+so the corresponding test uses the same summary.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{.19\linewidth}
+>{\raggedright\arraybackslash}p{.31\linewidth}
+>{\raggedright\arraybackslash}p{.10\linewidth}
+>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+Family & Per-record feature $\psi$ & Degree & Derived quantities\\
+\midrule
+Means and contrasts
+& $z$
+& $1$
+& means, paired differences, fixed contrasts\\
+Covariance and scatter
+& $(z,\operatorname{vech}(zz^\top))$
+& $2$
+& variance, covariance, Hotelling-type moments\\
+Pearson correlation
+& $(x,y,x^2,y^2,xy)$
+& $2$
+& $r$, $t$ statistic, two-sided $p$-value\\
+Fixed-dimensional OLS
+& $(x,y,\operatorname{vech}(xx^\top),xy,y^2)$
+& $2$
+& coefficients, $R^2$, residual variance, $t/F$ decisions\\
+Finite contingency table
+& one-hot cell vector
+& --
+& proportions, odds ratios, chi-square decisions\\
+Polynomial moments
+& monomials through degree $\ell$
+& $\ell$
+& method-of-moments and polynomial boundaries\\
+\bottomrule
+\end{tabular}
+\caption{Fixed-dimensional summaries and the statistics they determine.
+Pearson correlation and least squares both use quadratic features,
+although the resulting statistics are nonlinear functions of the sums.}
+\label{tab:families}
+\end{table}
+
+On the nonsingular OLS branch, the table's feature sums determine
+$\widehat\beta=(\sum xx^\top)^{-1}\sum xy$.  Singular Gram matrices form a
+separate semialgebraic stratum and may themselves be designated unsafe.
+For a partial statistic, one can compute reachability in the full summary
+space before assigning labels to defined, singular, or boundary states.
+
+\section{Finite localization of continuous additions}
+
+All records in an added batch affect the same final summary.  Fix the
+retained summary $m$ and the final sample size $n$.  For a batch
+$B=(u_1,\ldots,u_q)\in\X^q$, the scalar objective is
+\begin{equation}
+ F_m(B)=\phi\left(n,m+\sum_{i=1}^q\psi(u_i)\right).
+ \label{eq:batch-objective}
+\end{equation}
+Assume that $\X$ has a finite $C^1$ stratification, including its boundary
+faces, and that $\psi$ is $C^1$ on each stratum.
+
+\begin{theorem}[Common-score localization]
+\label{thm:common-score}
+Let $B^*=(u_1^*,\ldots,u_q^*)$ be a local extremum of
+\eqref{eq:batch-objective}, with final summary
+$m^*=m+\sum_i\psi(u_i^*)$.  Suppose $\phi(n,\cdot)$ is differentiable at
+$m^*$ and put
+\begin{equation}
+ g^*=\nabla_m\phi(n,m^*),\qquad
+ h_{g^*}(z)=\langle g^*,\psi(z)\rangle.
+ \label{eq:common-score}
+\end{equation}
+If $u_i^*$ lies in the relative interior of a stratum $S_i$, then
+\begin{equation}
+ D(\psi|_{S_i})(u_i^*)^\top g^*=0.
+ \label{eq:stationarity}
+\end{equation}
+Consequently, if the union of the stratumwise critical sets of $h_{g^*}$ has
+$C$ points, the extremal batch is supported on at most $C$ points, with
+integer multiplicities summing to $q$.
+\end{theorem}
+
+\begin{proof}
+Vary only record $u_i$ along $S_i$.  The chain rule gives
+\[
+ \nabla_{S_i,u_i}F_m(B^*)
+ =D(\psi|_{S_i})(u_i^*)^\top
+   \nabla_m\phi(n,m^*),
+\]
+so first-order stationarity gives \eqref{eq:stationarity}.  The vector
+$g^*$ is the same for every record.  If the union of the critical sets has
+$C$ points, grouping equal record values gives at most $C$ support points
+with integer multiplicities summing to $q$.
+\end{proof}
+
+The score depends on the final summary.  An endpoint calculation must
+therefore solve the stationarity equations together with the requirement
+that the gradient of $\phi(n,\cdot)$ at the resulting summary equals $g^*$.  At a polyhedral boundary, the
+normal-cone inequalities also constrain feasible one-sided derivatives.
+A zero gradient, a singular branch, or a positive-dimensional critical set
+can leave infinitely many candidates.  Such a branch needs a separate support
+argument or direct optimization over all $q$ records.
+
+For polynomial features on a box, the face structure gives an explicit
+count.  Call a score with $g\ne0$ \emph{face-regular} if on every relatively
+open face it has finitely many tangential critical points, all nonsingular
+in local coordinates.  Vertices count as zero-dimensional faces.
+
+\begin{corollary}[Polynomial box bound]
+\label{cor:box-bound}
+Let $\X$ be a nondegenerate $p$-dimensional box and let each coordinate of
+$\psi$ be a polynomial of degree at most $\ell\ge1$.  On every face-regular
+score branch,
+\begin{equation}
+ C\le \sum_{s=0}^p\binom ps2^{p-s}(\ell-1)^s=(\ell+1)^p.
+ \label{eq:box-bound}
+\end{equation}
+Thus an extremal $q$-batch has a representative supported on at most
+$\min\{q,(\ell+1)^p\}$ record values.
+\end{corollary}
+
+\begin{proof}
+On an $s$-dimensional face, tangential stationarity gives $s$ polynomial
+equations of degree at most $\ell-1$.  The nonsingular critical points are
+isolated zeros, so B\'ezout's bound gives at most $(\ell-1)^s$ on this face.
+Each vertex contributes one candidate, with $0^0=1$ when $\ell=1$.  There are
+$\binom ps2^{p-s}$ faces of dimension $s$.  Summing over $s$ gives
+\eqref{eq:box-bound} by the binomial theorem.
+\end{proof}
+
+For quadratic features each face contributes at most one regular critical
+point, so the bound is $3^p$.  Although candidate locations can vary
+continuously, their masses in the empirical distribution of a nonempty batch
+are $a_j/q$, where $a_j\in\mathbb N_0$ and $\sum_j a_j=q$.  An arbitrary
+choice of weights need not have this form.
+
+\Cref{fig:domain-atlas} illustrates how changing the public record domain
+changes the strata on which the score must be critical.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \tikzset{domshape/.style={draw=gray!75,fill=gray!3,line width=.9pt},
+           vertex/.style={rectangle,fill=blue!65!black,draw=blue!65!black,
+                          minimum size=4.2pt,inner sep=0pt},
+           boundary/.style={rectangle,rotate=45,fill=orange!82,draw=orange!60!black,
+                            minimum size=4.5pt,inner sep=0pt},
+           interior/.style={circle,fill=green!58!black,draw=green!45!black,
+                            minimum size=4.7pt,inner sep=0pt}}
+
+  \begin{scope}
+    \node[font=\bfseries] at (1.55,3.20) {(a) Box};
+    \draw[domshape] (.28,.74) rectangle (2.82,2.62);
+    \foreach \x/\y in {.28/.74,2.82/.74,.28/2.62,2.82/2.62}
+      \node[vertex] at (\x,\y) {};
+    \node[boundary] at (1.84,.74) {};
+    \node[boundary] at (.28,1.83) {};
+    \node[interior] at (1.58,1.63) {};
+  \end{scope}
+
+  \begin{scope}[xshift=4.05cm]
+    \node[font=\bfseries] at (1.55,3.20) {(b) Simplex};
+    \draw[domshape] (.25,.74)--(2.88,.74)--(1.55,2.66)--cycle;
+    \foreach \x/\y in {.25/.74,2.88/.74,1.55/2.66}
+      \node[vertex] at (\x,\y) {};
+    \node[boundary] at (.92,1.72) {};
+    \node[boundary] at (2.20,1.72) {};
+    \node[interior] at (1.56,1.43) {};
+  \end{scope}
+
+  \begin{scope}[xshift=8.10cm]
+    \node[font=\bfseries,align=center] at (1.55,3.28)
+      {(c) Smooth\\compact set};
+    \draw[domshape] (1.55,1.67) ellipse (1.35 and .96);
+    \node[boundary] at (.23264,1.45944) {};
+    \node[interior] at (1.48,1.62) {};
+    \draw[->,gray!70,line width=.7pt] (2.81859,1.99834)--(3.29037,2.23981);
+    \node[boundary] at (2.81859,1.99834) {};
+    \node[anchor=west,gray!75!black] at (3.20,2.40) {normal};
+  \end{scope}
+
+  \begin{scope}[xshift=12.15cm]
+    \node[font=\bfseries,align=center] at (1.55,3.28)
+      {(d) Category\\$\times$ interval};
+    \foreach \x/\lab/\mid in {.48/{c_1}/1.37,1.55/{c_2}/1.88,2.62/{c_3}/1.18}{
+      \draw[domshape,line width=1.2pt] (\x,.79)--(\x,2.53);
+      \node[vertex] at (\x,.79) {};
+      \node[vertex] at (\x,2.53) {};
+      \node[boundary] at (\x,\mid) {};
+      \node[below=3pt] at (\x,.79) {$\lab$};
+    }
+  \end{scope}
+
+  \node[vertex] at (3.15,.18) {};
+  \node[anchor=west] at (3.29,.18) {zero-dimensional stratum};
+  \node[boundary] at (7.45,.18) {};
+  \node[anchor=west] at (7.59,.18) {face-critical point};
+  \node[interior] at (11.43,.18) {};
+  \node[anchor=west] at (11.57,.18) {interior critical point};
+\end{tikzpicture}
+\caption{Candidate locations for a score with finitely many critical points
+on each stratum.  A vertex is automatically critical on its own stratum.
+On an edge, face, or interior, the score must be stationary along that
+stratum.  The symbols mark possible locations.  Feasibility and the
+one-sided derivative signs can rule out candidates at the boundary.}
+\label{fig:domain-atlas}
+\end{figure}
+
+\paragraph{Exceptional branches.}
+A statistic can admit a support bound even when the common score fails the
+regularity test.  For correlation with nondegenerate retained data,
+\cref{thm:pcc-two} obtains that bound from the geometry of the box.
+A second route keeps all $q$ records as variables.  Suppose the public
+domain, the feature graph, and the relevant graph of $\phi$ are compact semialgebraic
+sets described over an explicitly represented real-algebraic field. Suppose
+the retained data are represented over that field as well.  For fixed
+$q$, quantifier elimination can test which output values are attainable,
+and algebraic sample-point construction can produce a batch attaining an
+endpoint \citep{basupollackroy2006}.  The same method tests reachability of
+a separately specified semialgebraic undefined stratum and includes
+disconnected, singular, and zero-gradient cases.  Its variable count grows
+with $q$.
+
+\section{Worked example: Pearson correlation}
+
+How many replacements can make correlation undefined by making one
+coordinate constant? Below that radius, each retained sample has positive
+variance in both coordinates. We then ask where to place the added points
+to maximize or minimize correlation. The general quadratic bound gives nine
+candidate locations under face regularity. We show that at most two suffice.
+
+For a bivariate dataset $D$, let
+\begin{align*}
+ Q_x(D)&=\sum_i(x_i-\bar x)^2,&
+ Q_y(D)&=\sum_i(y_i-\bar y)^2,\\
+ Q_{xy}(D)&=\sum_i(x_i-\bar x)(y_i-\bar y),&
+ r(D)&=\frac{Q_{xy}(D)}{\sqrt{Q_x(D)Q_y(D)}}.
+\end{align*}
+The five raw moments $\sum x_i,\sum y_i,\sum x_i^2,\sum y_i^2,\sum x_i y_i$
+determine these quantities. The public domain is the rectangle
+$\X=[a_x,b_x]\times[a_y,b_y]$. A dataset is nondegenerate when both
+coordinate scatters are positive. For the addition problem, fix a
+nondegenerate retained dataset $A$ in $\X$.
+
+Correlation becomes undefined as soon as either coordinate is constant. Let
+$M_x(D)$ be the largest multiplicity of any $x$-coordinate in $D$, and define
+$M_y(D)$ analogously. Set
+\begin{equation}
+ \nu(D)=\min\{n-M_x(D),\,n-M_y(D)\}.
+ \label{eq:degeneracy}
+\end{equation}
+
+\begin{proposition}[Exact PCC degeneracy radius]
+\label{prop:degeneracy}
+The smallest replacement distance from a nondegenerate $D$ to a dataset with
+zero variance in at least one coordinate is $\nu(D)$.  For every
+$k<\nu(D)$, the attainable PCC set is a compact interval.  At and beyond
+$\nu(D)$, the undefined label must be represented separately.
+\end{proposition}
+
+\begin{proof}
+If every final $x$-coordinate equals $c$, at most $M_x(D)$ original records
+can remain. Conversely, choose $c$ to be a most frequent $x$-coordinate and
+replace the other $n-M_x(D)$ records by points with $x=c$. This gives the
+exact distance to zero $x$-variance. Exchanging the coordinates gives the
+distance to zero $y$-variance. Below their minimum, correlation is continuous
+on every replacement cell. These finitely many products of rectangles all
+contain $D$, so their union is compact and path-connected. Its image is a
+compact interval.
+\end{proof}
+
+For a nonempty batch $U$, write $\mu(U)$ for its mean vector and $\Sigma(U)$
+for its unnormalized centered scatter matrix. If $|A|=m$ and $|B|=q\ge1$, then
+\begin{equation}
+ \Sigma(A\uplus B)=\Sigma(A)+\Sigma(B)
+ +\frac{mq}{m+q}\bigl(\mu(B)-\mu(A)\bigr)
+                    \bigl(\mu(B)-\mu(A)\bigr)^\top.
+ \label{eq:merge}
+\end{equation}
+Collapsing $B$ to $q$ copies of its mean removes the within-batch term
+$\Sigma(B)$. The identity also shows that each coordinate scatter of the
+combined sample is at least its value on $A$. Correlation is therefore
+continuous on the compact set $\X^q$ and attains both endpoints.
+
+\begin{theorem}[Two points suffice for a correlation endpoint]
+\label{thm:pcc-two}
+Let $A$ be a nondegenerate retained dataset in the rectangle $\X$. For any integer $q\ge1$, each endpoint of
+\[
+ \{r(A\uplus B):B\in\X^q\}
+\]
+is attained by a batch supported on at most two points of $\X$, with integer
+multiplicities summing to $q$.  If the endpoint is $1$ or $-1$, repeating one point suffices. Some datasets require two distinct points.
+\end{theorem}
+
+\begin{proof}
+At a maximum with correlation strictly between $-1$ and $1$, the first-order
+conditions leave the sample mean as the only interior candidate. Perturbing
+that record rules it out. The boundary signs then leave at most two locations.
+
+\emph{Slice stationarity.}
+Let $T=A\uplus B$ attain an endpoint and write
+$X=Q_x(T)$, $Y=Q_y(T)$, $C=Q_{xy}(T)$,
+$\xi_i=x_i-\bar x_T$, and $\eta_i=y_i-\bar y_T$.  Holding every added record
+except $i$ fixed, the two slice derivatives have the signs of
+\begin{equation}
+ \eta_iX-C\xi_i,\qquad \xi_iY-C\eta_i.
+ \label{eq:pcc-derivatives}
+\end{equation}
+At an interior record both derivatives vanish. For $|r(T)|<1$ we have
+$C^2<XY$, so the two equations give $\xi_i=\eta_i=0$.
+
+\emph{The mean is a saddle.}
+Suppose an added record equals the total mean and lies in the interior. Move it
+by $(s,t)=(a\sqrt X,b\sqrt Y)$ and put $c=(|T|-1)/|T|$. The new correlation is
+exactly
+\begin{equation}
+ r_{a,b}=\frac{r(T)+cab}{\sqrt{(1+ca^2)(1+cb^2)}}.
+ \label{eq:mean-saddle}
+\end{equation}
+At $(a,b)=(e,e)$ the change is $ce^2(1-r(T))/(1+ce^2)>0$.
+At $(e,-e)$ it is $-ce^2(1+r(T))/(1+ce^2)<0$. Both moves are feasible
+for sufficiently small $e>0$, ruling out an interior record.
+
+\emph{Boundary signs.}
+Put $u=(x-\bar x_T)/\sqrt X$, $v=(y-\bar y_T)/\sqrt Y$, and
+$\rho=r(T)$. Write the standardized box as $[-a,b]\times[-c,d]$.
+All four distances are positive because both coordinates vary in $A$.
+The derivative signs are those of $D_x=v-\rho u$ and $D_y=u-\rho v$.
+At a maximum the gradient is an outward normal. Thus $D_x\le0$ on the left,
+$D_x\ge0$ on the right, $D_y\le0$ on the bottom, and $D_y\ge0$ on the top.
+The tangential derivative vanishes in the relative interior of an edge.
+
+Suppose $0<\rho<1$. The upper-left and lower-right corners violate the
+horizontal sign condition. At a stationary bottom-edge point $u=-c/\rho$,
+so relative-interior feasibility requires $c<\rho a$. At a stationary
+left-edge point $v=-a/\rho$, feasibility requires $a<\rho c$. The two
+inequalities together would give $ac<\rho^2ac$. The lower-left corner
+requires the reverse weak inequalities $c\ge\rho a$ and $a\ge\rho c$.
+Thus at most one of that corner and its two incident edge candidates can
+occur. Negating both coordinates gives the same result at the upper-right
+corner.
+
+If $-1<\rho<0$, write $s=-\rho$. A stationary bottom-edge point would
+have $D_y=c(1/s-s)>0$, violating the bottom sign. Interchanging the axes
+or negating both coordinates rules out the other three edge interiors.
+The upper-left corner would require both $d\le sa$ and $a\le sd$,
+which is impossible since $s<1$. The lower-right corner fails in the same
+way. If $\rho=0$, the tangential derivative is nonzero on every edge interior,
+and only the lower-left and upper-right corners satisfy the signs.
+Every added record thus belongs to the same set of at most two locations.
+Reflecting the $y$-coordinate negates correlation and gives the result
+for minima.
+
+\emph{Perfect endpoints and sharpness.}
+If $|r(T)|=1$, every record of $T$ lies on a line of nonzero slope. Repeating
+any record of $A$ preserves that line and both positive variances.
+
+For sharpness, take $\X=[-1,1]^2$, $q=2$, and
+\[
+ A=\{(-1,-1),(-1,0),(-\tfrac12,0),(0,1),(-\tfrac12,1)\}.
+\]
+Adding the two points
+\[
+ \left(-1,\frac{3-\sqrt{21}}{2}\right),\qquad
+ \left(\frac{\sqrt{21}-5}{4},1\right)
+\]
+gives correlation $(4+\sqrt{21})/10$. To bound every one-point batch, put
+$u=(10x+6)/7$ and $v=(5y-1)/7$. By \eqref{eq:merge}, two copies of $(x,y)$
+give correlation $(11/14+uv)/\sqrt{(1+u^2)(1+v^2)}$. If $uv\le0$, this is
+at most $11/14$. Otherwise one of $u,v$, say $w$, has $|w|\le4/7$ because
+positive $v$ and negative $u$ both satisfy that bound. Cauchy--Schwarz gives
+\[
+ r^2\le\frac{(11/14)^2+w^2}{1+w^2}\le\frac{37}{52}
+ <\left(\frac{4+\sqrt{21}}{10}\right)^2 .
+\]
+Thus every maximizing batch needs two points. An
+\href{\RepoURL/blob/main/experiments/research/pcc-support/sharpness_certificate.py}{exact algebraic enumeration}
+also identifies the displayed pair as the unique maximizer up to permutation.
+\end{proof}
+
+\Cref{fig:pcc-localization} shows the two boundary candidates for one
+standardized box and one value of $\rho$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+  \draw[line width=.9pt] (0,0) rectangle (5.6,3);
+  \draw[densely dashed,blue!65!black] (0,1.875)--(4.2,3);
+  \draw[densely dotted,orange!80!black,line width=1pt] (0,.75)--(2.1,3);
+  \filldraw[fill=orange!75,draw=black] (0,.75) circle (2.6pt)
+    node[left=3pt] {left};
+  \filldraw[fill=orange!75,draw=black] (4.2,3) circle (2.6pt)
+    node[above=3pt] {top};
+  \draw[red!70!black,line width=1pt] (1.32,2.17)--(1.48,2.33)
+                                         (1.32,2.33)--(1.48,2.17);
+  \node[anchor=north west,font=\scriptsize] at (1.48,2.18) {mean};
+  \node[anchor=west,font=\scriptsize] at (2.55,.88)
+    {dashed $D_x=0$};
+  \node[anchor=west,font=\scriptsize] at (2.55,.52)
+    {dotted $D_y=0$};
+\end{tikzpicture}
+\caption{Candidate locations for a PCC maximum with $\rho=1/2$ in a
+standardized box $[-a,3a]\times[-3a,a]$. The lines $D_x=0$ and $D_y=0$
+locate stationary points on horizontal and vertical edges, respectively.
+Only the marked top and left points satisfy both tangency and the outward
+normal signs. The common interior zero is the saddle in \eqref{eq:mean-saddle}.}
+\label{fig:pcc-localization}
+\end{figure}
+
+\begin{corollary}[Exact PCC addition endpoints]
+\label{cor:pcc-endpoints}
+Fix the summary of a nondegenerate retained dataset and $q\ge1$. Suppose
+the summary coordinates and box endpoints have effective real-algebraic
+representations. For each $a=0,\ldots,q$, optimize over two points of $\X$
+with multiplicities $a,q-a$. These $q+1$ problems include all one-point
+batches. Each uses four location coordinates, independently of $q$.
+Real quantifier elimination on the graph of the correlation, followed by
+algebraic sample-point construction, returns both endpoints and realizing
+batches. Restricting the two points to specified corners or edges can reduce the number
+of unknown coordinates further.
+\end{corollary}
+
+For $1\le q<\nu(D)$, every choice of $n-q$ retained records has positive
+variance in both coordinates. The corollary therefore solves the addition
+problem for every retained summary at those radii. It remains to find the
+summaries produced by actual removals.
+
+\section{Exact removal reachability and complexity}
+
+Suppose the observed feature vectors have nonnegative integer coordinates
+after a known scaling and shift. Work in these coordinates and undo the shift
+for each removal count $q$. Define the generating polynomial
+\begin{equation}
+ P(s,t_1,\ldots,t_{d_\psi})=
+ \prod_{i=1}^n\left(1+s\prod_{h=1}^{d_\psi}
+ t_h^{\psi_h(z_i)}\right).
+ \label{eq:generating-function}
+\end{equation}
+The support of $[s^q]P$ is precisely $\U_q(D)$.
+
+\begin{theorem}[Exact lattice reachability]
+\label{thm:lattice}
+For every $0\le q\le\min\{K,n\}$, the polynomial in
+\eqref{eq:generating-function} gives $\U_q(D)$ exactly. Encode each pair of subset size and coordinate sum vector as an integer
+without carries. Let $M$ exceed the largest index across all subset sizes. A balanced tree of exact dense convolutions has $O(\polylog(nM))$
+parallel depth and $\operatorname{poly}(n,M)$ processors. For fixed
+$d_\psi$ its work is pseudopolynomial in the coordinate ranges.
+Alternatively, let $S=|\supp P|$ count the full support, with the removal
+count attached to each sum. On a word RAM with words large enough for encoded
+indices, Las Vegas Boolean convolution returns this entire support in
+$O((n+S)\polylog(M(n+S)))$ expected time.
+\end{theorem}
+
+\begin{proof}
+Selecting the second monomial of factor $i$ removes record $i$. The exponent
+of $s$ counts the removals, and the remaining exponents give their feature
+sum. Choose each radix larger than the maximum possible sum in its
+coordinate. Including cardinality makes this encoding injective across
+layers, and choosing $M$ larger than the largest code prevents wraparound.
+In the balanced product tree, replacing every positive coefficient by one
+after each exact integer convolution preserves support. Polylogarithmic-depth
+dense convolution and comparison circuits give the depth bound. For the
+sparse bound apply the $n$-fold Boolean convolution theorem of
+\citet{bringmannnakos2021nfold} to the $n$ two-point input supports. The
+layers through $K$ can then be read from the full output.
+\end{proof}
+
+Removal depends only on $\psi$, so a single computation serves all decisions
+using those features. Write $N_q^{\rm rem}=|\U_q(D)|$ and $K_*=\min\{K,n\}$.
+For each retained summary through radius $K_*$, suppose that if any added
+batch gives a defined value, both extrema are attained. Assume each can be
+attained with at most $C\ge1$ distinct record values, including at extrema
+on exceptional strata. A batch of size $q$ distributes its records among
+$C$ labeled locations, allowing zero multiplicities. The number of such
+multiplicity vectors is
+\begin{equation}
+ N_C(q)=\binom{q+C-1}{C-1}.
+ \label{eq:composition-count}
+\end{equation}
+
+\begin{theorem}[Runtime decomposition]
+\label{thm:runtime}
+For each retained summary and multiplicity vector, suppose an exact solver
+finds both extrema across all strata or certifies that the statistic is
+undefined throughout. Let $A$ and $L$ bound its work and depth, including
+feasibility, definedness, and a constant number of comparisons. If removal has work
+$W_{\rm rem}$ and depth $T_{\rm rem}$, all scalar endpoints through radius
+$K$ can be computed with
+\begin{align}
+ W&\le W_{\rm rem}+A\sum_{q=0}^{K_*}N_q^{\rm rem}N_C(q),\label{eq:work}\\
+ T&\le T_{\rm rem}+L+O\!\left(\log\!\left[1+
+ \sum_{q=0}^{K_*}N_q^{\rm rem}N_C(q)\right]\right).\label{eq:depth}
+\end{align}
+For fixed $C$, the number of subproblems is at most
+$n^{O(K)}(K+1)^{C-1}$. For fixed $K$ and $C$, polynomial solver work and
+polylogarithmic solver depth give polynomial total work and polylogarithmic
+depth in a parallel model with unit-cost exact real arithmetic and
+comparisons. The exponent of $n$ in this enumeration depends on $K$.
+\end{theorem}
+
+\begin{proof}
+For each of the $N_q^{\rm rem}$ retained summaries, the $N_C(q)$
+multiplicity vectors define independent optimization problems. The support hypothesis covers both extremizers. Balanced reductions
+at each $q$ followed by prefix minima and maxima produce the endpoints for
+all radii with linear additional work and logarithmic depth in the number
+of problems. Since $N_q^{\rm rem}\le\binom nq$, direct enumeration of the
+removed subsets has polynomial work and polylogarithmic depth for fixed $K$.
+Together these facts give the stated bounds.
+\end{proof}
+
+For the nondegenerate PCC subproblems of \cref{cor:pcc-endpoints}, $C=2$
+gives $q+1$ multiplicity vectors. The number of distinct removal sums can grow exponentially when the edit
+budget varies. Even deciding whether one
+specified value is reachable is computationally hard.
+
+\begin{theorem}[Weak NP-completeness]
+\label{thm:hardness}
+Given an integer bivariate dataset and $k$, deciding whether at most $k$
+deletions leave a nondegenerate dataset with zero Pearson correlation is
+weakly NP-complete, even when every $y$-coordinate is binary. Under full
+replacement, deciding whether $\rho_f(D)\le k$ is weakly NP-complete even
+for a sum-equality test on an explicitly listed finite integer domain.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The edited records and any replacement values give a polynomially checkable
+witness. Both reductions start from \textsc{Subset Sum} with a prescribed
+subset size $q$. For deletion, give the item records response $y=1$ and
+place $q+1$ identical anchors in each response group. Zero covariance
+requires equal group means. The anchor separation and a fractional offset
+force the deleted items to be $q$ in number and to sum to the target.
+Scaling clears the denominators.
+
+For replacement, add a common offset to each item weight. Choose it so
+that the required decrease in the total forces all $q$ replacements to be
+zeros. The removed weights must then sum to the target. An edit-count
+dynamic program over integer sums is pseudopolynomial in each construction.
+\Cref{app:hardness} gives both reductions in full.
+
+\end{proof}
+
+A strongly polynomial exact algorithm for DTI on arbitrary lattice-valued
+additive-summary tests would decide the second problem in polynomial time,
+since $\rho_f=d_{\rm inst}+1$ whenever an opposite label is reachable.
+Outer certificates can establish stability without solving this exact
+reachability problem.
+
+\section{Range-independent outer certificates}
+\label{sec:outer}
+
+\subsection{Projected-hypersimplex certificate}
+
+At removal count $q\in\{0,\ldots,n\}$, replace each binary removal
+indicator by a weight in $[0,1]$ while keeping their sum equal to $q$. Let
+\[
+ \Delta(n,q)=\{w\in[0,1]^n:\textstyle\sum_i w_i=q\}
+\]
+be the hypersimplex and define the projected retained-summary polytope
+\begin{equation}
+ \mathcal P_q(D)=
+ \left\{M_\psi(D)-\sum_{i=1}^n w_i\psi(z_i):
+ w\in\Delta(n,q)\right\}.
+ \label{eq:projected-hypersimplex}
+\end{equation}
+The binary weights give the retained summaries of actual subsets. Allowing
+fractional weights fills their convex hull, which can contain additional
+summaries.
+
+\begin{theorem}[Projected-hypersimplex certificate]
+\label{thm:projected}
+For every integer $q\in\{0,\ldots,n\}$,
+\begin{equation}
+ \mathcal P_q(D)=\operatorname{conv}\left\{
+ M_\psi(D)-\sum_{i\in I}\psi(z_i):|I|=q\right\}.
+ \label{eq:projected-hull}
+\end{equation}
+Every vertex can be obtained by removing the $q$ records with smallest
+scores $\langle b,\psi(z_i)\rangle$ for an exposing direction
+$b\in\R^{d_\psi}$. In fixed feature dimension, $O(n^{d_\psi})$
+affine-separator patterns suffice to generate all vertices for this $q$,
+counting records with identical feature vectors by multiplicity.
+
+The set
+\begin{equation}
+ \mathcal C_q(D)=\mathcal P_q(D)+q\operatorname{conv}\psi(\X)
+ =\operatorname{conv}\{M_\psi(D'):d_{\rm rep}(D,D')\le q\}
+ \label{eq:smallest-convex}
+\end{equation}
+is the smallest convex set containing all summaries within $q$ replacements.
+If $\phi(n,\cdot)$ extends continuously to $\mathcal C_q(D)$ and
+$\psi(\X)$ is compact, the minimum and maximum of the extension on
+$\mathcal C_q(D)$ enclose all attainable scalar values. If the observed features are effectively represented real-algebraic
+numbers and the domain, feature graph, and graph of this extension have
+fixed compact semialgebraic descriptions over such numbers, real quantifier
+elimination computes both outer endpoints exactly. For a partial statistic, the decision test must also account for
+its undefined states.
+\end{theorem}
+
+\begin{proof}
+The hypersimplex is the convex hull of the binary vectors of weight $q$.
+Affine projection gives \eqref{eq:projected-hull}. To expose one of its
+vertices, maximize a linear functional in the interior of its normal cone.
+This amounts to minimizing the sum of the $q$ removed scores. A generic
+exposing direction gives different scores to distinct feature vectors. If
+identical vectors tie at the cutoff, only the number removed affects the sum. The threshold signs of
+$\langle b,\psi(z_i)\rangle-\tau$ form a central hyperplane arrangement in
+$d_\psi+1$ parameters, with $O(n^{d_\psi})$ faces in fixed dimension
+\citep{edelsbrunnerorourkeseidel1986}.
+
+The summaries within distance $q$ are the sums of a retained summary and
+$q$ inserted features, since self-replacement pads any shorter edit plan.
+Taking convex hulls commutes with Minkowski addition, and the convex hull of
+the insertion sums is $q\operatorname{conv}\psi(\X)$. This proves
+\eqref{eq:smallest-convex}. The projected polytope has a finite facet
+description in its affine hull. By Carath\'eodory's theorem, at most
+$d_\psi+1$ points of $\psi(\X)$ suffice for a convex combination. These
+descriptions and the graph of the extension give a real-algebraic formula
+for the feasible objective values, whose extrema exist by compactness.
+\end{proof}
+
+An outer endpoint is attained by a dataset if some optimizer decomposes into
+the summary of an actual retained subset and a sum of $q$ actual features
+with integer multiplicities. An outer point alone need not give such a witness
+(\cref{tab:guarantees}). To certify a label, the entire outer set must lie in a region that
+guarantees that label, with any undefined outcomes treated according to the
+decision rule.
+
+These hulls also give a privacy score. Write $\mathcal R_k(D)$ for the exact
+radius-$k$ summary set, and use $\mathcal C_{\min\{k,n\}}(D)$ at every radius
+$k\ge0$. For adjacent $D,E$, the triangle inequality gives
+$\mathcal R_k(D)\subseteq\mathcal R_{k+1}(E)$, and the same inclusion holds
+after taking convex hulls. Fix for each label a public region containing
+only that label on realizable states. Within a public integer radius cap $K\ge0$, let
+$\bar\rho(D)$ be the first radius whose hull leaves the region for $f(D)$,
+or $K+1$ if none does. Same-label neighbors use the same region, so the
+shifted inclusion bounds the difference in $\bar\rho$ by one.
+Opposite-label neighbors each witness failure by radius one when $K\ge1$.
+Thus $\max\{0,\bar\rho(D)-1\}$ is a finite lower bound on DTI with sensitivity
+at most one, as PTR requires.
+Without a cap, take the first failing radius to be $\infty$ if none fails.
+
+\subsection{Sorted moment boxes}
+
+Coordinate bounds avoid optimization over the hull. Suppose the public
+minimum and maximum of $\psi_j$ on $\X$ are $\ell_j$ and $u_j$. For
+$0\le h\le n$, the smallest possible final sum in coordinate $j$ comes
+from replacing the $h$ largest observed values by $\ell_j$. The largest sum
+comes from replacing the $h$ smallest by $u_j$. Each coordinate interval is exact, but different coordinates can attain
+their extrema on different datasets. Their product $B_h(D)$ can therefore
+contain unattainable summaries. Set $B_h(D)=B_n(D)$ for $h>n$.
+
+\begin{proposition}[Sorted moment boxes]
+\label{prop:boxes}
+For each integer $h\ge0$,
+\[
+ \mathcal R_h(D)\subseteq B_h(D),\qquad
+ D\sim E\Longrightarrow B_h(D)\subseteq B_{h+1}(E).
+\]
+For each label, fix a sound test that certifies a box only if all realizable
+states in it have that label. Require that certification of a box also
+certifies every subbox, as for an inclusion-isotone interval extension.
+For a public integer cap $K\ge0$, let $\rho_{\rm box}(D)$ be the first $h\le K$ at
+which the test fails for $f(D)$, or $K+1$ if it never fails. Then
+\[
+ d_{\rm box}(D)=\max\{0,\rho_{\rm box}(D)-1\}
+\]
+has sensitivity at most one and satisfies $0\le d_{\rm box}(D)\le
+d_{\rm inst}(D)$. Computing all boxes through $K\le n$ takes
+$O(d_\psi n\log n+d_\psi K)$ work, plus the cost of the certification tests
+to obtain the score.
+\end{proposition}
+
+\begin{proof}
+The endpoints of each interval are the minimum and maximum of that
+coordinate over $\mathcal R_h(D)$. Taking coordinate bounds of
+$\mathcal R_h(D)\subseteq\mathcal R_{h+1}(E)$ gives the shifted box
+inclusion. If a same-label neighbor certified the larger box, its test
+would certify the smaller one. Failure at $h<K$ therefore forces failure
+by $h+1$ across that edge. Failure at the cap can change the recorded
+radius only to $K+1$ in the increasing direction. On an edge joining
+distinct labels, soundness gives failure by radius one at both ends (and
+$K=0$ gives score zero). This proves the sensitivity bound. If a reachable
+state has another label, its box must fail, proving the bound by exact DTI.
+Sorting each coordinate once and taking prefix sums gives the stated work.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}
+                      >{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+\toprule
+Computation & What it establishes\\
+\midrule
+Replacement factorization & All attainable summaries for the specified edit domain.\\
+Lattice convolution & All removal sums, in pseudopolynomial time for fixed feature dimension.\\
+Common-score equations & At a differentiable extremum, every added record is critical on its stratum. A finite critical set bounds the support.\\
+Polynomial features on a box & At most $(\ell+1)^p$ support points for a face-regular score.\\
+Pearson correlation & Two points suffice at each addition endpoint on a rectangle with positive retained marginal variances.\\
+Outer hull or box & Containment in the observed label region certifies stability. A crossing can be unattainable.\\
+Exact decision profile & The first opposite label gives the reversal radius. One fewer edit gives DTI when reversal is possible.\\
+Distance-based PTR & Every released label agrees with the empirical call. The mechanism can abstain even at a stable dataset.\\
+\bottomrule
+\end{tabular}
+\caption{What the summary computations establish about attainable values and decisions.}
+\label{tab:guarantees}
+\end{table}
+
+\section{From attainable profiles to DTI and private release}
+
+\subsection{From reachable summaries to decision radii}
+
+On an undirected unweighted dataset graph with distance $d$, let $s(D)$
+denote the state retained by a computation. Its radius-$k$ profile is
+\begin{equation}
+ \mathcal S_k(D)=\{s(D'):d(D,D')\le k\}.
+ \label{eq:state-profile}
+\end{equation}
+Let $\B$ be a target set of states, such as those carrying a different
+decision. Its first reachable radius is
+\begin{equation}
+ \rho_{\B}(D)=\min\{k:\mathcal S_k(D)\cap\B\ne\varnothing\},
+ \label{eq:bad-radius}
+\end{equation}
+with value $\infty$ if the component never reaches $\B$.
+
+\begin{theorem}[From reachable states to decision radii]
+\label{thm:profile-to-dti}
+The first radius at which the exact profile meets $\B$ is the distance from
+$D$ to the nearest dataset with state in $\B$. Stored witnesses or predecessor
+pointers can recover such a dataset. If an outer profile contains $\mathcal S_k(D)$ at
+each $k\le K$ and avoids $\B$ through $K$, then $\rho_{\B}(D)>K$.
+
+For a categorical decision $f=G\circ s$, set
+$\B_f(D)=\{u:G(u)\ne f(D)\}$. Then $\rho_{\B_f}(D)=\rho_f(D)$, and the
+distance to a locally unstable dataset satisfies
+\begin{equation}
+ d_{\rm inst}(D)=\max\{0,\rho_f(D)-1\}.
+ \label{eq:dti-conversion}
+\end{equation}
+Both distances are infinite on a component with a single label.
+\end{theorem}
+
+\begin{proof}
+The first two claims follow from \eqref{eq:state-profile} and set containment. If $\rho=\rho_f(D)<\infty$, a shortest path to a different
+label has label $f(D)$ until its last edge. Its penultimate vertex is
+unstable and lies at distance $\rho-1$. Conversely, an unstable dataset
+at distance $j$ is incident to an unequal-label edge. At least one endpoint
+of that edge differs from $f(D)$, giving $\rho\le j+1$. If no opposite
+label is reachable, the entire component has one label and contains no
+unstable vertex.
+\end{proof}
+
+Under the continuity and connectedness hypotheses of
+\cref{prop:intervals}, the scalar values at radius $k$ fill the interval
+$[T_k^\downarrow,T_k^\uparrow]$. The same pair of endpoints answers all
+scalar threshold queries. A different label is reachable exactly when its
+region meets the interval, with boundary points assigned by the threshold
+rule.
+
+\paragraph{Correlation significance.}
+Consider the classical two-sided test of zero correlation with $n\ge3$ and
+$0<\alpha<1$. Writing $t_{p,\nu}$ for the $p$-quantile of Student's $t$
+distribution with $\nu$ degrees of freedom, we use the empirical rejection rule
+\begin{equation}
+ |r|\ge\tau_{n,\alpha}
+ =\frac{t_{1-\alpha/2,n-2}}
+ {\sqrt{t_{1-\alpha/2,n-2}^2+n-2}}.
+ \label{eq:pcc-threshold}
+\end{equation}
+Exact classification requires a certified comparison with the cutoff
+(\cref{app:biobank}). The nonrejection region is the open interval
+$(-\tau_{n,\alpha},\tau_{n,\alpha})$. For nondegenerate $D$, search the
+attainable correlation intervals at radii $k<\nu(D)$ for an opposite label.
+In \cref{fig:first-hit}, the interval first reaches the nonrejection region
+at radius two. If the label stays the same at every $k<\nu(D)$, then the
+first change occurs at $\rho_f(D)=\nu(D)$, when the undefined label becomes
+reachable.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.2cm,font=\small,>=Latex]
+\def\tc{.48}
+\fill[blue!6] (-.2,\tc) rectangle (4.4,1);
+\fill[gray!10] (-.2,-\tc) rectangle (4.4,\tc);
+\fill[blue!6] (-.2,-1) rectangle (4.4,-\tc);
+\draw[->] (-.25,-1.05)--(-.25,1.08) node[above left] {$r$};
+\draw[->] (-.27,-1.05)--(4.7,-1.05) node[right] {$k$};
+\draw[dashed,blue!55!black] (-.25,\tc)--(4.4,\tc);
+\draw[dashed,blue!55!black] (-.25,-\tc)--(4.4,-\tc);
+\node[left] at (-.25,\tc) {$\tau$};
+\node[left] at (-.25,-\tc) {$-\tau$};
+\foreach \x/\lo/\hi/\col in {0/.69/.69/blue,1/.57/.82/blue,2/.24/.90/orange,3/-.06/.95/gray,4/-.63/.98/gray}{
+ \draw[\col!70!black,line width=1.6pt] (\x,\lo)--(\x,\hi);
+ \draw[\col!70!black] (\x-.08,\lo)--(\x+.08,\lo);
+ \draw[\col!70!black] (\x-.08,\hi)--(\x+.08,\hi);
+ \node[below] at (\x,-1.05) {$\x$};}
+\draw[orange!80!black,densely dotted] (2,-1.03)--(2,1.02);
+\node[orange!80!black,anchor=west,font=\scriptsize] at (2.08,-.78)
+ {$\rho_f(D)=2$};
+\end{tikzpicture}
+\caption{Schematic attainable correlation intervals at integer edit radii.
+The observed value lies above $\tau$. At $k=2$ the interval first enters
+$(-\tau,\tau)$, giving $\rho_f(D)=2$ and $d_{\rm inst}(D)=1$.}
+\label{fig:first-hit}
+\end{figure}
+
+\subsection{Privacy consequences}
+
+
+\begin{corollary}[PTR and categorical smooth sensitivity]
+\label{cor:privacy}
+On an undirected unweighted dataset graph, $d_{\rm inst}$ changes by at most
+one along each edge of a nonconstant component. It is infinite throughout
+each constant component. Any public cap $K\ge0$ gives a globally
+$1$-Lipschitz score $\min\{d_{\rm inst},K\}$ for the noisy test in PTR.
+With discrete loss, let $LS_f^{(k)}(D)$ denote the largest local sensitivity
+at a vertex within distance $k$ of $D$, and let $SS_{\beta,f}$ denote
+$\beta$-smooth sensitivity. On a nonconstant component, for $\beta\ge0$,
+\begin{equation}
+ LS_f^{(k)}(D)=\one\{k\ge \rho_f(D)-1\},\qquad
+ SS_{\beta,f}(D)=e^{-\beta d_{\rm inst}(D)}.
+ \label{eq:categorical-ss}
+\end{equation}
+Both sensitivities are zero on a constant component.
+\end{corollary}
+
+\begin{proof}
+Distance to a fixed nonempty set in a component changes by at most one across an edge.
+Truncation retains this bound and assigns a constant score on components
+without an unstable vertex. The noisy-distance PTR test uses this score
+\citep{dworklei2009}. The local sensitivity of $f$ at a vertex equals one
+exactly when an adjacent label differs. Thus $LS_f^{(k)}(D)=1$ exactly
+when the ball contains an unstable vertex. Maximizing
+$e^{-\beta k}LS_f^{(k)}(D)$ over $k\ge0$ gives \eqref{eq:categorical-ss}
+\citep{nissim2007smooth}.
+\end{proof}
+
+A mechanism is \emph{selectively correct} if at every $D$ it returns
+either $f(D)$ or an abstention symbol $\bot$ outside the range of $f$.
+The recurrence below occurs in private binomial testing and partition
+selection \citep{awanslavkovic2018ump,desfontaines2022partition}.
+For saturated PTR, \citet[Proposition~1]{gucai2026saturated} show that it
+gives the largest nondecreasing release probabilities allowed between adjacent
+stability layers. On a dataset graph, a shortest path gives the same upper
+bound for every selectively correct mechanism, even when two datasets at the
+same radius have different release probabilities.
+
+\begin{theorem}[Pointwise-optimal selectively correct release]
+\label{thm:selective-frontier}
+Let $f$ be a categorical decision on an undirected unweighted dataset graph.
+For $\eps\ge0$, $0\le\delta<1$, and integers $t\ge1$, define
+\begin{equation}
+ \lambda_1=\delta,\qquad
+ \lambda_{t+1}=\min\{1,\ e^\eps\lambda_t+\delta,\
+ 1-e^{-\eps}(1-\lambda_t-\delta)\},\qquad \lambda_\infty=1.
+ \label{eq:release-recurrence}
+\end{equation}
+The radial mechanism that releases $f(D)$ with probability
+$\lambda_{\rho_f(D)}$ and otherwise outputs $\bot$ is
+$(\eps,\delta)$-differentially private and selectively correct.  Every other
+selectively correct $(\eps,\delta)$-private mechanism releases at $D$ with
+probability at most $\lambda_{\rho_f(D)}$.
+\end{theorem}
+
+In \cref{fig:release-frontier}, using only the release-event inequality
+would overstate the permitted probability at radius five.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.78cm,y=4.0cm,font=\small,>=Latex]
+  \draw[->] (.75,0)--(10.35,0) node[right] {$\rho_f(D)$};
+  \draw[->] (1,-.02)--(1,1.08) node[above] {release probability};
+  \foreach \x in {1,2,3,4,5,6,7,8,9,10}
+    \draw (\x,.012)--(\x,-.012) node[below=2pt,font=\scriptsize] {$\x$};
+  \foreach \y/\lab in {0/0,.5/{.5},1/1}
+    \draw (1.04,\y)--(.96,\y) node[left=2pt,font=\scriptsize] {$\lab$};
+  \draw[gray!65,densely dashed,line width=1pt]
+    (1,.05)--(2,.132)--(3,.268)--(4,.492)--(5,.862)--(6,1)--(10,1);
+  \draw[blue!65!black,line width=1.6pt]
+    (1,.05)--(2,.132)--(3,.268)--(4,.492)--(5,.722)--(6,.862)--
+    (7,.947)--(8,.998)--(9,1)--(10,1);
+  \foreach \x/\y in {1/.05,2/.132,3/.268,4/.492,5/.722,6/.862,7/.947,8/.998,9/1,10/1}
+    \fill[blue!65!black] (\x,\y) circle (1.7pt);
+  \draw[orange!80!black,thin,->] (5.85,.61)--(5.07,.707);
+  \node[orange!80!black,anchor=west,font=\scriptsize]
+    at (5.82,.60) {abstention bound};
+  \draw[blue!65!black,line width=1.6pt] (6.45,.48)--(7.10,.48);
+  \node[anchor=west,font=\scriptsize] at (7.18,.48) {optimal $\lambda_\rho$};
+  \draw[gray!65,densely dashed,line width=1pt] (6.45,.38)--(7.10,.38);
+  \node[anchor=west,font=\scriptsize] at (7.18,.38) {group-privacy envelope};
+\end{tikzpicture}
+\caption{Optimal release probabilities (solid) and the capped group-privacy
+upper bound (dashed) at $(\eps,\delta)=(0.5,0.05)$. The curves agree
+through radius four. The abstention constraint lowers the attainable
+probability at radii five through eight, and release is certain from radius
+nine onward. Lines join the integer radii for readability.}
+\label{fig:release-frontier}
+\end{figure}
+
+\begin{proof}
+For $0\le\lambda_t\le1$, both affine entries in
+\eqref{eq:release-recurrence} are at least $\lambda_t$. Thus the sequence
+lies in $[0,1]$ and is nondecreasing. On a nonconstant component,
+same-label neighbors have distances to the same opposite-label set, so their
+radii differ by at most one. For consecutive probabilities
+$\lambda_t\le\lambda_{t+1}$, the two potentially binding inequalities are
+\[
+ \lambda_{t+1}\le e^\eps\lambda_t+\delta,\qquad
+ 1-\lambda_t\le e^\eps(1-\lambda_{t+1})+\delta.
+\]
+The first inequality applies privacy to release, the second to abstention
+in the reverse direction. These give the affine terms of \eqref{eq:release-recurrence}. On an
+edge joining different labels, each endpoint has radius one. Both output
+laws put mass $1-\delta$ on $\bot$ and mass $\delta$ on their respective
+labels, so every event probability differs by at most $\delta$.
+
+For optimality, take a shortest path from $D$ to an opposite label. All
+vertices before the last have label $f(D)$. At the last vertex selective
+correctness assigns zero probability to $f(D)$, so privacy bounds release
+at its predecessor by $\delta$. Now walk backward along the path. If release has probability $p$ at one
+vertex, privacy bounds it at the next by the right-hand side of
+\eqref{eq:release-recurrence} with $\lambda_t=p$. Both affine terms increase
+with $p$, so induction bounds release at $D$ by
+$\lambda_{\rho_f(D)}$. On a component with one label, deterministic
+release is private and attains $\lambda_\infty=1$.
+\end{proof}
+
+\section{Decision stability in observed and simulated data}
+
+\subsection{An exact replacement radius for a UK Biobank association}
+\label{sec:gwas-audit}
+
+In UK Biobank, it takes \textbf{1,272} participant replacements to make the
+association between \texttt{rs7903146} allele dosage and type 2 diabetes
+nonsignificant in the unadjusted two-sided Pearson test. Table~2 of
+\citet{lehrer2021tcf} reports three genotype counts for each of two groups,
+27,759 participants with type 2 diabetes and 451,276 with no diabetes.
+These six cells give $p=3.16\times10^{-179}$ at the observed table,
+below the conventional common-variant genome-wide cutoff
+$5\times10^{-8}$ \citep{jannot2015threshold}.
+
+Each replacement may change both genotype and diagnosis. Up to the first
+reversal, the largest $p$-value at each radius comes from changing TT to CC
+among participants with type 2 diabetes. After 1,271 such replacements it
+is $4.72\times10^{-8}$. The 1,272nd raises it to $5.23\times10^{-8}$.
+Thus $\rho_f=1{,}272$ and $d_{\rm inst}=1{,}271$.
+\Cref{app:biobank} proves optimality over the six cells and certifies both
+cutoff comparisons.
+
+For this association, a much smaller stability certificate suffices for
+private release. At
+$(\eps,\delta)=(2,10^{-6})$, Laplace PTR releases the call with
+probability $97.19\%$ at a stability score of eight and $99.62\%$ at nine.
+The sorted moment boxes of \cref{prop:boxes} certified stability through
+the benchmark cap of 128 replacements, giving release probability above
+$99.99\%$. At $\eps=2$, adding independent Laplace noise of scale $2/\eps$
+to each cell count preserved the hit in all 20,000 trials. Local randomized
+response on each participant's dosage and diagnosis, with $\eps/2$ for each,
+preserved it in 3 of 20,000 trials at $\eps=2$ and 19,959 of 20,000 at
+$\eps=4$. Each budget covers one fixed marker. Releasing an entire scan
+requires joint privacy accounting.
+
+A smaller cohort shows why the edit model matters. In the PLINK tutorial,
+\texttt{rs2222162} was the sole significant marker in 68,727 defined tests
+of a simulated trait in 89 HapMap participants
+\citep{purcell2007plink,plinktutorial2026}. \Cref{fig:gwasmanhattan} shows the scan.
+At the panel's Bonferroni cutoff, the hit survived every deletion of up to
+three participants. Replacing one participant reversed it, so Laplace PTR
+releases this hit with probability $\delta$. \Cref{app:hapmap} gives the
+edit witnesses and the comparison at $5\times10^{-8}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/gwas_manhattan.pdf}
+\caption{Two-sided Pearson tests of the simulated HapMap tutorial trait.
+Each of the 68,727 points is a marker with a defined test, ordered by
+chromosome. The dashed line is the panel's Bonferroni cutoff on the
+$-\log_{10}p$ scale. The star marks the sole hit, \texttt{rs2222162}.
+The diamond marks \texttt{rs219746}, the nonsignificant marker with the
+smallest $p$-value.
+\href{\RepoURL/blob/main/experiments/gwas_hapmap.py}{Scan and plotting code}.}
+\label{fig:gwasmanhattan}
+\end{figure}
+
+\subsection{Private decisions near the cutoff in large cohorts}
+\label{sec:ptr-baselines}
+
+We simulated 12,000 cohorts, with 500 for each combination of two tests,
+four sample sizes ($100$, $1{,}000$, $10{,}000$, $100{,}000$), and three
+signal settings (null, fixed effect, near the cutoff). The two-sided
+variance test used a chi-square reference at $\alpha=0.05$ on clipped
+observations. The single-marker test used binomial dosages at allele
+frequency 0.30, a clipped quantitative trait, and $\alpha=5\times10^{-8}$.
+For the near-cutoff settings we matched post-clipping variance or
+pre-clipping correlation to the upper critical value at each sample size.
+
+We compared four mechanisms at a common privacy budget against each cohort's
+unperturbed call. PTR used the sorted-box score capped at 128. Noisy moments
+added Laplace noise to the two variance sums or five correlation sums,
+calibrated to their joint $\ell_1$ sensitivity, then recomputed the test.
+The other two mechanisms used randomized response on the call or Laplace
+noise on the $p$-value. All three alternatives always answered.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\linewidth]{figures/cohort_boundary_f1.pdf}
+\caption{Discovery $F_1$ for recovering significant calls in the unperturbed
+near-cutoff samples at $(\eps,\delta)=(2,10^{-6})$. Each point pools 500 independent cohorts. Abstention on a significant test
+counts as a missed discovery. Noisy-moment counts are estimated from 256
+noise draws per cohort.
+\href{\RepoURL/blob/main/experiments/cohort_scale.py}{Code} and
+\href{\RepoURL/tree/main/experiments/results/cohort-scale}{counts and design}.}
+\label{fig:cohortscale}
+\end{figure}
+
+At $n=100{,}000$ and $(\eps,\delta)=(2,10^{-6})$, PTR answered $89.2\%$
+of near-cutoff variance tests and $67.4\%$ of near-cutoff marker tests in
+expectation. Noisy moments achieved higher discovery $F_1$ for both tests, with scores of
+$0.994$ versus $0.924$ for variance, and $0.974$ versus $0.786$ for the
+marker (\cref{fig:cohortscale}). Of the 500 marker tests, 242 were originally
+significant. For noisy moments we estimated about five false positives and
+seven false negatives. Every PTR answer agreed with the original call, but
+PTR withheld about 85 significant and 78 nonsignificant calls in expectation.
+With a fixed marker effect at the same sample size, all 500 original calls
+were significant and both methods attained $F_1=1.000$ to three decimals.
+\Cref{app:other-cohorts} reports coverage in the hospital, examination, and
+maize data.
+
+\subsection{A ceiling on selectively correct release in small samples}
+\label{sec:ptr-small-sample}
+
+One or two bounded replacements could reverse $89.3\%$ of 24,000 variance
+decisions at $n\in\{10,14,18\}$ and $\alpha=0.05$.
+At $(\eps,\delta)=(2,10^{-4})$, Laplace PTR gave about \textbf{107} expected
+answers. We summed the optimal release probabilities of
+\cref{thm:selective-frontier} at the observed reversal radii, allowing
+certain release on all 18 datasets stable through radius five. Even this
+upper bound gives \textbf{fewer than 123} expected answers, a gain of fewer
+than 16 (\cref{app:small-variance}).
+
+\section{Discussion}
+
+Once an attainable summary profile is available, several decisions can use it. Changing a significance cutoff changes the region that
+counts as a reversal. The summaries reachable at each radius stay the same.
+The first intersection with the new region gives the reversal radius, and
+a stored witness identifies the records that change the decision.
+
+Even for a scalar sum on a finite integer domain, deciding whether at most
+$k$ replacements can reach a specified target is weakly NP-complete. For continuous additions the regular support bound
+$(\ell+1)^p$ is independent of batch size but grows with feature degree and
+record dimension. For Pearson correlation on a rectangle with positive retained variances,
+a batch using at most two distinct record values attains either endpoint.
+A comparable bound for regression or covariance requires a separate proof.
+The method applies to a rank statistic or graph count only if it admits a
+fixed-dimensional additive representation. To claim an attained endpoint,
+one also needs conditions such as continuity on a compact domain.
+
+A noisy summary and a stability score allow different kinds of release.
+Suppose a decision takes at least two labels and a release rule sees only
+moments perturbed by Gaussian noise with positive definite covariance.
+For every dataset, the noisy summary has a positive density throughout the
+same Euclidean space. Thus any output event with probability zero on one dataset
+also has probability zero on every other, even after randomized
+postprocessing. For each label there is a dataset on which reporting it
+would be wrong. A selectively correct rule must give that label probability
+zero everywhere, so it always abstains. With the reversal radius as input,
+\cref{thm:selective-frontier} permits release with probability $\delta$
+even at radius one.
+
+How much of the exact radius does private release need? For the UK Biobank
+association, reversing the decision took 1,272 replacements. Certifying
+stability through just nine already gave Laplace PTR more than a $99\%$
+chance of reporting the call at $(\eps,\delta)=(2,10^{-6})$. In the
+small-sample variance experiment, most calls lay one or two edits from
+reversal. At $(\eps,\delta)=(2,10^{-4})$, Laplace PTR gave about 107 answers in expectation across 24,000 tests.
+Even with exact radii, the expected total for any selectively correct rule
+at that budget is below 123.
+
+\appendix
+\section{Full proof of weak NP-completeness}
+\label{app:hardness}
+
+Both parts of \cref{thm:hardness} reduce from \textsc{Subset Sum} with
+positive integer weights. Padding first turns the original problem into
+one with a prescribed subset size. For deletion, equality of two group
+means enforces the target sum. For full replacement, a common offset
+forces any successful edit to replace exactly the prescribed number of
+records with zeros.
+
+\subsection{Zero-correlation deletion}
+
+Start from positive integers $a_1,\ldots,a_n$ and target
+$0<T\le A=\sum_i a_i$.  Set
+\begin{equation}
+ B=A+T+1,\qquad q=n,\qquad L=2n,\qquad T'=nB+T,
+ \label{eq:hardpadding}
+\end{equation}
+and define $L$ item weights
+\begin{equation}
+ c_i=B+a_i\quad(1\le i\le n),
+ \qquad c_{n+i}=B\quad(1\le i\le n).
+ \label{eq:harditems}
+\end{equation}
+Any $q$ items contribute $qB$ plus the sum of the selected
+original $a_i$. Thus a size-$q$ subset sums to $T'$ exactly when those
+original items sum to $T$. There are $n$ dummy items available to pad any
+solution to size $q$. A subset of size $s<q$ sums to at most
+$(n-1)B+A<T'$.
+
+We now add anchors to keep both response groups nonempty and to force any
+successful deletion to remove only item records. Let $C_{\rm tot}=\sum_{i=1}^L c_i$,
+put $u=q+1$ and $P=q+1$, and choose an
+integer $K$ large enough that
+\begin{equation}
+ x_0=K+\frac1P>
+ \frac{C_{\rm tot}+(u-1)T'}{L-q}.
+ \label{eq:xzerochoice}
+\end{equation}
+For example, take $K$ one greater than the floor of the right-hand side.
+Choose the upper anchor
+\begin{equation}
+ M=\frac{(L-q+u)x_0-C_{\rm tot}+T'}{u}.
+ \label{eq:Mchoice}
+\end{equation}
+The choice of $x_0$ gives the separation
+\begin{equation}
+ M-x_0=\frac{(L-q)x_0-C_{\rm tot}+T'}u>T'.
+ \label{eq:anchorgap}
+\end{equation}
+Construct a rational dataset containing the $L$ item records $(c_i,1)$,
+$u$ copies of the upper anchor $(M,1)$, and $u$ copies of the lower anchor
+$(x_0,0)$.  Multiplying all first coordinates by the common positive
+denominator $uP$ produces an integer dataset without changing whether its
+correlation is zero.
+
+Consider a deletion set of size at most $q$.  Suppose it deletes $s$ item
+records with total weight $C_S$, $b$ upper anchors, and $a$ lower anchors.
+Because each anchor type has $q+1$ copies, both response groups remain nonempty.
+For binary $y$, zero covariance is equivalent to equality of the two group
+means. The records with $y=0$ still have mean $x_0$, so the means agree exactly when
+\begin{align}
+ C_{\rm tot}-C_S+(u-b)M&=(L-s+u-b)x_0,\nonumber\\
+ C_S&=T'+(s-q)x_0-b(M-x_0),
+ \label{eq:hardidentity}
+\end{align}
+where the second line uses \eqref{eq:Mchoice}.
+
+If $b\ge1$, the right-hand side of \eqref{eq:hardidentity} is at most
+$T'-(M-x_0)<0$, whereas $C_S\ge0$. If $b=0$ and $s<q$, its only
+noninteger term after expanding $x_0=K+1/P$ is $-(q-s)/P$, with
+$1\le q-s<P$. Thus it cannot equal the integer $C_S$. A zero-correlation
+witness must have $s=q$ and $b=0$. The budget then forces $a=0$, leaving
+$C_S=T'$. By \eqref{eq:hardpadding}--\eqref{eq:harditems}, the selected
+original weights solve \textsc{Subset Sum}. Conversely, a solution padded
+with dummy items gives a size-$q$ deletion witness.
+
+By \eqref{eq:anchorgap}, a surviving anchor of each type gives two
+distinct first coordinates and two distinct responses, so both variances
+are positive. The construction has polynomial bit length, and rational
+arithmetic verifies a deletion witness in polynomial time. This proves
+NP-completeness. The exact lattice algorithm of \cref{thm:lattice} is
+pseudopolynomial for these integer moments, which establishes weak
+NP-completeness.
+
+\subsection{Full-replacement decision radius}
+
+Use the positive exact-cardinality instance
+$c_1,\ldots,c_L,T',q$ above.  Let $W=\sum_i c_i$, choose $H=W+1$, and set
+\begin{equation}
+ \X=\{0,H+c_1,\ldots,H+c_L\},\quad
+D=(H+c_i)_{i=1}^L,\quad
+ \theta=\sum_{x\in D}x-(qH+T').
+ \label{eq:replacementhardconstruction}
+\end{equation}
+Define the binary decision
+\begin{equation}
+ f_\theta(D')=\one\!\left\{
+   \left|\sum_{x\in D'}x-\theta\right|<\tfrac12\right\}.
+ \label{eq:sumtargetoracle}
+\end{equation}
+All attainable sums are integers, so $f_\theta$ equals one exactly at sum
+$\theta$, while $f_\theta(D)=0$.
+
+Consider a replacement $D'$ at distance at most $q$.  Let $I$ be the changed
+positions and let $h$ of the new records be zero.  The decrease in total sum
+has the form
+\begin{equation}
+ hH+E,\qquad
+ E=\sum_{i\in I}c_i-
+   \sum_{\substack{i\in I:\text{new record }H+c_{j(i)}}}c_{j(i)}\le W.
+ \label{eq:replacementdecrease}
+\end{equation}
+To reach $\theta$, the decrease must equal $qH+T'$. If $h<q$, this would
+require $E=(q-h)H+T'>W$, contrary to \eqref{eq:replacementdecrease}.
+Thus $h=q$. All $q$ replacements must introduce zero, and their original
+$c_i$ must sum to $T'$. Conversely, any such selection reaches $\theta$
+by replacing those $q$ records with zero.
+
+Every constructed integer has polynomial bit length, and a proposed
+replacement can be checked in polynomial time. A dynamic program over
+positions, edit count, and attainable integer sums runs in pseudopolynomial
+time. Thus deciding whether at most $q$ replacements change the label is
+weakly NP-complete even for a scalar additive summary on a finite integer
+domain.
+
+\section{Empirical calculations and additional audits}
+\label{app:empirical}
+
+\subsection{Certifying the first reversal at \texttt{rs7903146}}
+\label{app:biobank}
+
+In genotype order CC, CT, TT, the counts are $(230399,184076,36801)$ for
+participants with no diabetes and $(11942,12644,3173)$ for participants
+with type 2 diabetes \citep[Table~2]{lehrer2021tcf}. These six cells exclude
+the 1,024 participants with type 1 diabetes. Encode the three dosages $x$
+by $-1,0,1$, and the two diagnoses $y$ by $-1,1$, in the orders just given.
+For a histogram of cell proportions, let $\mu_x,\mu_y$ be the means,
+$V_x,V_y$ the variances, and $C$ the covariance. For a mass change $v$ with
+$\sum_i v_i=0$, the directional derivative of correlation is
+$\sum_i v_i S_i/\sqrt{V_xV_y}$, where the score of cell $i=(x,y)$ is
+\[
+ S_i=(x-\mu_x)(y-\mu_y)
+ -\frac C2\left(\frac{(x-\mu_x)^2}{V_x}+\frac{(y-\mu_y)^2}{V_y}\right).
+\]
+Let $H=1{,}272$ and $n=479{,}035$. On the convex hull of the histograms
+reachable within $H$ replacements, the mean of each feature $g$ differs
+from its observed mean by at most $H(\max g-\min g)/n$. Applying this
+bound to $x,y,x^2,y^2,xy$ gives positive lower bounds for both variances.
+Rational interval arithmetic puts the score for TT cases in $[2.39,2.70]$,
+the score for CC cases in $[-1.33,-1.07]$, and the four remaining scores in
+$[-0.24,0.81]$. Thus the same two cells have the highest and lowest scores
+throughout the hull.
+
+For $h\le H$, let $E_h$ be the histogram obtained by moving $h$ records
+from TT cases to CC cases. The observed 3,173 TT cases suffice. Compare
+any alternative histogram within $h$ replacements with $E_h$, padding the
+alternative plan to $h$ steps by leaving records unchanged. Each step
+from source $s$ to destination $t$ contributes
+\[
+ \frac{(S_s-S_{\rm TT\,case})+(S_{\rm CC\,case}-S_t)}
+      {n\sqrt{V_xV_y}}\le 0
+\]
+to the derivative along the segment from the alternative to $E_h$.
+The score order holds at every point on the segment, so $E_h$ minimizes
+signed correlation. Each successive TT-to-CC move decreases correlation
+by the same ordering. Since $r(E_H)>0$, all reachable correlations are
+positive through $H$, and $E_h$ maximizes the two-sided $p$-value.
+
+The test compares $t=r\sqrt{(n-2)/(1-r^2)}$ with a Student distribution
+on $n-2$ degrees of freedom. At $E_{1271}$ and $E_{1272}$, respectively,
+rational enclosures for the two-sided tail are $[4.69,4.88]\times10^{-8}$
+and $[5.20,5.41]\times10^{-8}$. The first interval lies below
+$5\times10^{-8}$ and the second above it. The
+\href{\RepoURL/blob/main/experiments/uk_biobank_snp_radius.py}{certificate code}
+evaluates the score intervals and bounds the tail integral by integration
+by parts.
+
+\subsection{The HapMap scan and edit witnesses}
+\label{app:hapmap}
+
+The PLINK tutorial pairs genotypes from 89 HapMap participants with a
+simulated quantitative trait \citep{purcell2007plink,plinktutorial2026}.
+Of 83,534 markers, 68,727 yielded defined two-sided Pearson tests.
+The panel's Bonferroni cutoff is $0.05/68{,}727\simeq7.275\times10^{-7}$.
+
+Only \texttt{rs2222162} passed the cutoff in the genome-wide scan
+(\cref{fig:gwasmanhattan}, $r=0.571$, $p=5.27\times10^{-9}$).
+The closest marker on the nonsignificant side was \texttt{rs219746}
+($r=-0.490$, $p=1.10\times10^{-6}$).  For each of these markers we enumerated
+all deletion subsets of up to five participants, subtracting each subset's
+five moment sums from the cohort totals and comparing the retained $|r|$
+with the critical value at the retained sample size
+(\cref{eq:pcc-threshold}). This is the deletion case of \cref{thm:add-remove}.
+
+At the conventional $5\times10^{-8}$ cutoff, \texttt{rs2222162} was again
+the only hit. Its first reversal took two deletions. Three were needed to
+make \texttt{rs219746} significant. At the panel cutoff used below, the
+corresponding deletion radii were four and one. For \texttt{rs2222162},
+even the smallest $|r|$ after three deletions was $0.520$, above the
+critical value $0.505$. Four deletions could reduce $|r|$ to $0.502$,
+below the new critical value $0.507$. Only seven of the
+$\binom{89}{4}=2{,}441{,}626$ four-person subsets reversed the call. A
+greedy deletion search found one of the seven. For \texttt{rs219746}, a
+single deletion raised $|r|$ to $0.512$, above $0.499$. Among the other markers with a defined, nonsignificant baseline test, none
+became significant after any single deletion for which the test remained defined.
+
+For insertions and replacements we allowed dosages $\{0,1,2\}$ and trait
+values in the public benchmark interval $[0,12]$, which contains every observed trait value.
+For each dosage, we checked both trait endpoints, any covariance zero,
+and any interior stationary point of correlation. At \texttt{rs2222162}
+the largest $p$-value after one insertion was $5.78\times10^{-7}$,
+below the panel cutoff. Adding two copies of $(0,12)$ raised it to
+$6.26\times10^{-6}$. A single replacement with $(0,12)$ raised it to
+$7.34\times10^{-7}$. The first reversal therefore took four deletions,
+two insertions, or one replacement. At \texttt{rs219746}, one edit
+sufficed in each model. Under replacement both markers have
+$d_{\rm inst}=0$, so for either fixed marker Laplace PTR releases the
+original call with probability $\delta$.
+
+\paragraph{Private reports from individual participants.}
+For each fixed marker, each participant reports a dosage in $\{0,1,2\}$
+using three-category randomized response \citep{wang2017local}. The
+participant also reports the trait after clipping it to $[0,12]$, adding
+Laplace noise of scale $24/\eps$, and clipping again. Allocating $\eps/2$
+to each report makes the pair pure $\eps$-locally private by composition.
+The analyst applies the original public cutoff to the correlation of the
+reported records and scores agreement with the unperturbed call.
+
+At $\eps=8$, the local rule recovered the significant call in 87 of 20,000
+runs ($0.435\%$, exact binomial $95\%$ interval $0.349$--$0.536\%$).
+It called the nonsignificant marker positive in 20 of 20,000 runs
+($0.100\%$). Across the two markers there were 87 true positives, 19,913 false negatives,
+20 false positives, and 19,980 true negatives, giving $F_1=0.00865$. At $\eps=2$ the local rule called both
+markers nonsignificant in every run. Central PTR with $\delta=10^{-4}$
+releases the correct label with probability $0.010\%$ at either marker
+and otherwise abstains. Each budget covers one fixed public marker. Releasing both markers for the
+same participants requires accounting for both queries.
+
+\subsection{Other measured associations}
+\label{app:other-cohorts}
+
+In the UCI hospital data we retained one encounter per patient
+($n=71{,}518$) \citep{uci2014hospital}. At $\alpha=0.05$, the sorted boxes
+certified that two associations remained significant through 128
+replacements. One related length of stay to 30-day readmission. The other related the
+number of laboratory procedures to the medication count. In 4,935 NHANES
+adults, the unweighted association of BMI with mean systolic blood pressure
+at $\alpha=0.05$ had a box score of eight and a PTR release probability of
+$97.19\%$ at $(\eps,\delta)=(2,10^{-6})$ \citep{cdc2020nhanes}.
+
+In a panel of 276 maize lines \citep{gapitmaize}, 2,953 of the 3,093
+markers were polymorphic and gave defined dosage tests for measured
+flowering time. Of these, 128 were significant at $0.05/3{,}093$, using
+all markers for the Bonferroni denominator. At $(\eps,\delta)=(2,10^{-6})$,
+the box-based rule had a mean release probability of $0.00263\%$ across
+the 2,953 fixed-marker queries. These probabilities use the box certificate. A tighter lower bound on
+stability could increase the release probability for the same marker.
+
+\subsection{Variance tests under bounded replacement}
+\label{app:small-variance}
+
+Under participant replacement, Laplace PTR adds noise of scale $1/\eps$
+to the stability score and releases the observed label if the noisy score
+exceeds $\log(1/(2\delta))/\eps$. Randomized response flips the observed
+label with probability $1/(1+e^\eps)$. A third rule adds Laplace noise of
+scale $1/\eps$ to the $p$-value, whose global sensitivity is at most one,
+and compares the result with the cutoff. Both direct rules satisfy pure
+$\eps$-privacy and hence meet the same $(\eps,\delta)$ budget as PTR.
+
+We simulated 2,000 Gaussian samples for each combination of three sample
+sizes ($10,14,18$) and four standard deviations, giving 24,000 datasets.
+For the variance test of $H_0\colon\sigma^2=0.12$, we clipped the
+observations to $[-1,1]$ and computed $Q=\sum_i(x_i-\bar x)^2/0.12$.
+With $G$ the $\chi^2_{n-1}$ distribution function, we used the two-sided
+reference $p$-value $2\min\{G(Q),1-G(Q)\}$ and called $p\le\alpha$
+significant. The chi-square reference is exact under independent Gaussian
+sampling before clipping. We scored private decisions against the call on
+each clipped sample. At $\alpha=0.05$, these samples gave 10,495
+significant and 13,505 nonsignificant calls.
+
+For each dataset we enumerated all subsets of up to five records, then
+computed the range of variances after replacing each subset by the same
+number of values in $[-1,1]$. If no reversal
+occurred through five replacements, PTR used the capped score
+$\min(d_{\rm inst},5)=5$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+ & \multicolumn{3}{c}{Originally significant} &
+ \multicolumn{3}{c}{Originally nonsignificant} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Mechanism & TP & FN & Abstain & FP & TN & Abstain & $F_1$ \\
+\midrule
+DTI-based PTR       & 102 & 0 & 10,393 & 0 & 5 & 13,500 & 0.019 \\
+\quad Answered tests only & 102 & 0 & --- & 0 & 5 & --- & 1.000 \\
+Randomized response & 9,244 & 1,251 & 0 & 1,610 & 11,895 & 0 & 0.866 \\
+Noisy $p$-value     & 5,665 & 4,830 & 0 & 3,562 & 9,943 & 0 & 0.575 \\
+\bottomrule
+\end{tabular}
+\caption{Expected counts for 24,000 variance tests at $\alpha=0.05$ and
+$(\eps,\delta)=(2,10^{-4})$, rounded to whole tests. A positive label
+denotes a significant call. TP and TN agree with the unperturbed call.
+FN and FP count only explicit reversals. In the full-sample $F_1$, an
+abstention on a significant test also counts as a missed discovery. The
+indented row excludes abstentions and scores only answered tests. All
+scores use unrounded expected counts.
+\href{\RepoURL/blob/main/experiments/results/ptr_discovery_outcomes.csv}{Counts and scores on the full parameter grid}.}
+\label{tab:ptr-direct}
+\end{table}
+
+For discovery recall, an abstention on a significant test in
+\cref{tab:ptr-direct} counts as a miss. If $A_+$ counts these abstentions,
+then $F_1=2\,\mathrm{TP}/(2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}+A_+)$.
+In expectation, PTR reports about 102 of the 10,495 significant calls
+(recall $0.97\%$) and about five nonsignificant calls. Conditional on an
+answer its $F_1$ is one, but expected coverage is $0.446\%$. Randomized
+response has $88.08\%$ recall and about 1,610 expected false positives.
+
+Coverage and error among answered queries describe selective prediction
+\citep{geifman2017selective}. To compare rules under a common loss, assign
+unit loss to a wrong label, zero to a correct label, and $\lambda$ to an
+abstention. At $\alpha=0.05$, $\delta=10^{-4}$, and $\eps=2$, PTR has
+smaller expected loss on these datasets than randomized response when
+$\lambda$ is below approximately $0.120$. At $\eps=8$, this crossover
+falls to $0.00043$. Against the noisy $p$-value rule at $\eps=2$, PTR has lower expected loss
+when $\lambda$ is below approximately $0.351$.
+
+We evaluated six values of $\eps$ and three of $\delta$ at each cutoff
+$\alpha\in\{0.01,0.05,0.10\}$. At $\eps=2$ and $\alpha=0.05$,
+expected PTR coverage was $0.00545\%$, $0.446\%$, and $2.44\%$ for
+$\delta=10^{-6},10^{-4},10^{-3}$, respectively. Increasing $\delta$ lowers
+the release threshold. The two pure-DP rules use $\eps$ alone.
+
+At $\alpha=0.05$, the counts $N_j$ of datasets with first reversal at
+$j=1,\ldots,5$ were, in order, 12,525, 8,896, 1,802, 593, and 166.
+No call changed in the other 18 datasets within five replacements. Bounding
+their release probabilities by one gives the bound in \cref{sec:ptr-small-sample}.
+At $(\eps,\delta)=(2,10^{-4})$,
+\[
+ \sum_{j=1}^{5}N_j\lambda_j+18\simeq122.951,
+\]
+using \eqref{eq:release-recurrence}. At the same $\eps$ and $\alpha$,
+setting $\delta=1/n^2$ for each public cohort size gives pooled expected
+PTR coverage of $6.59\%$. The
+\href{\RepoURL/blob/main/experiments/results/ptr_small_sample_bound.json}{archived calculation}
+reports both results for the same datasets.
+
+\begingroup
+\small
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{distance_to_instability}
+\endgroup
+
+\end{document}

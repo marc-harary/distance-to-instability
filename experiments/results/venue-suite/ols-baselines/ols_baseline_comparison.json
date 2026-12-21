@@ -1,0 +1,1659 @@
+{
+  "schema_version": 1,
+  "seed": 20261187,
+  "target": "minimum and maximum first OLS slope after exactly q deletions",
+  "edit_graph": "record deletion",
+  "random_search_budget": 1000,
+  "summary": {
+    "datasets": 4,
+    "profiles": 20,
+    "exact_subsets": 141768,
+    "median_normalized_worst_gap": {
+      "influence": 0.06156369335467205,
+      "greedy": 0.0,
+      "random": 0.0006404860212583232
+    }
+  },
+  "rows": [
+    {
+      "dataset": "regular",
+      "description": "synthetic regular design",
+      "n": 22,
+      "q": 1,
+      "base_beta1": 0.6762219363989219,
+      "exact": {
+        "low": 0.6280126000405845,
+        "high": 0.7642028270346127,
+        "low_removed": [
+          20
+        ],
+        "high_removed": [
+          8
+        ],
+        "undefined_removed": null,
+        "subsets": 22,
+        "seconds": 0.00048733301809988916
+      },
+      "methods": {
+        "influence": {
+          "low": 0.6280126000405845,
+          "high": 0.7642028270346127,
+          "low_removed": [
+            20
+          ],
+          "high_removed": [
+            8
+          ],
+          "seconds": 9.091699030250311e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": 0.6280126000405845,
+          "high": 0.7642028270346127,
+          "low_removed": [
+            20
+          ],
+          "high_removed": [
+            8
+          ],
+          "seconds": 0.0009156249871011823,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.6280126000405845,
+          "high": 0.7642028270346127,
+          "low_removed": [
+            20
+          ],
+          "high_removed": [
+            8
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 22,
+          "seconds": 0.00042716600000858307,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "regular",
+      "description": "synthetic regular design",
+      "n": 22,
+      "q": 2,
+      "base_beta1": 0.6762219363989219,
+      "exact": {
+        "low": 0.588011366937517,
+        "high": 0.8124469522257362,
+        "low_removed": [
+          7,
+          20
+        ],
+        "high_removed": [
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 231,
+        "seconds": 0.004456291004316881
+      },
+      "methods": {
+        "influence": {
+          "low": 0.588011366937517,
+          "high": 0.8124469522257362,
+          "low_removed": [
+            20,
+            7
+          ],
+          "high_removed": [
+            21,
+            8
+          ],
+          "seconds": 7.112501771189272e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": 0.588011366937517,
+          "high": 0.8124469522257362,
+          "low_removed": [
+            7,
+            20
+          ],
+          "high_removed": [
+            8,
+            21
+          ],
+          "seconds": 0.0017242500034626573,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.588011366937517,
+          "high": 0.8124469522257362,
+          "low_removed": [
+            7,
+            20
+          ],
+          "high_removed": [
+            8,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 231,
+          "seconds": 0.004470833024242893,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "regular",
+      "description": "synthetic regular design",
+      "n": 22,
+      "q": 3,
+      "base_beta1": 0.6762219363989219,
+      "exact": {
+        "low": 0.5398327533278973,
+        "high": 0.8632661810532419,
+        "low_removed": [
+          7,
+          14,
+          20
+        ],
+        "high_removed": [
+          4,
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 1540,
+        "seconds": 0.029193791997386143
+      },
+      "methods": {
+        "influence": {
+          "low": 0.5669161567383298,
+          "high": 0.8504523756198424,
+          "low_removed": [
+            20,
+            7,
+            13
+          ],
+          "high_removed": [
+            2,
+            21,
+            8
+          ],
+          "seconds": 7.687500328756869e-05,
+          "low_gap": 0.027083403410432583,
+          "high_gap": 0.012813805433399494,
+          "normalized_worst_gap": 0.08373718078834896
+        },
+        "greedy": {
+          "low": 0.5398327533278973,
+          "high": 0.8632661810532419,
+          "low_removed": [
+            7,
+            14,
+            20
+          ],
+          "high_removed": [
+            4,
+            8,
+            21
+          ],
+          "seconds": 0.002314832992851734,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.5398327533278973,
+          "high": 0.8632661810532419,
+          "low_removed": [
+            7,
+            14,
+            20
+          ],
+          "high_removed": [
+            4,
+            8,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.019842457986669615,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "regular",
+      "description": "synthetic regular design",
+      "n": 22,
+      "q": 4,
+      "base_beta1": 0.6762219363989219,
+      "exact": {
+        "low": 0.4839445639942999,
+        "high": 0.9018638602624753,
+        "low_removed": [
+          7,
+          11,
+          14,
+          20
+        ],
+        "high_removed": [
+          2,
+          4,
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 7315,
+        "seconds": 0.13372662500478327
+      },
+      "methods": {
+        "influence": {
+          "low": 0.5434225556092497,
+          "high": 0.9018638602624753,
+          "low_removed": [
+            20,
+            7,
+            13,
+            18
+          ],
+          "high_removed": [
+            4,
+            2,
+            21,
+            8
+          ],
+          "seconds": 7.212499622255564e-05,
+          "low_gap": 0.059477991614949766,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.14231932372125555
+        },
+        "greedy": {
+          "low": 0.4839445639942999,
+          "high": 0.9018638602624753,
+          "low_removed": [
+            7,
+            11,
+            14,
+            20
+          ],
+          "high_removed": [
+            2,
+            4,
+            8,
+            21
+          ],
+          "seconds": 0.003077417000895366,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.5308702864680787,
+          "high": 0.9018638602624753,
+          "low_removed": [
+            6,
+            7,
+            14,
+            20
+          ],
+          "high_removed": [
+            2,
+            4,
+            8,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.019571500015445054,
+          "low_gap": 0.04692572247377874,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.1122841727883914
+        }
+      }
+    },
+    {
+      "dataset": "regular",
+      "description": "synthetic regular design",
+      "n": 22,
+      "q": 5,
+      "base_beta1": 0.6762219363989219,
+      "exact": {
+        "low": 0.4432012591604851,
+        "high": 0.9553281487128237,
+        "low_removed": [
+          0,
+          7,
+          11,
+          14,
+          20
+        ],
+        "high_removed": [
+          1,
+          2,
+          4,
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 26334,
+        "seconds": 0.48929699999280274
+      },
+      "methods": {
+        "influence": {
+          "low": 0.5208028580119735,
+          "high": 0.9553281487128237,
+          "low_removed": [
+            20,
+            7,
+            13,
+            18,
+            19
+          ],
+          "high_removed": [
+            1,
+            4,
+            2,
+            21,
+            8
+          ],
+          "seconds": 8.083300781436265e-05,
+          "low_gap": 0.07760159885148837,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.15152806938007424
+        },
+        "greedy": {
+          "low": 0.4432012591604851,
+          "high": 0.9553281487128237,
+          "low_removed": [
+            0,
+            7,
+            11,
+            14,
+            20
+          ],
+          "high_removed": [
+            1,
+            2,
+            4,
+            8,
+            21
+          ],
+          "seconds": 0.003927749989088625,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.49422094166930286,
+          "high": 0.8846568069383247,
+          "low_removed": [
+            3,
+            7,
+            11,
+            14,
+            20
+          ],
+          "high_removed": [
+            4,
+            8,
+            9,
+            11,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.0211583329946734,
+          "low_gap": 0.051019682508817776,
+          "high_gap": 0.07067134177449896,
+          "normalized_worst_gap": 0.13799576475329065
+        }
+      }
+    },
+    {
+      "dataset": "near_collinear",
+      "description": "synthetic near-collinear design",
+      "n": 22,
+      "q": 1,
+      "base_beta1": 3.6993440311936006,
+      "exact": {
+        "low": 2.100228924672825,
+        "high": 4.335567870760021,
+        "low_removed": [
+          3
+        ],
+        "high_removed": [
+          16
+        ],
+        "undefined_removed": null,
+        "subsets": 22,
+        "seconds": 0.0003892499953508377
+      },
+      "methods": {
+        "influence": {
+          "low": 2.100228924672825,
+          "high": 4.329660014320957,
+          "low_removed": [
+            3
+          ],
+          "high_removed": [
+            10
+          ],
+          "seconds": 7.983300019986928e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.00590785643906333,
+          "normalized_worst_gap": 0.002642935403333181
+        },
+        "greedy": {
+          "low": 2.100228924672825,
+          "high": 4.335567870760021,
+          "low_removed": [
+            3
+          ],
+          "high_removed": [
+            16
+          ],
+          "seconds": 0.0008146250038407743,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 2.100228924672825,
+          "high": 4.335567870760021,
+          "low_removed": [
+            3
+          ],
+          "high_removed": [
+            16
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 22,
+          "seconds": 0.0003853329981211573,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "near_collinear",
+      "description": "synthetic near-collinear design",
+      "n": 22,
+      "q": 2,
+      "base_beta1": 3.6993440311936006,
+      "exact": {
+        "low": 1.5391265186471896,
+        "high": 5.0797397471166,
+        "low_removed": [
+          3,
+          15
+        ],
+        "high_removed": [
+          6,
+          16
+        ],
+        "undefined_removed": null,
+        "subsets": 231,
+        "seconds": 0.003993292019004002
+      },
+      "methods": {
+        "influence": {
+          "low": 1.5391265186471896,
+          "high": 5.012952257839841,
+          "low_removed": [
+            3,
+            15
+          ],
+          "high_removed": [
+            16,
+            10
+          ],
+          "seconds": 6.462499732151628e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.06678748927675837,
+          "normalized_worst_gap": 0.01886325474348134
+        },
+        "greedy": {
+          "low": 1.5391265186471896,
+          "high": 5.0797397471166,
+          "low_removed": [
+            3,
+            15
+          ],
+          "high_removed": [
+            6,
+            16
+          ],
+          "seconds": 0.0015610420086886734,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 1.5391265186471896,
+          "high": 5.0797397471166,
+          "low_removed": [
+            3,
+            15
+          ],
+          "high_removed": [
+            6,
+            16
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 231,
+          "seconds": 0.004177458002232015,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "near_collinear",
+      "description": "synthetic near-collinear design",
+      "n": 22,
+      "q": 3,
+      "base_beta1": 3.6993440311936006,
+      "exact": {
+        "low": 0.9224055178872769,
+        "high": 5.7462831760079505,
+        "low_removed": [
+          3,
+          13,
+          15
+        ],
+        "high_removed": [
+          6,
+          10,
+          16
+        ],
+        "undefined_removed": null,
+        "subsets": 1540,
+        "seconds": 0.029139041987946257
+      },
+      "methods": {
+        "influence": {
+          "low": 0.9224055178872769,
+          "high": 5.7462831760079505,
+          "low_removed": [
+            3,
+            15,
+            13
+          ],
+          "high_removed": [
+            6,
+            16,
+            10
+          ],
+          "seconds": 7.92090140748769e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": 0.9224055178872769,
+          "high": 5.7462831760079505,
+          "low_removed": [
+            3,
+            13,
+            15
+          ],
+          "high_removed": [
+            6,
+            10,
+            16
+          ],
+          "seconds": 0.0025032499979715794,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.9224055178872769,
+          "high": 5.7462831760079505,
+          "low_removed": [
+            3,
+            13,
+            15
+          ],
+          "high_removed": [
+            6,
+            10,
+            16
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.020994167018216103,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "near_collinear",
+      "description": "synthetic near-collinear design",
+      "n": 22,
+      "q": 4,
+      "base_beta1": 3.6993440311936006,
+      "exact": {
+        "low": 0.05616219850867302,
+        "high": 6.5454014031362755,
+        "low_removed": [
+          3,
+          4,
+          5,
+          13
+        ],
+        "high_removed": [
+          3,
+          6,
+          10,
+          16
+        ],
+        "undefined_removed": null,
+        "subsets": 7315,
+        "seconds": 0.14461399998981506
+      },
+      "methods": {
+        "influence": {
+          "low": 0.21537844692215846,
+          "high": 5.884661459021216,
+          "low_removed": [
+            3,
+            15,
+            13,
+            4
+          ],
+          "high_removed": [
+            14,
+            6,
+            16,
+            10
+          ],
+          "seconds": 8.674999116919935e-05,
+          "low_gap": 0.15921624841348544,
+          "high_gap": 0.6607399441150594,
+          "normalized_worst_gap": 0.10182086424613118
+        },
+        "greedy": {
+          "low": 0.21537844692215846,
+          "high": 6.5454014031362755,
+          "low_removed": [
+            3,
+            4,
+            13,
+            15
+          ],
+          "high_removed": [
+            3,
+            6,
+            10,
+            16
+          ],
+          "seconds": 0.0032290000235661864,
+          "low_gap": 0.15921624841348544,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.024535426017266437
+        },
+        "random": {
+          "low": 0.5517135688678039,
+          "high": 6.5454014031362755,
+          "low_removed": [
+            3,
+            5,
+            11,
+            13
+          ],
+          "high_removed": [
+            3,
+            6,
+            10,
+            16
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.020436040998902172,
+          "low_gap": 0.4955513703591309,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.07636509531128759
+        }
+      }
+    },
+    {
+      "dataset": "near_collinear",
+      "description": "synthetic near-collinear design",
+      "n": 22,
+      "q": 5,
+      "base_beta1": 3.6993440311936006,
+      "exact": {
+        "low": -0.7808053671130437,
+        "high": 7.755823550423186,
+        "low_removed": [
+          3,
+          4,
+          5,
+          13,
+          15
+        ],
+        "high_removed": [
+          3,
+          6,
+          10,
+          16,
+          18
+        ],
+        "undefined_removed": null,
+        "subsets": 26334,
+        "seconds": 0.4971452500030864
+      },
+      "methods": {
+        "influence": {
+          "low": -0.07124158455199268,
+          "high": 6.389975412103972,
+          "low_removed": [
+            3,
+            15,
+            13,
+            4,
+            21
+          ],
+          "high_removed": [
+            8,
+            14,
+            6,
+            16,
+            10
+          ],
+          "seconds": 8.224998600780964e-05,
+          "low_gap": 0.709563782561051,
+          "high_gap": 1.3658481383192136,
+          "normalized_worst_gap": 0.1599985370704638
+        },
+        "greedy": {
+          "low": -0.7808053671130437,
+          "high": 7.755823550423186,
+          "low_removed": [
+            3,
+            4,
+            5,
+            13,
+            15
+          ],
+          "high_removed": [
+            3,
+            6,
+            10,
+            16,
+            18
+          ],
+          "seconds": 0.0037692079786211252,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.21237727448245816,
+          "high": 7.60864724819472,
+          "low_removed": [
+            3,
+            4,
+            11,
+            12,
+            13
+          ],
+          "high_removed": [
+            3,
+            6,
+            10,
+            16,
+            19
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.019867084018187597,
+          "low_gap": 0.9931826415955018,
+          "high_gap": 0.14717630222846534,
+          "normalized_worst_gap": 0.11634365874277056
+        }
+      }
+    },
+    {
+      "dataset": "high_leverage",
+      "description": "synthetic high-leverage design",
+      "n": 22,
+      "q": 1,
+      "base_beta1": 0.12492057287783817,
+      "exact": {
+        "low": 0.06878609196027666,
+        "high": 0.3639816960891269,
+        "low_removed": [
+          13
+        ],
+        "high_removed": [
+          0
+        ],
+        "undefined_removed": null,
+        "subsets": 22,
+        "seconds": 0.0004253750084899366
+      },
+      "methods": {
+        "influence": {
+          "low": 0.06878609196027666,
+          "high": 0.3639816960891269,
+          "low_removed": [
+            13
+          ],
+          "high_removed": [
+            0
+          ],
+          "seconds": 6.762499106116593e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": 0.06878609196027666,
+          "high": 0.3639816960891269,
+          "low_removed": [
+            13
+          ],
+          "high_removed": [
+            0
+          ],
+          "seconds": 0.0008797910122666508,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.06878609196027666,
+          "high": 0.3639816960891269,
+          "low_removed": [
+            13
+          ],
+          "high_removed": [
+            0
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 22,
+          "seconds": 0.0004125419945921749,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "high_leverage",
+      "description": "synthetic high-leverage design",
+      "n": 22,
+      "q": 2,
+      "base_beta1": 0.12492057287783817,
+      "exact": {
+        "low": -0.0021759981223990824,
+        "high": 0.6692857910583976,
+        "low_removed": [
+          13,
+          18
+        ],
+        "high_removed": [
+          0,
+          1
+        ],
+        "undefined_removed": null,
+        "subsets": 231,
+        "seconds": 0.00431745799141936
+      },
+      "methods": {
+        "influence": {
+          "low": -0.0021759981223990824,
+          "high": 0.6692857910583976,
+          "low_removed": [
+            13,
+            18
+          ],
+          "high_removed": [
+            1,
+            0
+          ],
+          "seconds": 7.254100637510419e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": -0.0021759981223990824,
+          "high": 0.6692857910583976,
+          "low_removed": [
+            13,
+            18
+          ],
+          "high_removed": [
+            0,
+            1
+          ],
+          "seconds": 0.0016841669857967645,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": -0.0021759981223990824,
+          "high": 0.6692857910583976,
+          "low_removed": [
+            13,
+            18
+          ],
+          "high_removed": [
+            0,
+            1
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 231,
+          "seconds": 0.004306624992750585,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "high_leverage",
+      "description": "synthetic high-leverage design",
+      "n": 22,
+      "q": 3,
+      "base_beta1": 0.12492057287783817,
+      "exact": {
+        "low": -0.0672854430883095,
+        "high": 0.7805830816786892,
+        "low_removed": [
+          10,
+          13,
+          18
+        ],
+        "high_removed": [
+          0,
+          1,
+          8
+        ],
+        "undefined_removed": null,
+        "subsets": 1540,
+        "seconds": 0.028709541977150366
+      },
+      "methods": {
+        "influence": {
+          "low": -0.04474558225481657,
+          "high": 0.66983961862328,
+          "low_removed": [
+            13,
+            18,
+            20
+          ],
+          "high_removed": [
+            12,
+            1,
+            0
+          ],
+          "seconds": 6.591601413674653e-05,
+          "low_gap": 0.02253986083349293,
+          "high_gap": 0.11074346305540916,
+          "normalized_worst_gap": 0.13061395702339862
+        },
+        "greedy": {
+          "low": -0.0672854430883095,
+          "high": 0.7805830816786892,
+          "low_removed": [
+            10,
+            13,
+            18
+          ],
+          "high_removed": [
+            0,
+            1,
+            8
+          ],
+          "seconds": 0.0024251250142697245,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": -0.06619934721235314,
+          "high": 0.7805830816786892,
+          "low_removed": [
+            8,
+            13,
+            18
+          ],
+          "high_removed": [
+            0,
+            1,
+            8
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.02039279098971747,
+          "low_gap": 0.0010860958759563583,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0012809720425166465
+        }
+      }
+    },
+    {
+      "dataset": "high_leverage",
+      "description": "synthetic high-leverage design",
+      "n": 22,
+      "q": 4,
+      "base_beta1": 0.12492057287783817,
+      "exact": {
+        "low": -0.15828078566035847,
+        "high": 0.8478375888320803,
+        "low_removed": [
+          7,
+          11,
+          14,
+          20
+        ],
+        "high_removed": [
+          0,
+          1,
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 7315,
+        "seconds": 0.1359281669720076
+      },
+      "methods": {
+        "influence": {
+          "low": -0.11202523131325415,
+          "high": 0.7530101738480557,
+          "low_removed": [
+            13,
+            18,
+            20,
+            10
+          ],
+          "high_removed": [
+            2,
+            12,
+            1,
+            0
+          ],
+          "seconds": 7.804101915098727e-05,
+          "low_gap": 0.04625555434710432,
+          "high_gap": 0.09482741498402458,
+          "normalized_worst_gap": 0.09425075357744322
+        },
+        "greedy": {
+          "low": -0.132739542431883,
+          "high": 0.8478375888320803,
+          "low_removed": [
+            10,
+            13,
+            18,
+            21
+          ],
+          "high_removed": [
+            0,
+            1,
+            8,
+            21
+          ],
+          "seconds": 0.0031265410070773214,
+          "low_gap": 0.02554124322847548,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.02538592264688575
+        },
+        "random": {
+          "low": -0.1100846292665197,
+          "high": 0.782922713718763,
+          "low_removed": [
+            10,
+            13,
+            18,
+            19
+          ],
+          "high_removed": [
+            0,
+            1,
+            8,
+            11
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.01991479200660251,
+          "low_gap": 0.04819615639383877,
+          "high_gap": 0.06491487511331728,
+          "normalized_worst_gap": 0.06452011687597416
+        }
+      }
+    },
+    {
+      "dataset": "high_leverage",
+      "description": "synthetic high-leverage design",
+      "n": 22,
+      "q": 5,
+      "base_beta1": 0.12492057287783817,
+      "exact": {
+        "low": -0.24147436604278028,
+        "high": 0.9200131821562479,
+        "low_removed": [
+          7,
+          8,
+          11,
+          14,
+          20
+        ],
+        "high_removed": [
+          0,
+          1,
+          4,
+          8,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 26334,
+        "seconds": 0.49432999998680316
+      },
+      "methods": {
+        "influence": {
+          "low": -0.1792014028072337,
+          "high": 0.7547687331270617,
+          "low_removed": [
+            13,
+            18,
+            20,
+            10,
+            8
+          ],
+          "high_removed": [
+            3,
+            2,
+            12,
+            1,
+            0
+          ],
+          "seconds": 8.745800005272031e-05,
+          "low_gap": 0.06227296323554657,
+          "high_gap": 0.16524444902918622,
+          "normalized_worst_gap": 0.1422696689993878
+        },
+        "greedy": {
+          "low": -0.20465503052643383,
+          "high": 0.9200131821562479,
+          "low_removed": [
+            8,
+            10,
+            13,
+            18,
+            21
+          ],
+          "high_removed": [
+            0,
+            1,
+            4,
+            8,
+            21
+          ],
+          "seconds": 0.003921499999705702,
+          "low_gap": 0.036819335516346446,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.03170015517896643
+        },
+        "random": {
+          "low": -0.1758151011814153,
+          "high": 0.8616811015888616,
+          "low_removed": [
+            10,
+            13,
+            18,
+            20,
+            21
+          ],
+          "high_removed": [
+            0,
+            1,
+            8,
+            17,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.020155125006567687,
+          "low_gap": 0.06565926486136497,
+          "high_gap": 0.05833208056738637,
+          "normalized_worst_gap": 0.05653032179567873
+        }
+      }
+    },
+    {
+      "dataset": "concrete",
+      "description": "UCI Concrete Slump; predictor-order sample",
+      "n": 22,
+      "q": 1,
+      "base_beta1": 0.12945131535807725,
+      "exact": {
+        "low": 0.07960728027853098,
+        "high": 0.20306115066615055,
+        "low_removed": [
+          10
+        ],
+        "high_removed": [
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 22,
+        "seconds": 0.0004203749995213002
+      },
+      "methods": {
+        "influence": {
+          "low": 0.07960728027853098,
+          "high": 0.20306115066615055,
+          "low_removed": [
+            10
+          ],
+          "high_removed": [
+            21
+          ],
+          "seconds": 7.754200487397611e-05,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "greedy": {
+          "low": 0.07960728027853098,
+          "high": 0.20306115066615055,
+          "low_removed": [
+            10
+          ],
+          "high_removed": [
+            21
+          ],
+          "seconds": 0.0008888749871402979,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.07960728027853098,
+          "high": 0.20306115066615055,
+          "low_removed": [
+            10
+          ],
+          "high_removed": [
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 22,
+          "seconds": 0.0004174170026089996,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "concrete",
+      "description": "UCI Concrete Slump; predictor-order sample",
+      "n": 22,
+      "q": 2,
+      "base_beta1": 0.12945131535807725,
+      "exact": {
+        "low": 0.027663202280215727,
+        "high": 0.26225647813681663,
+        "low_removed": [
+          5,
+          10
+        ],
+        "high_removed": [
+          18,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 231,
+        "seconds": 0.004358209000201896
+      },
+      "methods": {
+        "influence": {
+          "low": 0.04021942567954037,
+          "high": 0.26225647813681663,
+          "low_removed": [
+            10,
+            8
+          ],
+          "high_removed": [
+            18,
+            21
+          ],
+          "seconds": 7.216600351966918e-05,
+          "low_gap": 0.012556223399324645,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.05352337296743257
+        },
+        "greedy": {
+          "low": 0.027663202280215727,
+          "high": 0.26225647813681663,
+          "low_removed": [
+            5,
+            10
+          ],
+          "high_removed": [
+            18,
+            21
+          ],
+          "seconds": 0.001689541997620836,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": 0.027663202280215727,
+          "high": 0.26225647813681663,
+          "low_removed": [
+            5,
+            10
+          ],
+          "high_removed": [
+            18,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 231,
+          "seconds": 0.004359374986961484,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "concrete",
+      "description": "UCI Concrete Slump; predictor-order sample",
+      "n": 22,
+      "q": 3,
+      "base_beta1": 0.12945131535807725,
+      "exact": {
+        "low": -0.022005440311339948,
+        "high": 0.3254844975828261,
+        "low_removed": [
+          5,
+          10,
+          20
+        ],
+        "high_removed": [
+          16,
+          18,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 1540,
+        "seconds": 0.02907499999855645
+      },
+      "methods": {
+        "influence": {
+          "low": 0.0014779813712104794,
+          "high": 0.3021410639930519,
+          "low_removed": [
+            10,
+            8,
+            20
+          ],
+          "high_removed": [
+            1,
+            18,
+            21
+          ],
+          "seconds": 7.158299558795989e-05,
+          "low_gap": 0.023483421682550427,
+          "high_gap": 0.0233434335897742,
+          "normalized_worst_gap": 0.06758014872276014
+        },
+        "greedy": {
+          "low": -0.022005440311339948,
+          "high": 0.3254844975828261,
+          "low_removed": [
+            5,
+            10,
+            20
+          ],
+          "high_removed": [
+            16,
+            18,
+            21
+          ],
+          "seconds": 0.0024445420131087303,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": -0.022005440311339948,
+          "high": 0.3021410639930519,
+          "low_removed": [
+            5,
+            10,
+            20
+          ],
+          "high_removed": [
+            1,
+            18,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.020610583014786243,
+          "low_gap": 0.0,
+          "high_gap": 0.0233434335897742,
+          "normalized_worst_gap": 0.06717729362535912
+        }
+      }
+    },
+    {
+      "dataset": "concrete",
+      "description": "UCI Concrete Slump; predictor-order sample",
+      "n": 22,
+      "q": 4,
+      "base_beta1": 0.12945131535807725,
+      "exact": {
+        "low": -0.0702506077578861,
+        "high": 0.36924148637083526,
+        "low_removed": [
+          5,
+          8,
+          10,
+          20
+        ],
+        "high_removed": [
+          2,
+          16,
+          18,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 7315,
+        "seconds": 0.13767124997684732
+      },
+      "methods": {
+        "influence": {
+          "low": -0.027502576440785784,
+          "high": 0.35281779924185097,
+          "low_removed": [
+            10,
+            8,
+            20,
+            15
+          ],
+          "high_removed": [
+            2,
+            1,
+            18,
+            21
+          ],
+          "seconds": 6.483300239779055e-05,
+          "low_gap": 0.04274803131710031,
+          "high_gap": 0.016423687128984288,
+          "normalized_worst_gap": 0.09726689487292571
+        },
+        "greedy": {
+          "low": -0.0702506077578861,
+          "high": 0.36924148637083526,
+          "low_removed": [
+            5,
+            8,
+            10,
+            20
+          ],
+          "high_removed": [
+            2,
+            16,
+            18,
+            21
+          ],
+          "seconds": 0.0031576250039506704,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": -0.028198558102955257,
+          "high": 0.3293432903431642,
+          "low_removed": [
+            8,
+            9,
+            10,
+            20
+          ],
+          "high_removed": [
+            1,
+            3,
+            18,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.020160832995316014,
+          "low_gap": 0.04205204965493084,
+          "high_gap": 0.039898196027671085,
+          "normalized_worst_gap": 0.09568329036338559
+        }
+      }
+    },
+    {
+      "dataset": "concrete",
+      "description": "UCI Concrete Slump; predictor-order sample",
+      "n": 22,
+      "q": 5,
+      "base_beta1": 0.12945131535807725,
+      "exact": {
+        "low": -0.12778509625693726,
+        "high": 0.4232396573391238,
+        "low_removed": [
+          5,
+          8,
+          9,
+          10,
+          20
+        ],
+        "high_removed": [
+          1,
+          2,
+          16,
+          18,
+          21
+        ],
+        "undefined_removed": null,
+        "subsets": 26334,
+        "seconds": 0.4878056669840589
+      },
+      "methods": {
+        "influence": {
+          "low": -0.09717719313243807,
+          "high": 0.4232396573391238,
+          "low_removed": [
+            10,
+            8,
+            20,
+            15,
+            5
+          ],
+          "high_removed": [
+            16,
+            2,
+            1,
+            18,
+            21
+          ],
+          "seconds": 8.054199861362576e-05,
+          "low_gap": 0.030607903124499194,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.05554723798658397
+        },
+        "greedy": {
+          "low": -0.12778509625693726,
+          "high": 0.4232396573391238,
+          "low_removed": [
+            5,
+            8,
+            9,
+            10,
+            20
+          ],
+          "high_removed": [
+            1,
+            2,
+            16,
+            18,
+            21
+          ],
+          "seconds": 0.003808749985182658,
+          "low_gap": 0.0,
+          "high_gap": 0.0,
+          "normalized_worst_gap": 0.0
+        },
+        "random": {
+          "low": -0.0722818771990328,
+          "high": 0.3904676702854474,
+          "low_removed": [
+            5,
+            8,
+            10,
+            17,
+            20
+          ],
+          "high_removed": [
+            0,
+            2,
+            16,
+            18,
+            21
+          ],
+          "undefined_removed": null,
+          "evaluated_subsets": 1000,
+          "seconds": 0.02011129099992104,
+          "low_gap": 0.055503219057904465,
+          "high_gap": 0.0327719870536764,
+          "normalized_worst_gap": 0.10072726986525206
+        }
+      }
+    }
+  ]
+}

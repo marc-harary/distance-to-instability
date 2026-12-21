@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "seed": 20261167,
+  "model": "integer pairwise statistic on a power-of-path interaction graph",
+  "guarantee": "exact Hamming-ball reachability by path-decomposition dynamic programming",
+  "summary": {
+    "exhaustive_checks": 12,
+    "exhaustive_matches": 12,
+    "scaling_cases": 20,
+    "largest_n": 512,
+    "largest_treewidth": 4
+  },
+  "validation": [
+    {
+      "n": 8,
+      "treewidth": 1,
+      "max_edits": 4,
+      "reachable_values": 45,
+      "maximum_layer_states": 70,
+      "baseline": 5,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -1,
+      "exhaustive_match": true
+    },
+    {
+      "n": 10,
+      "treewidth": 1,
+      "max_edits": 4,
+      "reachable_values": 58,
+      "maximum_layer_states": 98,
+      "baseline": 1,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -7,
+      "exhaustive_match": true
+    },
+    {
+      "n": 12,
+      "treewidth": 1,
+      "max_edits": 4,
+      "reachable_values": 70,
+      "maximum_layer_states": 107,
+      "baseline": 8,
+      "first_sign_change_radius": 2,
+      "sign_change_witness": -6,
+      "exhaustive_match": true
+    },
+    {
+      "n": 14,
+      "treewidth": 1,
+      "max_edits": 4,
+      "reachable_values": 88,
+      "maximum_layer_states": 132,
+      "baseline": 3,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -9,
+      "exhaustive_match": true
+    },
+    {
+      "n": 8,
+      "treewidth": 2,
+      "max_edits": 4,
+      "reachable_values": 56,
+      "maximum_layer_states": 101,
+      "baseline": -6,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": 2,
+      "exhaustive_match": true
+    },
+    {
+      "n": 10,
+      "treewidth": 2,
+      "max_edits": 4,
+      "reachable_values": 61,
+      "maximum_layer_states": 153,
+      "baseline": 0,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -8,
+      "exhaustive_match": true
+    },
+    {
+      "n": 12,
+      "treewidth": 2,
+      "max_edits": 4,
+      "reachable_values": 65,
+      "maximum_layer_states": 156,
+      "baseline": -3,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": 1,
+      "exhaustive_match": true
+    },
+    {
+      "n": 14,
+      "treewidth": 2,
+      "max_edits": 4,
+      "reachable_values": 75,
+      "maximum_layer_states": 180,
+      "baseline": 1,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -13,
+      "exhaustive_match": true
+    },
+    {
+      "n": 8,
+      "treewidth": 3,
+      "max_edits": 4,
+      "reachable_values": 57,
+      "maximum_layer_states": 125,
+      "baseline": 14,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -2,
+      "exhaustive_match": true
+    },
+    {
+      "n": 10,
+      "treewidth": 3,
+      "max_edits": 4,
+      "reachable_values": 70,
+      "maximum_layer_states": 207,
+      "baseline": 4,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -8,
+      "exhaustive_match": true
+    },
+    {
+      "n": 12,
+      "treewidth": 3,
+      "max_edits": 4,
+      "reachable_values": 78,
+      "maximum_layer_states": 238,
+      "baseline": -14,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": 0,
+      "exhaustive_match": true
+    },
+    {
+      "n": 14,
+      "treewidth": 3,
+      "max_edits": 4,
+      "reachable_values": 90,
+      "maximum_layer_states": 301,
+      "baseline": 11,
+      "first_sign_change_radius": 1,
+      "sign_change_witness": -5,
+      "exhaustive_match": true
+    }
+  ],
+  "scaling": [
+    {
+      "n": 32,
+      "treewidth": 1,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0005224579945206642,
+      "reachable_values": 134,
+      "maximum_layer_states": 223,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 64,
+      "treewidth": 1,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0010971250012516975,
+      "reachable_values": 150,
+      "maximum_layer_states": 255,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 128,
+      "treewidth": 1,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0024267080007120967,
+      "reachable_values": 165,
+      "maximum_layer_states": 283,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 256,
+      "treewidth": 1,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.005506541987415403,
+      "reachable_values": 195,
+      "maximum_layer_states": 328,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 512,
+      "treewidth": 1,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.010966750007355586,
+      "reachable_values": 205,
+      "maximum_layer_states": 344,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 32,
+      "treewidth": 2,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0019485829980112612,
+      "reachable_values": 155,
+      "maximum_layer_states": 436,
+      "first_sign_change_radius": 3
+    },
+    {
+      "n": 64,
+      "treewidth": 2,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0024389160098508,
+      "reachable_values": 208,
+      "maximum_layer_states": 586,
+      "first_sign_change_radius": 3
+    },
+    {
+      "n": 128,
+      "treewidth": 2,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.005448625015560538,
+      "reachable_values": 237,
+      "maximum_layer_states": 664,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 256,
+      "treewidth": 2,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.011347958003170788,
+      "reachable_values": 260,
+      "maximum_layer_states": 723,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 512,
+      "treewidth": 2,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.023438582982635126,
+      "reachable_values": 249,
+      "maximum_layer_states": 694,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 32,
+      "treewidth": 3,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0017639999859966338,
+      "reachable_values": 182,
+      "maximum_layer_states": 845,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 64,
+      "treewidth": 3,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.004030625015730038,
+      "reachable_values": 209,
+      "maximum_layer_states": 947,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 128,
+      "treewidth": 3,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.009275041986256838,
+      "reachable_values": 258,
+      "maximum_layer_states": 1184,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 256,
+      "treewidth": 3,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.020896540983812883,
+      "reachable_values": 285,
+      "maximum_layer_states": 1296,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 512,
+      "treewidth": 3,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.04549750001751818,
+      "reachable_values": 302,
+      "maximum_layer_states": 1362,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 32,
+      "treewidth": 4,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0031987919937819242,
+      "reachable_values": 207,
+      "maximum_layer_states": 1480,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 64,
+      "treewidth": 4,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.0075446249975357205,
+      "reachable_values": 247,
+      "maximum_layer_states": 1800,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 128,
+      "treewidth": 4,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.018524374987464398,
+      "reachable_values": 308,
+      "maximum_layer_states": 2147,
+      "first_sign_change_radius": 2
+    },
+    {
+      "n": 256,
+      "treewidth": 4,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.03962845800560899,
+      "reachable_values": 337,
+      "maximum_layer_states": 2423,
+      "first_sign_change_radius": 1
+    },
+    {
+      "n": 512,
+      "treewidth": 4,
+      "alphabet_size": 2,
+      "max_edits": 5,
+      "seconds": 0.08667399999103509,
+      "reachable_values": 374,
+      "maximum_layer_states": 2715,
+      "first_sign_change_radius": 4
+    }
+  ]
+}

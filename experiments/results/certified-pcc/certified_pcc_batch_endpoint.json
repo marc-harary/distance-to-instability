@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "claim": "exact two-record PCC addition endpoints on a rational box",
+  "arithmetic": "Sage real-algebraic root isolation and exact comparisons; decimal intervals are display only",
+  "data": [
+    [
+      "-1",
+      "-1"
+    ],
+    [
+      "-1",
+      "0"
+    ],
+    [
+      "-1/2",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "-1/2",
+      "1"
+    ]
+  ],
+  "box": [
+    "-1",
+    "1",
+    "-1",
+    "1"
+  ],
+  "batch_size": 2,
+  "coverage": {
+    "support_labels": [
+      "LB",
+      "LT",
+      "RB",
+      "RT",
+      "L",
+      "R",
+      "B",
+      "T"
+    ],
+    "multiplicity_patterns": 36,
+    "boundary_and_interior_strata": 124,
+    "stationary_candidates_with_duplicates": 89,
+    "positive_dimensional_unresolved_branches": 0
+  },
+  "minimum": {
+    "pattern": [
+      "RB",
+      "RB"
+    ],
+    "edge_coordinates": {},
+    "correlation_decimal_interval": "-0.3571153040756087?",
+    "correlation_minimal_polynomial": "x^2 - 529/4148",
+    "exact_correlation": "-sqrt(529/4148)",
+    "realizing_batch": [
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ]
+  },
+  "maximum": {
+    "pattern": [
+      "L",
+      "T"
+    ],
+    "edge_coordinates": {
+      "L": "-0.7912878474779200?",
+      "T": "-0.1043560762610400?"
+    },
+    "correlation_decimal_interval": "0.8582575694955840?",
+    "correlation_minimal_polynomial": "x^2 - 4/5*x - 1/20",
+    "exact_correlation": "(4+sqrt(21))/10",
+    "realizing_batch": [
+      [
+        "-1",
+        "(3-sqrt(21))/2"
+      ],
+      [
+        "(sqrt(21)-5)/4",
+        "1"
+      ]
+    ],
+    "coordinate_minimal_polynomials": {
+      "left_edge_y": "x^2-3*x-3",
+      "top_edge_x": "4*x^2+10*x+1"
+    },
+    "stationarity_checked_in": "Q(sqrt(21))"
+  }
+}

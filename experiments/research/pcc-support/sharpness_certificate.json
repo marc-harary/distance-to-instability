@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "arithmetic": "Sage real-algebraic numbers and exact comparison",
+  "candidate_count": 89,
+  "strata": 124,
+  "maximum_pattern": [
+    "L",
+    "T"
+  ],
+  "maximum": "0.8582575694955840?",
+  "maximum_minimal_polynomial": "x^2 - 4/5*x - 1/20",
+  "maximizer_count": 1,
+  "maximum_uses_two_distinct_points": true,
+  "one_support_maximum": "0.8435273922869734?",
+  "one_support_maximum_minimal_polynomial": "x^2 - 37/52",
+  "strict_gap": "0.014730177208610585?",
+  "two_support_bound_is_sharp": true
+}

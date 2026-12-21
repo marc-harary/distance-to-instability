@@ -1,0 +1,31 @@
+{
+  "curl": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.22 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+  "git_commit": null,
+  "git_dirty": false,
+  "latexmk": null,
+  "lean": null,
+  "logical_cpus": 8,
+  "machine": "x86_64",
+  "packages": {
+    "Pillow": "9.4.0",
+    "contourpy": "1.0.7",
+    "cycler": "0.11.0",
+    "fonttools": "4.38.0",
+    "kiwisolver": "1.4.4",
+    "matplotlib": "3.6.3",
+    "numpy": "1.24.2",
+    "packaging": "23.0",
+    "pandas": "1.5.3",
+    "pip": "24.0",
+    "pyparsing": "3.0.9",
+    "python-dateutil": "2.8.2",
+    "pytz": "2022.7.1",
+    "scipy": "1.10.1",
+    "setuptools": "66.1.1",
+    "six": "1.16.0"
+  },
+  "platform": "Linux-6.1.0-54-cloud-amd64-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "python_implementation": "CPython",
+  "schema_version": 1
+}

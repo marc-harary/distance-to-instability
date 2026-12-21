@@ -1,0 +1,3257 @@
+{
+  "schema_version": 1,
+  "seed": 20261122,
+  "privacy_claim": "ordinary worst-case approximate DP; priors enter only utility objectives and postprocessing",
+  "design": {
+    "state_spaces": "complete fixed-size histograms",
+    "sampling_probabilities": "exact multinomial enumeration in floating point",
+    "latent_states": "simple null and alternative distributions",
+    "private_channel": "finite quotient-graph hockey-stick linear program",
+    "abstention_loss": 0.25
+  },
+  "summary": {
+    "families": 3,
+    "family_names": [
+      "PCC significance",
+      "Studentized mean significance",
+      "Variance threshold"
+    ],
+    "complete_histogram_states": 2233,
+    "priors": [
+      1e-06,
+      0.0001,
+      0.01,
+      0.1,
+      0.5
+    ],
+    "budgets": [
+      {
+        "epsilon": 0.5,
+        "delta": 0.0001
+      },
+      {
+        "epsilon": 1.0,
+        "delta": 0.0001
+      },
+      {
+        "epsilon": 2.0,
+        "delta": 0.0001
+      }
+    ],
+    "rows": 45,
+    "all_fast_scores_below_exact_dti": true,
+    "maximum_regret_bound_violation": 0.0,
+    "maximum_absolute_bot_posterior_gap": 0.044229922613672534,
+    "private_channel_cells": [
+      9,
+      16
+    ],
+    "private_channel_risk_improvements": 30,
+    "sparse_prior_rows": 27
+  },
+  "rows": [
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 1e-06,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00010935989060442106,
+            "bot": 0.9998876113512244,
+            "1": 3.028758172429026e-06
+          },
+          "1": {
+            "0": 2.7839861774527863e-05,
+            "bot": 0.9999123219143902,
+            "1": 5.9838223841243195e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.5457123606574725e-07,
+          "bot": 1.0000247133159508e-06,
+          "1": 1.9756315324289302e-05
+        },
+        "bayes_classification_error": 1.0000000000000059e-06,
+        "mutual_information_bits": 2.3825722913150237e-10,
+        "sample_oracle_completion_risk": 0.05119834237730918,
+        "mean_release_probability": 0.00011238862406628684
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.907380645585226e-05,
+            "bot": 0.9999080924186549,
+            "1": 2.833774888966879e-06
+          },
+          "1": {
+            "0": 2.5104902756011464e-05,
+            "bot": 0.9999285016124175,
+            "1": 4.6393484831552416e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.8184403231614446e-07,
+          "bot": 1.0000204110492831e-06,
+          "1": 1.637136805754605e-05
+        },
+        "bayes_classification_error": 1.000000000000005e-06,
+        "mutual_information_bits": 1.7068735626087788e-10,
+        "sample_oracle_completion_risk": 0.05119853737384239,
+        "mean_release_probability": 9.190756093562538e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.3022666677182625e-12,
+      "bot_bayes_factor_exact": 1.0000247133406648,
+      "bot_bayes_factor_fast": 1.0000204110696946,
+      "equal_cost_rescue_prior_exact": 0.49999382174117657,
+      "equal_cost_rescue_prior_fast": 0.49999489728465224,
+      "fast_oracle_completion_regret": 1.9499653321208843e-07,
+      "release_deficit_regret_bound": 2.048106313066146e-05,
+      "quotient_private_channel": {
+        "risk": 1.000000000000005e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -5.082197683525802e-21
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.0001,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00010935989060442106,
+            "bot": 0.9998876113512244,
+            "1": 3.028758172429026e-06
+          },
+          "1": {
+            "0": 2.7839861774527863e-05,
+            "bot": 0.9999123219143902,
+            "1": 5.9838223841243195e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.5459002417851165e-05,
+          "bot": 0.00010000247108692698,
+          "1": 0.001971969826866838
+        },
+        "bayes_classification_error": 0.0001000000000000006,
+        "mutual_information_bits": 2.3817688114087174e-08,
+        "sample_oracle_completion_risk": 0.05125506734003771,
+        "mean_release_probability": 0.000112386177720534
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.907380645585226e-05,
+            "bot": 0.9999080924186549,
+            "1": 2.833774888966879e-06
+          },
+          "1": {
+            "0": 2.5104902756011464e-05,
+            "bot": 0.9999285016124175,
+            "1": 4.6393484831552416e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.8186407215036794e-05,
+          "bot": 0.0001000020409028546,
+          "1": 0.0016346492505348285
+        },
+        "bayes_classification_error": 0.0001000000000000005,
+        "mutual_information_bits": 1.706362203336524e-08,
+        "sample_oracle_completion_risk": 0.05125526364829673,
+        "mean_release_probability": 9.190554042544346e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.301840723783734e-10,
+      "bot_bayes_factor_exact": 1.0000247133406648,
+      "bot_bayes_factor_fast": 1.0000204110696946,
+      "equal_cost_rescue_prior_exact": 0.49999382174117657,
+      "equal_cost_rescue_prior_fast": 0.49999489728465224,
+      "fast_oracle_completion_regret": 1.9630825902339222e-07,
+      "release_deficit_regret_bound": 2.048063729509054e-05,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000049,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -4.87890977618477e-19
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.01,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00010935989060442106,
+            "bot": 0.9998876113512244,
+            "1": 3.028758172429026e-06
+          },
+          "1": {
+            "0": 2.7839861774527863e-05,
+            "bot": 0.9999123219143902,
+            "1": 5.9838223841243195e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0025648294443005853,
+          "bot": 0.010000244662012117,
+          "1": 0.1663627250935653
+        },
+        "bayes_classification_error": 0.01000000000000006,
+        "mutual_information_bits": 2.3057227950679104e-06,
+        "sample_oracle_completion_risk": 0.05692756361288477,
+        "mean_release_probability": 0.00011214154314523905
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.907380645585226e-05,
+            "bot": 0.9999080924186549,
+            "1": 2.833774888966879e-06
+          },
+          "1": {
+            "0": 2.5104902756011464e-05,
+            "bot": 0.9999285016124175,
+            "1": 4.6393484831552416e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.002838825499564401,
+          "bot": 0.010000202069548733,
+          "1": 0.14190335329311993
+        },
+        "bayes_classification_error": 0.01000000000000005,
+        "mutual_information_bits": 1.6575565937315684e-06,
+        "sample_oracle_completion_risk": 0.05692789109372546,
+        "mean_release_probability": 9.170348940724669e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.259246338435274e-08,
+      "bot_bayes_factor_exact": 1.0000247133406648,
+      "bot_bayes_factor_fast": 1.0000204110696946,
+      "equal_cost_rescue_prior_exact": 0.49999382174117657,
+      "equal_cost_rescue_prior_fast": 0.49999489728465224,
+      "fast_oracle_completion_regret": 3.274808406880658e-07,
+      "release_deficit_regret_bound": 2.0438053737992365e-05,
+      "quotient_private_channel": {
+        "risk": 0.009999856490443843,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 1.4350955615700933e-07
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.1,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00010935989060442106,
+            "bot": 0.9998876113512244,
+            "1": 3.028758172429026e-06
+          },
+          "1": {
+            "0": 2.7839861774527863e-05,
+            "bot": 0.9999123219143902,
+            "1": 5.9838223841243195e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0275076008415029,
+          "bot": 0.1000022241951631,
+          "1": 0.6870293038886719
+        },
+        "bayes_classification_error": 0.09999674205997165,
+        "mutual_information_bits": 1.8299319519632373e-05,
+        "sample_oracle_completion_risk": 0.10849571154785764,
+        "mean_release_probability": 0.00010991759246074195
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.907380645585226e-05,
+            "bot": 0.9999080924186549,
+            "1": 2.833774888966879e-06
+          },
+          "1": {
+            "0": 2.5104902756011464e-05,
+            "bot": 0.9999285016124175,
+            "1": 4.6393484831552416e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.03036506916868734,
+          "bot": 0.10000183699252303,
+          "1": 0.6452729426751251
+        },
+        "bayes_classification_error": 0.09999791104891743,
+        "mutual_information_bits": 1.3356121556895584e-05,
+        "sample_oracle_completion_risk": 0.10849723150671374,
+        "mean_release_probability": 8.986666196909363e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.872026400619788e-07,
+      "bot_bayes_factor_exact": 1.0000247133406648,
+      "bot_bayes_factor_fast": 1.0000204110696946,
+      "equal_cost_rescue_prior_exact": 0.49999382174117657,
+      "equal_cost_rescue_prior_fast": 0.49999489728465224,
+      "fast_oracle_completion_regret": 1.5199588560971256e-06,
+      "release_deficit_regret_bound": 2.0050930491648318e-05,
+      "quotient_private_channel": {
+        "risk": 0.09998132325810201,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 1.8676741897996618e-05
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.5,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00010935989060442106,
+            "bot": 0.9998876113512244,
+            "1": 3.028758172429026e-06
+          },
+          "1": {
+            "0": 2.7839861774527863e-05,
+            "bot": 0.9999123219143902,
+            "1": 5.9838223841243195e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.2029148106450915,
+          "bot": 0.5000061782588235,
+          "1": 0.9518227521758507
+        },
+        "bayes_classification_error": 0.49995923998558567,
+        "mutual_information_bits": 4.135454163733954e-05,
+        "sample_oracle_completion_risk": 0.33768748014773753,
+        "mean_release_probability": 0.00010003336719631031
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.907380645585226e-05,
+            "bot": 0.9999080924186549,
+            "1": 2.833774888966879e-06
+          },
+          "1": {
+            "0": 2.5104902756011464e-05,
+            "bot": 0.9999285016124175,
+            "1": 4.6393484831552416e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.2198737656897854,
+          "bot": 0.5000051027153477,
+          "1": 0.9424348439247842
+        },
+        "bayes_classification_error": 0.4999680155481499,
+        "mutual_information_bits": 3.049893386042335e-05,
+        "sample_oracle_completion_risk": 0.3376943000088843,
+        "mean_release_probability": 8.17029844661914e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.0755434758369375e-06,
+      "bot_bayes_factor_exact": 1.0000247133406648,
+      "bot_bayes_factor_fast": 1.0000204110696946,
+      "equal_cost_rescue_prior_exact": 0.49999382174117657,
+      "equal_cost_rescue_prior_fast": 0.49999489728465224,
+      "fast_oracle_completion_regret": 6.8198611467562564e-06,
+      "release_deficit_regret_bound": 1.8330382730118915e-05,
+      "quotient_private_channel": {
+        "risk": 0.24995769160434064,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 4.230839565935729e-05
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 1e-06,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00029389534399472465,
+            "bot": 0.9997020215077661,
+            "1": 4.083148240439784e-06
+          },
+          "1": {
+            "0": 4.998264332326853e-05,
+            "bot": 0.999787411467491,
+            "1": 0.0001626058891900524
+          }
+        },
+        "posterior_h1": {
+          "0": 1.700696721698277e-07,
+          "bot": 1.0000854153262577e-06,
+          "1": 3.9822109535407246e-05
+        },
+        "bayes_classification_error": 1.0000000000000042e-06,
+        "mutual_information_bits": 8.597868599365284e-10,
+        "sample_oracle_completion_risk": 0.05119728788552793,
+        "mean_release_probability": 0.00029797840684520354
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00018838247054665097,
+            "bot": 0.9998082835305983,
+            "1": 3.333998857549235e-06
+          },
+          "1": {
+            "0": 3.775503744745273e-05,
+            "bot": 0.9998799138671052,
+            "1": 8.233109545237382e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.004170957425455e-07,
+          "bot": 1.0000716440002063e-06,
+          "1": 2.469381311466695e-05
+        },
+        "bayes_classification_error": 1.0000000000000048e-06,
+        "mutual_information_bits": 3.966647723989674e-10,
+        "sample_oracle_completion_risk": 0.051198037114436434,
+        "mean_release_probability": 0.0001917163977738638
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.3771326051442153e-11,
+      "bot_bayes_factor_exact": 1.0000854154116805,
+      "bot_bayes_factor_fast": 1.0000716440718553,
+      "equal_cost_rescue_prior_exact": 0.499978647059015,
+      "equal_cost_rescue_prior_fast": 0.4999820896236223,
+      "fast_oracle_completion_regret": 7.4922890850454e-07,
+      "release_deficit_regret_bound": 0.00010626200907133974,
+      "quotient_private_channel": {
+        "risk": 1.000000000000005e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -5.082197683525802e-21
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.0001,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00029389534399472465,
+            "bot": 0.9997020215077661,
+            "1": 4.083148240439784e-06
+          },
+          "1": {
+            "0": 4.998264332326853e-05,
+            "bot": 0.999787411467491,
+            "1": 0.0001626058891900524
+          }
+        },
+        "posterior_h1": {
+          "0": 1.70083646783899e-05,
+          "bot": 0.00010000854068694099,
+          "1": 0.003966964351760002
+        },
+        "bayes_classification_error": 0.00010000000000000044,
+        "mutual_information_bits": 8.593334891544499e-08,
+        "sample_oracle_completion_risk": 0.05125400277864221,
+        "mean_release_probability": 0.0002979699532391915
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00018838247054665097,
+            "bot": 0.9998082835305983,
+            "1": 3.333998857549235e-06
+          },
+          "1": {
+            "0": 3.775503744745273e-05,
+            "bot": 0.9998799138671052,
+            "1": 8.233109545237382e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 2.0043296177261018e-05,
+          "bot": 0.00010000716369069351,
+          "1": 0.0024636024641866952
+        },
+        "bayes_classification_error": 0.0001000000000000005,
+        "mutual_information_bits": 3.9652264009803e-08,
+        "sample_oracle_completion_risk": 0.051254759880589494,
+        "mean_release_probability": 0.00019170930637054992
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.376996247481519e-09,
+      "bot_bayes_factor_exact": 1.0000854154116805,
+      "bot_bayes_factor_fast": 1.0000716440718553,
+      "equal_cost_rescue_prior_exact": 0.499978647059015,
+      "equal_cost_rescue_prior_fast": 0.4999820896236223,
+      "fast_oracle_completion_regret": 7.571019472810137e-07,
+      "release_deficit_regret_bound": 0.00010626064686864158,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000049,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -4.87890977618477e-19
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.01,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00029389534399472465,
+            "bot": 0.9997020215077661,
+            "1": 4.083148240439784e-06
+          },
+          "1": {
+            "0": 4.998264332326853e-05,
+            "bot": 0.999787411467491,
+            "1": 0.0001626058891900524
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0017149280204005637,
+          "bot": 0.010000845611853354,
+          "1": 0.2868650548802123
+        },
+        "bayes_classification_error": 0.010000000000000044,
+        "mutual_information_bits": 8.187692838404481e-06,
+        "sample_oracle_completion_risk": 0.05692549209006398,
+        "mean_release_probability": 0.0002971245926379437
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00018838247054665097,
+            "bot": 0.9998082835305983,
+            "1": 3.333998857549235e-06
+          },
+          "1": {
+            "0": 3.775503744745273e-05,
+            "bot": 0.9998799138671052,
+            "1": 8.233109545237382e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0020203235196355686,
+          "bot": 0.010000709275803214,
+          "1": 0.19964039257336263
+        },
+        "bayes_classification_error": 0.010000000000000049,
+        "mutual_information_bits": 3.832486020288739e-06,
+        "sample_oracle_completion_risk": 0.05692703649589039,
+        "mean_release_probability": 0.00019100016603915672
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.3633605014037875e-07,
+      "bot_bayes_factor_exact": 1.0000854154116805,
+      "bot_bayes_factor_fast": 1.0000716440718553,
+      "equal_cost_rescue_prior_exact": 0.499978647059015,
+      "equal_cost_rescue_prior_fast": 0.4999820896236223,
+      "fast_oracle_completion_regret": 1.5444058264132976e-06,
+      "release_deficit_regret_bound": 0.000106124426598787,
+      "quotient_private_channel": {
+        "risk": 0.00999977536356229,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 2.246364377098825e-07
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.1,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00029389534399472465,
+            "bot": 0.9997020215077661,
+            "1": 4.083148240439784e-06
+          },
+          "1": {
+            "0": 4.998264332326853e-05,
+            "bot": 0.999787411467491,
+            "1": 0.0001626058891900524
+          }
+        },
+        "posterior_h1": {
+          "0": 0.018546155015341192,
+          "bot": 0.10000768732138966,
+          "1": 0.8156631269421323
+        },
+        "bayes_classification_error": 0.09998741424449782,
+        "mutual_information_bits": 6.174282265175579e-05,
+        "sample_oracle_completion_risk": 0.10848448583026159,
+        "mean_release_probability": 0.0002894394962629797
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00018838247054665097,
+            "bot": 0.9998082835305983,
+            "1": 3.333998857549235e-06
+          },
+          "1": {
+            "0": 3.775503744745273e-05,
+            "bot": 0.9998799138671052,
+            "1": 8.233109545237382e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.02178346230367908,
+          "bot": 0.10000644792027145,
+          "1": 0.7328932856638543
+        },
+        "bayes_classification_error": 0.09999476748942707,
+        "mutual_information_bits": 3.048337378203092e-05,
+        "sample_oracle_completion_risk": 0.10849318754407988,
+        "mean_release_probability": 0.00018455343575376316
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.2394011182081943e-06,
+      "bot_bayes_factor_exact": 1.0000854154116805,
+      "bot_bayes_factor_fast": 1.0000716440718553,
+      "equal_cost_rescue_prior_exact": 0.499978647059015,
+      "equal_cost_rescue_prior_fast": 0.4999820896236223,
+      "fast_oracle_completion_regret": 8.701713818295986e-06,
+      "release_deficit_regret_bound": 0.00010488606050921656,
+      "quotient_private_channel": {
+        "risk": 0.08594284689739168,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.014057153102608327
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.5,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00029389534399472465,
+            "bot": 0.9997020215077661,
+            "1": 4.083148240439784e-06
+          },
+          "1": {
+            "0": 4.998264332326853e-05,
+            "bot": 0.999787411467491,
+            "1": 0.0001626058891900524
+          }
+        },
+        "posterior_h1": {
+          "0": 0.14534993563588658,
+          "bot": 0.5000213529409849,
+          "1": 0.975504398469261
+        },
+        "bayes_classification_error": 0.49987804364966487,
+        "mutual_information_bits": 0.00013861739278930862,
+        "sample_oracle_completion_risk": 0.3376355691200295,
+        "mean_release_probability": 0.00025528351237424115
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.00018838247054665097,
+            "bot": 0.9998082835305983,
+            "1": 3.333998857549235e-06
+          },
+          "1": {
+            "0": 3.775503744745273e-05,
+            "bot": 0.9998799138671052,
+            "1": 8.233109545237382e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.1669561046389401,
+          "bot": 0.5000179103763777,
+          "1": 0.961081011065168
+        },
+        "bayes_classification_error": 0.4999246862834516,
+        "mutual_information_bits": 7.216431404988288e-05,
+        "sample_oracle_completion_risk": 0.3376760810915896,
+        "mean_release_probability": 0.00015590130115201322
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.4425646072699934e-06,
+      "bot_bayes_factor_exact": 1.0000854154116805,
+      "bot_bayes_factor_fast": 1.0000716440718553,
+      "equal_cost_rescue_prior_exact": 0.499978647059015,
+      "equal_cost_rescue_prior_fast": 0.4999820896236223,
+      "fast_oracle_completion_regret": 4.0511971560075466e-05,
+      "release_deficit_regret_bound": 9.938221122222793e-05,
+      "quotient_private_channel": {
+        "risk": 0.2145100738066211,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.0354899261933789
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 1e-06,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.003041149224467335,
+            "bot": 0.9969424155391055,
+            "1": 1.6435236431023788e-05
+          },
+          "1": {
+            "0": 0.00029695835465043635,
+            "bot": 0.9964519809128451,
+            "1": 0.0032510607325103454
+          }
+        },
+        "posterior_h1": {
+          "0": 9.764684357572951e-08,
+          "bot": 9.995080617210957e-07,
+          "1": 0.0001977714789491266
+        },
+        "bayes_classification_error": 1.0000000000000057e-06,
+        "mutual_information_bits": 2.3094497194516548e-08,
+        "sample_oracle_completion_risk": 0.051184932721234554,
+        "mean_release_probability": 0.0030575849513329845
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0011608441878118113,
+            "bot": 0.9988327965897047,
+            "1": 6.3592224873026914e-06
+          },
+          "1": {
+            "0": 0.0001307552855916678,
+            "bot": 0.9993870222171787,
+            "1": 0.00048222249723439003
+          }
+        },
+        "posterior_h1": {
+          "0": 1.1263820157079208e-07,
+          "bot": 1.0005548727222745e-06,
+          "1": 7.582474366737944e-05
+        },
+        "bayes_classification_error": 1.0000000000000046e-06,
+        "mutual_information_bits": 3.399201525405859e-09,
+        "sample_oracle_completion_risk": 0.05119501149394055,
+        "mean_release_probability": 0.0011672028560734855
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.0468110011788039e-09,
+      "bot_bayes_factor_exact": 0.999508061229399,
+      "bot_bayes_factor_fast": 1.0005548732774556,
+      "equal_cost_rescue_prior_exact": 0.500123014950562,
+      "equal_cost_rescue_prior_fast": 0.499861320155506,
+      "fast_oracle_completion_regret": 1.0078772705993111e-05,
+      "release_deficit_regret_bound": 0.001890382095259499,
+      "quotient_private_channel": {
+        "risk": 1.000000000000005e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -5.082197683525802e-21
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.0001,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.003041149224467335,
+            "bot": 0.9969424155391055,
+            "1": 1.6435236431023788e-05
+          },
+          "1": {
+            "0": 0.00029695835465043635,
+            "bot": 0.9964519809128451,
+            "1": 0.0032510607325103454
+          }
+        },
+        "posterior_h1": {
+          "0": 9.765556744559655e-06,
+          "bot": 9.995081103990782e-05,
+          "1": 0.0193992429619247
+        },
+        "bayes_classification_error": 0.0001000000000000006,
+        "mutual_information_bits": 2.3049156312785445e-06,
+        "sample_oracle_completion_risk": 0.05124134308017606,
+        "mean_release_probability": 0.003057633504360994
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0011608441878118113,
+            "bot": 0.9988327965897047,
+            "1": 6.3592224873026914e-06
+          },
+          "1": {
+            "0": 0.0001307552855916678,
+            "bot": 0.9993870222171787,
+            "1": 0.00048222249723439003
+          }
+        },
+        "posterior_h1": {
+          "0": 1.126480975829157e-05,
+          "bot": 0.00010005548177593427,
+          "1": 0.007526719013717666
+        },
+        "bayes_classification_error": 0.00010000000000000048,
+        "mutual_information_bits": 3.396599616927419e-07,
+        "sample_oracle_completion_risk": 0.05125169497034193,
+        "mean_release_probability": 0.0011671479877363687
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.046707360264509e-07,
+      "bot_bayes_factor_exact": 0.999508061229399,
+      "bot_bayes_factor_fast": 1.0005548732774556,
+      "equal_cost_rescue_prior_exact": 0.500123014950562,
+      "equal_cost_rescue_prior_fast": 0.499861320155506,
+      "fast_oracle_completion_regret": 1.0351890165870292e-05,
+      "release_deficit_regret_bound": 0.0018904855166246254,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000049,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -4.87890977618477e-19
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.01,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.003041149224467335,
+            "bot": 0.9969424155391055,
+            "1": 1.6435236431023788e-05
+          },
+          "1": {
+            "0": 0.00029695835465043635,
+            "bot": 0.9964519809128451,
+            "1": 0.0032510607325103454
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0009853589733037692,
+          "bot": 0.00999512978221256,
+          "1": 0.6664537388571323
+        },
+        "bayes_classification_error": 0.009983760276741669,
+        "mutual_information_bits": 0.00020087160137452487,
+        "sample_oracle_completion_risk": 0.05688237897432207,
+        "mean_release_probability": 0.003062488807160995
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0011608441878118113,
+            "bot": 0.9988327965897047,
+            "1": 6.3592224873026914e-06
+          },
+          "1": {
+            "0": 0.0001307552855916678,
+            "bot": 0.9993870222171787,
+            "1": 0.00048222249723439003
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0011364655787333207,
+          "bot": 0.010005493214966429,
+          "1": 0.43373698168521924
+        },
+        "bayes_classification_error": 0.010000000000000047,
+        "mutual_information_bits": 3.183087611545454e-05,
+        "sample_oracle_completion_risk": 0.05692004261047906,
+        "mean_release_probability": 0.0011616611540243885
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.0363432753868543e-05,
+      "bot_bayes_factor_exact": 0.999508061229399,
+      "bot_bayes_factor_fast": 1.0005548732774556,
+      "equal_cost_rescue_prior_exact": 0.500123014950562,
+      "equal_cost_rescue_prior_fast": 0.499861320155506,
+      "fast_oracle_completion_regret": 3.766363615698848e-05,
+      "release_deficit_regret_bound": 0.0019008276531366065,
+      "quotient_private_channel": {
+        "risk": 0.009847935681045045,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 0.00015206431895495483
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.1,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.003041149224467335,
+            "bot": 0.9969424155391055,
+            "1": 1.6435236431023788e-05
+          },
+          "1": {
+            "0": 0.00029695835465043635,
+            "bot": 0.9964519809128451,
+            "1": 0.0032510607325103454
+          }
+        },
+        "posterior_h1": {
+          "0": 0.010733188272576046,
+          "bot": 0.09995572333250498,
+          "1": 0.9564818795665055
+        },
+        "bayes_classification_error": 0.09968968563953749,
+        "mutual_information_bits": 0.001272292939465236,
+        "sample_oracle_completion_risk": 0.1081645234665581,
+        "mean_release_probability": 0.0031066279235246108
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0011608441878118113,
+            "bot": 0.9988327965897047,
+            "1": 6.3592224873026914e-06
+          },
+          "1": {
+            "0": 0.0001307552855916678,
+            "bot": 0.9993870222171787,
+            "1": 0.00048222249723439003
+          }
+        },
+        "posterior_h1": {
+          "0": 0.01236064686909054,
+          "bot": 0.10004993582416558,
+          "1": 0.8939059803338222
+        },
+        "bayes_classification_error": 0.09995750105051561,
+        "mutual_information_bits": 0.00023537593736300266,
+        "sample_oracle_completion_risk": 0.108450475702635,
+        "mean_release_probability": 0.0011117808475518097
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 9.421249166059742e-05,
+      "bot_bayes_factor_exact": 0.999508061229399,
+      "bot_bayes_factor_fast": 1.0005548732774556,
+      "equal_cost_rescue_prior_exact": 0.500123014950562,
+      "equal_cost_rescue_prior_fast": 0.499861320155506,
+      "fast_oracle_completion_regret": 0.0002859522360769001,
+      "release_deficit_regret_bound": 0.001994847075972801,
+      "quotient_private_channel": {
+        "risk": 0.06998647755933578,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 1.1102230246251565e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.030013522440664228
+    },
+    {
+      "family": "pcc",
+      "family_name": "PCC significance",
+      "states": 1771,
+      "prior_h1": 0.5,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.003041149224467335,
+            "bot": 0.9969424155391055,
+            "1": 1.6435236431023788e-05
+          },
+          "1": {
+            "0": 0.00029695835465043635,
+            "bot": 0.9964519809128451,
+            "1": 0.0032510607325103454
+          }
+        },
+        "posterior_h1": {
+          "0": 0.08896009119302246,
+          "bot": 0.49987698504943795,
+          "1": 0.9949700821095891
+        },
+        "bayes_classification_error": 0.49838268725196333,
+        "mutual_information_bits": 0.0025055938476739037,
+        "sample_oracle_completion_risk": 0.3360851656542741,
+        "mean_release_probability": 0.003302801774029582
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0011608441878118113,
+            "bot": 0.9988327965897047,
+            "1": 6.3592224873026914e-06
+          },
+          "1": {
+            "0": 0.0001307552855916678,
+            "bot": 0.9993870222171787,
+            "1": 0.00048222249723439003
+          }
+        },
+        "posterior_h1": {
+          "0": 0.10123516483567156,
+          "bot": 0.500138679844494,
+          "1": 0.9869843216997045
+        },
+        "bayes_classification_error": 0.49948495554889183,
+        "mutual_information_bits": 0.0005602750679032376,
+        "sample_oracle_completion_risk": 0.3374746227788837,
+        "mean_release_probability": 0.0008900905965625851
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.00026169479505605553,
+      "bot_bayes_factor_exact": 0.999508061229399,
+      "bot_bayes_factor_fast": 1.0005548732774556,
+      "equal_cost_rescue_prior_exact": 0.500123014950562,
+      "equal_cost_rescue_prior_fast": 0.499861320155506,
+      "fast_oracle_completion_regret": 0.0013894571246095833,
+      "release_deficit_regret_bound": 0.002412711177466997,
+      "quotient_private_channel": {
+        "risk": 0.1737656960690016,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 1.1102230246251565e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.07623430393099839
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 9.447752541821231e-05,
+            "bot": 0.9999015538322696,
+            "1": 3.968642315407999e-06
+          },
+          "1": {
+            "0": 3.451171859489878e-05,
+            "bot": 0.9999192447540147,
+            "1": 4.624352739102365e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.652904788421171e-07,
+          "bot": 1.000017692645827e-06,
+          "1": 1.1652104453987036e-05
+        },
+        "bayes_classification_error": 1.0000000000000006e-06,
+        "mutual_information_bits": 1.3920022312214632e-10,
+        "sample_oracle_completion_risk": 0.07087453636038425,
+        "mean_release_probability": 9.844615004269864e-05
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.386155052826318e-05,
+            "bot": 0.999912351857195,
+            "1": 3.7865922797196887e-06
+          },
+          "1": {
+            "0": 3.154240112369855e-05,
+            "bot": 0.9999255477608215,
+            "1": 4.290983805525014e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.761249416871333e-07,
+          "bot": 1.000013197047127e-06,
+          "1": 1.1331928959772982e-05
+        },
+        "bayes_classification_error": 1.0000000000000004e-06,
+        "mutual_information_bits": 1.2482483299894103e-10,
+        "sample_oracle_completion_risk": 0.07087471841357157,
+        "mean_release_probability": 8.764812961207926e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.4955986999338575e-12,
+      "bot_bayes_factor_exact": 1.00001769266352,
+      "bot_bayes_factor_fast": 1.0000131970603243,
+      "equal_cost_rescue_prior_exact": 0.49999557687324847,
+      "equal_cost_rescue_prior_fast": 0.49999670075668906,
+      "fast_oracle_completion_regret": 1.820531873170106e-07,
+      "release_deficit_regret_bound": 1.0798020430619382e-05,
+      "quotient_private_channel": {
+        "risk": 1.0000000000000008e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -8.470329472543003e-22
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 9.447752541821231e-05,
+            "bot": 0.9999015538322696,
+            "1": 3.968642315407999e-06
+          },
+          "1": {
+            "0": 3.451171859489878e-05,
+            "bot": 0.9999192447540147,
+            "1": 4.624352739102365e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.653134337886207e-05,
+          "bot": 0.00010000176908942224,
+          "1": 0.0011639829562359984
+        },
+        "bayes_classification_error": 0.00010000000000000007,
+        "mutual_information_bits": 1.3916532754735395e-08,
+        "sample_oracle_completion_risk": 0.07092323752874667,
+        "mean_release_probability": 9.844439864144549e-05
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.386155052826318e-05,
+            "bot": 0.999912351857195,
+            "1": 3.7865922797196887e-06
+          },
+          "1": {
+            "0": 3.154240112369855e-05,
+            "bot": 0.9999255477608215,
+            "1": 4.290983805525014e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.761481739872997e-05,
+          "bot": 0.00010000131957406009,
+          "1": 0.001132034980424608
+        },
+        "bayes_classification_error": 0.00010000000000000006,
+        "mutual_information_bits": 1.2479357486836276e-08,
+        "sample_oracle_completion_risk": 0.0709234198939463,
+        "mean_release_probability": 8.764682321761993e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.4951536214826986e-10,
+      "bot_bayes_factor_exact": 1.00001769266352,
+      "bot_bayes_factor_fast": 1.0000131970603243,
+      "equal_cost_rescue_prior_exact": 0.49999557687324847,
+      "equal_cost_rescue_prior_fast": 0.49999670075668906,
+      "fast_oracle_completion_regret": 1.8236519962189224e-07,
+      "release_deficit_regret_bound": 1.0797575423825557e-05,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000009,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -8.131516293641283e-20
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 9.447752541821231e-05,
+            "bot": 0.9999015538322696,
+            "1": 3.968642315407999e-06
+          },
+          "1": {
+            "0": 3.451171859489878e-05,
+            "bot": 0.9999192447540147,
+            "1": 4.624352739102365e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0036762358976731094,
+          "bot": 0.01000017515733786,
+          "1": 0.10530496064056394
+        },
+        "bayes_classification_error": 0.010000000000000007,
+        "mutual_information_bits": 1.3578658994706228e-06,
+        "sample_oracle_completion_risk": 0.07579335436498906,
+        "mean_release_probability": 9.82692585161434e-05
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.386155052826318e-05,
+            "bot": 0.999912351857195,
+            "1": 3.7865922797196887e-06
+          },
+          "1": {
+            "0": 3.154240112369855e-05,
+            "bot": 0.9999255477608215,
+            "1": 4.290983805525014e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0037848598759603236,
+          "bot": 0.01000013065087997,
+          "1": 0.10270856426874461
+        },
+        "bayes_classification_error": 0.010000000000000004,
+        "mutual_information_bits": 1.217688157154062e-06,
+        "sample_oracle_completion_risk": 0.07579356793141777,
+        "mean_release_probability": 8.751618377169257e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.450645789064178e-08,
+      "bot_bayes_factor_exact": 1.00001769266352,
+      "bot_bayes_factor_fast": 1.0000131970603243,
+      "equal_cost_rescue_prior_exact": 0.49999557687324847,
+      "equal_cost_rescue_prior_fast": 0.49999670075668906,
+      "fast_oracle_completion_regret": 2.1356642870840048e-07,
+      "release_deficit_regret_bound": 1.0753074744450833e-05,
+      "quotient_private_channel": {
+        "risk": 0.009999841700513046,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 1.5829948695443574e-07
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 9.447752541821231e-05,
+            "bot": 0.9999015538322696,
+            "1": 3.968642315407999e-06
+          },
+          "1": {
+            "0": 3.451171859489878e-05,
+            "bot": 0.9999192447540147,
+            "1": 4.624352739102365e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.03900469044257788,
+          "bot": 0.10000159233689954,
+          "1": 0.5642116797529231
+        },
+        "bayes_classification_error": 0.09999894742534483,
+        "mutual_information_bits": 1.11628864734592e-05,
+        "sample_oracle_completion_risk": 0.12006714378537496,
+        "mean_release_probability": 9.667707555885058e-05
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.386155052826318e-05,
+            "bot": 0.999912351857195,
+            "1": 3.7865922797196887e-06
+          },
+          "1": {
+            "0": 3.154240112369855e-05,
+            "bot": 0.9999255477608215,
+            "1": 4.290983805525014e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.040115156184940916,
+          "bot": 0.10000118773386174,
+          "1": 0.5573490252036639
+        },
+        "bayes_classification_error": 0.09999911694924626,
+        "mutual_information_bits": 1.0004482687619998e-05,
+        "sample_oracle_completion_risk": 0.12006764099934067,
+        "mean_release_probability": 8.63285524450795e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -4.046030377957699e-07,
+      "bot_bayes_factor_exact": 1.00001769266352,
+      "bot_bayes_factor_fast": 1.0000131970603243,
+      "equal_cost_rescue_prior_exact": 0.49999557687324847,
+      "equal_cost_rescue_prior_fast": 0.49999670075668906,
+      "fast_oracle_completion_regret": 4.97213965708343e-07,
+      "release_deficit_regret_bound": 1.034852311377108e-05,
+      "quotient_private_channel": {
+        "risk": 0.09998608337908436,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 1.3916620915641054e-05
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 9.447752541821231e-05,
+            "bot": 0.9999015538322696,
+            "1": 3.968642315407999e-06
+          },
+          "1": {
+            "0": 3.451171859489878e-05,
+            "bot": 0.9999192447540147,
+            "1": 4.624352739102365e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.2675550109541757,
+          "bot": 0.5000044231267515,
+          "1": 0.9209625407822267
+        },
+        "bayes_classification_error": 0.49997001709659,
+        "mutual_information_bits": 2.5546739697568377e-05,
+        "sample_oracle_completion_risk": 0.31683954120931174,
+        "mean_release_probability": 8.960070685977134e-05
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 8.386155052826318e-05,
+            "bot": 0.999912351857195,
+            "1": 3.7865922797196887e-06
+          },
+          "1": {
+            "0": 3.154240112369855e-05,
+            "bot": 0.9999255477608215,
+            "1": 4.290983805525014e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.27332167289058656,
+          "bot": 0.500003299243311,
+          "1": 0.9189104551984566
+        },
+        "bayes_classification_error": 0.4999738404252992,
+        "mutual_information_bits": 2.2743812779668637e-05,
+        "sample_oracle_completion_risk": 0.3168412990789975,
+        "mean_release_probability": 8.105019099346579e-05
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -1.123883440534712e-06,
+      "bot_bayes_factor_exact": 1.00001769266352,
+      "bot_bayes_factor_fast": 1.0000131970603243,
+      "equal_cost_rescue_prior_exact": 0.49999557687324847,
+      "equal_cost_rescue_prior_fast": 0.49999670075668906,
+      "fast_oracle_completion_regret": 1.7578696857589726e-06,
+      "release_deficit_regret_bound": 8.550515866305556e-06,
+      "quotient_private_channel": {
+        "risk": 0.24997440063168339,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 2.5599368316614468e-05
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0002252752574458223,
+            "bot": 0.9997699609483113,
+            "1": 4.7637942455704015e-06
+          },
+          "1": {
+            "0": 6.857863968882725e-05,
+            "bot": 0.9998358395157615,
+            "1": 9.558184455007506e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.0442174683643726e-07,
+          "bot": 1.0000658936596822e-06,
+          "1": 2.0063843538120496e-05
+        },
+        "bayes_classification_error": 1.0000000000000002e-06,
+        "mutual_information_bits": 3.909133264723278e-10,
+        "sample_oracle_completion_risk": 0.07087374115991094,
+        "mean_release_probability": 0.0002300389858128252
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0001707979964926245,
+            "bot": 0.999824981929336,
+            "1": 4.220074174089028e-06
+          },
+          "1": {
+            "0": 5.4108828064202186e-05,
+            "bot": 0.9998670290099723,
+            "1": 7.886216196391216e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.168003497845955e-07,
+          "bot": 1.000042054398867e-06,
+          "1": 1.868705711552518e-05
+        },
+        "bayes_classification_error": 1.0000000000000004e-06,
+        "mutual_information_bits": 3.040430027699808e-10,
+        "sample_oracle_completion_risk": 0.07087428489615838,
+        "mean_release_probability": 0.00017501802861963277
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -2.3839260815181328e-11,
+      "bot_bayes_factor_exact": 1.0000658937255804,
+      "bot_bayes_factor_fast": 1.0000420544409234,
+      "equal_cost_rescue_prior_exact": 0.4999835271113349,
+      "equal_cost_rescue_prior_fast": 0.49998948661083653,
+      "fast_oracle_completion_regret": 5.43736247443638e-07,
+      "release_deficit_regret_bound": 5.5020957193192436e-05,
+      "quotient_private_channel": {
+        "risk": 1.0000000000000008e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -8.470329472543003e-22
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0002252752574458223,
+            "bot": 0.9997699609483113,
+            "1": 4.7637942455704015e-06
+          },
+          "1": {
+            "0": 6.857863968882725e-05,
+            "bot": 0.9998358395157615,
+            "1": 9.558184455007506e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.0444271146661552e-05,
+          "bot": 0.00010000658871357736,
+          "1": 0.0020026047929328143
+        },
+        "bayes_classification_error": 0.00010000000000000003,
+        "mutual_information_bits": 3.907819265294536e-08,
+        "sample_oracle_completion_risk": 0.07092243752250005,
+        "mean_release_probability": 0.0002300324638346475
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0001707979964926245,
+            "bot": 0.999824981929336,
+            "1": 4.220074174089028e-06
+          },
+          "1": {
+            "0": 5.4108828064202186e-05,
+            "bot": 0.9998670290099723,
+            "1": 7.886216196391216e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 3.1682177860632844e-05,
+          "bot": 0.00010000420502353024,
+          "1": 0.0018654392892918255
+        },
+        "bayes_classification_error": 0.00010000000000000003,
+        "mutual_information_bits": 3.039430273264754e-08,
+        "sample_oracle_completion_risk": 0.07092298286016777,
+        "mean_release_probability": 0.0001750138659586497
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -2.3836900471188452e-09,
+      "bot_bayes_factor_exact": 1.0000658937255804,
+      "bot_bayes_factor_fast": 1.0000420544409234,
+      "equal_cost_rescue_prior_exact": 0.4999835271113349,
+      "equal_cost_rescue_prior_fast": 0.49998948661083653,
+      "fast_oracle_completion_regret": 5.453376677178046e-07,
+      "release_deficit_regret_bound": 5.501859787599781e-05,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000009,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -8.131516293641283e-20
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0002252752574458223,
+            "bot": 0.9997699609483113,
+            "1": 4.7637942455704015e-06
+          },
+          "1": {
+            "0": 6.857863968882725e-05,
+            "bot": 0.9998358395157615,
+            "1": 9.558184455007506e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.003065538577047797,
+          "bot": 0.010000652347453391,
+          "1": 0.1685159909666505
+        },
+        "bayes_classification_error": 0.010000000000000005,
+        "mutual_information_bits": 3.7836296496313038e-06,
+        "sample_oracle_completion_risk": 0.07579207378140665,
+        "mean_release_probability": 0.00022938026601686766
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0001707979964926245,
+            "bot": 0.999824981929336,
+            "1": 4.220074174089028e-06
+          },
+          "1": {
+            "0": 5.4108828064202186e-05,
+            "bot": 0.9998670290099723,
+            "1": 7.886216196391216e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0031897940018334307,
+          "bot": 0.010000416338790053,
+          "1": 0.15878836309794933
+        },
+        "bayes_classification_error": 0.010000000000000004,
+        "mutual_information_bits": 2.944606992835719e-06,
+        "sample_oracle_completion_risk": 0.07579277926110331,
+        "mean_release_probability": 0.00017459759986032753
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -2.3600866333808868e-07,
+      "bot_bayes_factor_exact": 1.0000658937255804,
+      "bot_bayes_factor_fast": 1.0000420544409234,
+      "equal_cost_rescue_prior_exact": 0.4999835271113349,
+      "equal_cost_rescue_prior_fast": 0.49998948661083653,
+      "fast_oracle_completion_regret": 7.054796966610155e-07,
+      "release_deficit_regret_bound": 5.478266615654013e-05,
+      "quotient_private_channel": {
+        "risk": 0.009999749998845491,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 2.5000115450903027e-07
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0002252752574458223,
+            "bot": 0.9997699609483113,
+            "1": 4.7637942455704015e-06
+          },
+          "1": {
+            "0": 6.857863968882725e-05,
+            "bot": 0.9998358395157615,
+            "1": 9.558184455007506e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.032717943177793925,
+          "bot": 0.10000593039622464,
+          "1": 0.6903409714855235
+        },
+        "bayes_classification_error": 0.09999472923036605,
+        "mutual_information_bits": 3.007681908551163e-05,
+        "sample_oracle_completion_risk": 0.1200614943169219,
+        "mean_release_probability": 0.0002234511949461438
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0001707979964926245,
+            "bot": 0.999824981929336,
+            "1": 4.220074174089028e-06
+          },
+          "1": {
+            "0": 5.4108828064202186e-05,
+            "bot": 0.9998670290099723,
+            "1": 7.886216196391216e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0340031050159324,
+          "bot": 0.10000378488376599,
+          "1": 0.6749422474674184
+        },
+        "bayes_classification_error": 0.09999591185056034,
+        "mutual_information_bits": 2.3417437484629655e-05,
+        "sample_oracle_completion_risk": 0.12006365563324486,
+        "mean_release_probability": 0.00017081336260285385
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -2.1455124586539087e-06,
+      "bot_bayes_factor_exact": 1.0000658937255804,
+      "bot_bayes_factor_fast": 1.0000420544409234,
+      "equal_cost_rescue_prior_exact": 0.4999835271113349,
+      "equal_cost_rescue_prior_fast": 0.49998948661083653,
+      "fast_oracle_completion_regret": 2.161316322968343e-06,
+      "release_deficit_regret_bound": 5.263783234328996e-05,
+      "quotient_private_channel": {
+        "risk": 0.08928500823116232,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.010714991768837681
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0002252752574458223,
+            "bot": 0.9997699609483113,
+            "1": 4.7637942455704015e-06
+          },
+          "1": {
+            "0": 6.857863968882725e-05,
+            "bot": 0.9998358395157615,
+            "1": 9.558184455007506e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.23337665539757393,
+          "bot": 0.5000164728886651,
+          "1": 0.9525261456028806
+        },
+        "bayes_classification_error": 0.4999216516911228,
+        "mutual_information_bits": 6.810567038328941e-05,
+        "sample_oracle_completion_risk": 0.31681447447476724,
+        "mean_release_probability": 0.0001970997679651477
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0001707979964926245,
+            "bot": 0.999824981929336,
+            "1": 4.220074174089028e-06
+          },
+          "1": {
+            "0": 5.4108828064202186e-05,
+            "bot": 0.9998670290099723,
+            "1": 7.886216196391216e-05
+          }
+        },
+        "posterior_h1": {
+          "0": 0.2405833089806069,
+          "bot": 0.5000105133891635,
+          "1": 0.9492060593183914
+        },
+        "bayes_classification_error": 0.49994165541578717,
+        "mutual_information_bits": 5.24439699977064e-05,
+        "sample_oracle_completion_risk": 0.31682310617609616,
+        "mean_release_probability": 0.00015399453034741406
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -5.95949950166208e-06,
+      "bot_bayes_factor_exact": 1.0000658937255804,
+      "bot_bayes_factor_fast": 1.0000420544409234,
+      "equal_cost_rescue_prior_exact": 0.4999835271113349,
+      "equal_cost_rescue_prior_fast": 0.49998948661083653,
+      "fast_oracle_completion_regret": 8.631701328920549e-06,
+      "release_deficit_regret_bound": 4.310523761773364e-05,
+      "quotient_private_channel": {
+        "risk": 0.23213565876063932,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.017864341239360676
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0019093810203224776,
+            "bot": 0.9980807729459583,
+            "1": 9.846033722598771e-06
+          },
+          "1": {
+            "0": 0.0005326168373544724,
+            "bot": 0.9986793761579534,
+            "1": 0.0007880070046928144
+          }
+        },
+        "posterior_h1": {
+          "0": 2.7894758339514644e-07,
+          "bot": 1.0005997536765147e-06,
+          "1": 8.002661308150635e-05
+        },
+        "bayes_classification_error": 1.0000000000000008e-06,
+        "mutual_information_bits": 4.864961664943735e-09,
+        "sample_oracle_completion_risk": 0.07086865823309098,
+        "mean_release_probability": 0.0019192264554418643
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0009934919837862226,
+            "bot": 0.99899985836511,
+            "1": 6.649651107082187e-06
+          },
+          "1": {
+            "0": 0.0002859704604556187,
+            "bot": 0.9992245306104397,
+            "1": 0.0004894989291057304
+          }
+        },
+        "posterior_h1": {
+          "0": 2.878439572522493e-07,
+          "bot": 1.0002248969494097e-06,
+          "1": 7.360737878634367e-05
+        },
+        "bayes_classification_error": 1.0000000000000008e-06,
+        "mutual_information_bits": 2.846173038526331e-09,
+        "sample_oracle_completion_risk": 0.07087185491101816,
+        "mean_release_probability": 0.0010001414102210587
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.7485672710502853e-10,
+      "bot_bayes_factor_exact": 1.0005997542766285,
+      "bot_bayes_factor_fast": 1.0002248971743575,
+      "equal_cost_rescue_prior_exact": 0.4998501063805125,
+      "equal_cost_rescue_prior_fast": 0.4999437820280422,
+      "fast_oracle_completion_regret": 3.1966779271835888e-06,
+      "release_deficit_regret_bound": 0.0009190850452208057,
+      "quotient_private_channel": {
+        "risk": 1.0000000000000008e-06,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -8.470329472543003e-22
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0019093810203224776,
+            "bot": 0.9980807729459583,
+            "1": 9.846033722598771e-06
+          },
+          "1": {
+            "0": 0.0005326168373544724,
+            "bot": 0.9986793761579534,
+            "1": 0.0007880070046928144
+          }
+        },
+        "posterior_h1": {
+          "0": 2.789674972836793e-05,
+          "bot": 0.0001000599694265234,
+          "1": 0.007940537382265325
+        },
+        "bayes_classification_error": 0.00010000000000000009,
+        "mutual_information_bits": 4.860510455682258e-07,
+        "sample_oracle_completion_risk": 0.07091728654873089,
+        "mean_release_probability": 0.0019191671937238773
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0009934919837862226,
+            "bot": 0.99899985836511,
+            "1": 6.649651107082187e-06
+          },
+          "1": {
+            "0": 0.0002859704604556187,
+            "bot": 0.9992245306104397,
+            "1": 0.0004894989291057304
+          }
+        },
+        "posterior_h1": {
+          "0": 2.8786425269498248e-05,
+          "bot": 0.00010002248746795826,
+          "1": 0.007308205491310732
+        },
+        "bayes_classification_error": 0.0001000000000000001,
+        "mutual_information_bits": 2.8436392223276166e-07,
+        "sample_oracle_completion_risk": 0.07092051246251571,
+        "mean_release_probability": 0.0010001191676687717
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.748195856513874e-08,
+      "bot_bayes_factor_exact": 1.0005997542766285,
+      "bot_bayes_factor_fast": 1.0002248971743575,
+      "equal_cost_rescue_prior_exact": 0.4998501063805125,
+      "equal_cost_rescue_prior_fast": 0.4999437820280422,
+      "fast_oracle_completion_regret": 3.225913784821177e-06,
+      "release_deficit_regret_bound": 0.0009190480260551056,
+      "quotient_private_channel": {
+        "risk": 0.00010000000000000009,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": -8.131516293641283e-20
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0019093810203224776,
+            "bot": 0.9980807729459583,
+            "1": 9.846033722598771e-06
+          },
+          "1": {
+            "0": 0.0005326168373544724,
+            "bot": 0.9986793761579534,
+            "1": 0.0007880070046928144
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0028097334793973448,
+          "bot": 0.010005937531728024,
+          "1": 0.44702912656428523
+        },
+        "bayes_classification_error": 0.010000000000000007,
+        "mutual_information_bits": 4.499356188061854e-05,
+        "sample_oracle_completion_risk": 0.07578011811272295,
+        "mean_release_probability": 0.001913241021925099
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0009934919837862226,
+            "bot": 0.99899985836511,
+            "1": 6.649651107082187e-06
+          },
+          "1": {
+            "0": 0.0002859704604556187,
+            "bot": 0.9992245306104397,
+            "1": 0.0004894989291057304
+          }
+        },
+        "posterior_h1": {
+          "0": 0.002899083527089065,
+          "bot": 0.010002226477018854,
+          "1": 0.42646174670906695
+        },
+        "bayes_classification_error": 0.01000000000000001,
+        "mutual_information_bits": 2.635210821959333e-05,
+        "sample_oracle_completion_risk": 0.07578626761226817,
+        "mean_release_probability": 0.0009978949124399854
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.7110547091694784e-06,
+      "bot_bayes_factor_exact": 1.0005997542766285,
+      "bot_bayes_factor_fast": 1.0002248971743575,
+      "equal_cost_rescue_prior_exact": 0.4998501063805125,
+      "equal_cost_rescue_prior_fast": 0.4999437820280422,
+      "fast_oracle_completion_regret": 6.149499545221593e-06,
+      "release_deficit_regret_bound": 0.0009153461094851137,
+      "quotient_private_channel": {
+        "risk": 0.009880253372069811,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 0.00011974662793018918
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0019093810203224776,
+            "bot": 0.9980807729459583,
+            "1": 9.846033722598771e-06
+          },
+          "1": {
+            "0": 0.0005326168373544724,
+            "bot": 0.9986793761579534,
+            "1": 0.0007880070046928144
+          }
+        },
+        "posterior_h1": {
+          "0": 0.03006239509371401,
+          "bot": 0.100053974647744,
+          "1": 0.8989138152645093
+        },
+        "bayes_classification_error": 0.09993006072988113,
+        "mutual_information_bits": 0.0003149073335428909,
+        "sample_oracle_completion_risk": 0.11998767778537833,
+        "mean_release_probability": 0.0018593667328452971
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0009934919837862226,
+            "bot": 0.99899985836511,
+            "1": 6.649651107082187e-06
+          },
+          "1": {
+            "0": 0.0002859704604556187,
+            "bot": 0.9992245306104397,
+            "1": 0.0004894989291057304
+          }
+        },
+        "posterior_h1": {
+          "0": 0.030991450754354305,
+          "bot": 0.10002024029049375,
+          "1": 0.891057943549338
+        },
+        "bayes_classification_error": 0.0999570347930859,
+        "mutual_information_bits": 0.0001832050824242537,
+        "sample_oracle_completion_risk": 0.12002040533729098,
+        "mean_release_probability": 0.0009776744103601087
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -3.373435725025076e-05,
+      "bot_bayes_factor_exact": 1.0005997542766285,
+      "bot_bayes_factor_fast": 1.0002248971743575,
+      "equal_cost_rescue_prior_exact": 0.4998501063805125,
+      "equal_cost_rescue_prior_fast": 0.4999437820280422,
+      "fast_oracle_completion_regret": 3.2727551912650754e-05,
+      "release_deficit_regret_bound": 0.0008816923224851884,
+      "quotient_private_channel": {
+        "risk": 0.07861054405038828,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 1.1102230246251565e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.021389455949611724
+    },
+    {
+      "family": "studentized_mean",
+      "family_name": "Studentized mean significance",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0019093810203224776,
+            "bot": 0.9980807729459583,
+            "1": 9.846033722598771e-06
+          },
+          "1": {
+            "0": 0.0005326168373544724,
+            "bot": 0.9986793761579534,
+            "1": 0.0007880070046928144
+          }
+        },
+        "posterior_h1": {
+          "0": 0.21810700434485472,
+          "bot": 0.5001498936194875,
+          "1": 0.9876593391908945
+        },
+        "bayes_classification_error": 0.4993116179085177,
+        "mutual_information_bits": 0.0006577928628433982,
+        "sample_oracle_completion_risk": 0.3164657207749572,
+        "mean_release_probability": 0.0016199254480461817
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0009934919837862226,
+            "bot": 0.99899985836511,
+            "1": 6.649651107082187e-06
+          },
+          "1": {
+            "0": 0.0002859704604556187,
+            "bot": 0.9992245306104397,
+            "1": 0.0004894989291057304
+          }
+        },
+        "posterior_h1": {
+          "0": 0.22350828798657973,
+          "bot": 0.5000562179719579,
+          "1": 0.9865974601716487
+        },
+        "bayes_classification_error": 0.49964623923833634,
+        "mutual_information_bits": 0.00037199725016068275,
+        "sample_oracle_completion_risk": 0.3166165730040586,
+        "mean_release_probability": 0.0008878055122273267
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": -9.367564752960078e-05,
+      "bot_bayes_factor_exact": 1.0005997542766285,
+      "bot_bayes_factor_fast": 1.0002248971743575,
+      "equal_cost_rescue_prior_exact": 0.4998501063805125,
+      "equal_cost_rescue_prior_fast": 0.4999437820280422,
+      "fast_oracle_completion_regret": 0.00015085222910138363,
+      "release_deficit_regret_bound": 0.000732119935818855,
+      "quotient_private_channel": {
+        "risk": 0.20703907864976318,
+        "cells": 9,
+        "oriented_edges": 18,
+        "variables": 81,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.042960921350236825
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0008753345201411314,
+            "bot": 0.9991246401312397,
+            "1": 2.5348620619482372e-08
+          },
+          "1": {
+            "0": 5.65654593935438e-07,
+            "bot": 0.9996839842096412,
+            "1": 0.00031545013576883785
+          }
+        },
+        "posterior_h1": {
+          "0": 6.462159851000286e-10,
+          "bot": 1.0005598335745885e-06,
+          "1": 0.012291520326227984
+        },
+        "bayes_classification_error": 1.0000000000000038e-06,
+        "mutual_information_bits": 5.089511802901605e-09,
+        "sample_oracle_completion_risk": 0.00045611524510290525,
+        "mean_release_probability": 0.0008753593094176729
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.000874018419267592,
+            "bot": 0.9991259566788465,
+            "1": 2.490188743357368e-08
+          },
+          "1": {
+            "0": 5.482618499421558e-07,
+            "bot": 0.9998540503055969,
+            "1": 0.00014540143255718752
+          }
+        },
+        "posterior_h1": {
+          "0": 6.272892947954879e-10,
+          "bot": 1.0007287298395754e-06,
+          "1": 0.005805082453906237
+        },
+        "bayes_classification_error": 1.000000000000004e-06,
+        "mutual_information_bits": 2.8635451482720675e-09,
+        "sample_oracle_completion_risk": 0.0004561158618843479,
+        "mean_release_probability": 0.0008740425930613987
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.688962649868986e-10,
+      "bot_bayes_factor_exact": 1.0005598341347361,
+      "bot_bayes_factor_fast": 1.000728730568837,
+      "equal_cost_rescue_prior_exact": 0.49986008063213505,
+      "equal_cost_rescue_prior_fast": 0.49981788371464286,
+      "fast_oracle_completion_regret": 6.167814426511972e-10,
+      "release_deficit_regret_bound": 1.3167163562742253e-06,
+      "quotient_private_channel": {
+        "risk": 9.999270190704317e-07,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": 7.298092956829785e-11
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0008753345201411314,
+            "bot": 0.9991246401312397,
+            "1": 2.5348620619482372e-08
+          },
+          "1": {
+            "0": 5.65654593935438e-07,
+            "bot": 0.9996839842096412,
+            "1": 0.00031545013576883785
+          }
+        },
+        "posterior_h1": {
+          "0": 6.462799255305912e-08,
+          "bot": 0.00010005597781199845,
+          "1": 0.554480647166239
+        },
+        "bayes_classification_error": 9.999380107218094e-05,
+        "mutual_information_bits": 4.883812183213276e-07,
+        "sample_oracle_completion_risk": 0.0005539825764945071,
+        "mean_release_probability": 0.0008753039343539099
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.000874018419267592,
+            "bot": 0.9991259566788465,
+            "1": 2.490188743357368e-08
+          },
+          "1": {
+            "0": 5.482618499421558e-07,
+            "bot": 0.9998540503055969,
+            "1": 0.00014540143255718752
+          }
+        },
+        "posterior_h1": {
+          "0": 6.273513636830128e-08,
+          "bot": 0.00010007286576426807,
+          "1": 0.3686691850660969
+        },
+        "bayes_classification_error": 0.00010000000000000041,
+        "mutual_information_bits": 2.81219077293178e-07,
+        "sample_oracle_completion_risk": 0.0005540000280533409,
+        "mean_release_probability": 0.0008739705117923499
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.6887952269622575e-08,
+      "bot_bayes_factor_exact": 1.0005598341347361,
+      "bot_bayes_factor_fast": 1.000728730568837,
+      "equal_cost_rescue_prior_exact": 0.49986008063213505,
+      "equal_cost_rescue_prior_fast": 0.49981788371464286,
+      "fast_oracle_completion_regret": 1.7451558833778656e-08,
+      "release_deficit_regret_bound": 1.333422561560025e-06,
+      "quotient_private_channel": {
+        "risk": 9.996709790366475e-05,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": 3.290209633525576e-08
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0008753345201411314,
+            "bot": 0.9991246401312397,
+            "1": 2.5348620619482372e-08
+          },
+          "1": {
+            "0": 5.65654593935438e-07,
+            "bot": 0.9996839842096412,
+            "1": 0.00031545013576883785
+          }
+        },
+        "posterior_h1": {
+          "0": 6.527385062679649e-06,
+          "bot": 0.010005542326906052,
+          "1": 0.9921074468173475
+        },
+        "bayes_classification_error": 0.009996870593776765,
+        "mutual_information_bits": 3.324633524816323e-05,
+        "sample_oracle_completion_risk": 0.010340715715654668,
+        "mean_release_probability": 0.0008697664279777619
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.000874018419267592,
+            "bot": 0.9991259566788465,
+            "1": 2.490188743357368e-08
+          },
+          "1": {
+            "0": 5.482618499421558e-07,
+            "bot": 0.9998540503055969,
+            "1": 0.00014540143255718752
+          }
+        },
+        "posterior_h1": {
+          "0": 6.336209022904718e-06,
+          "bot": 0.010007214380058095,
+          "1": 0.9833276421786551
+        },
+        "bayes_classification_error": 0.00999857063854303,
+        "mutual_information_bits": 2.196353411783314e-05,
+        "sample_oracle_completion_risk": 0.010342416644952637,
+        "mean_release_probability": 0.0008667623848875469
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.6720531520429682e-06,
+      "bot_bayes_factor_exact": 1.0005598341347361,
+      "bot_bayes_factor_fast": 1.000728730568837,
+      "equal_cost_rescue_prior_exact": 0.49986008063213505,
+      "equal_cost_rescue_prior_fast": 0.49981788371464286,
+      "fast_oracle_completion_regret": 1.7009292979687507e-06,
+      "release_deficit_regret_bound": 3.004043090214909e-06,
+      "quotient_private_channel": {
+        "risk": 0.009595647565551058,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 0.0004043524344489423
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0008753345201411314,
+            "bot": 0.9991246401312397,
+            "1": 2.5348620619482372e-08
+          },
+          "1": {
+            "0": 5.65654593935438e-07,
+            "bot": 0.9996839842096412,
+            "1": 0.00031545013576883785
+          }
+        },
+        "posterior_h1": {
+          "0": 7.179654925224472e-05,
+          "bot": 0.10005038225155584,
+          "1": 0.9992773098282909
+        },
+        "bayes_classification_error": 0.09996847780018209,
+        "mutual_information_bits": 0.0002236189494554952,
+        "sample_oracle_completion_risk": 0.09931101698074704,
+        "mean_release_probability": 0.0008194254609218538
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.000874018419267592,
+            "bot": 0.9991259566788465,
+            "1": 2.490188743357368e-08
+          },
+          "1": {
+            "0": 5.482618499421558e-07,
+            "bot": 0.9998540503055969,
+            "1": 0.00014540143255718752
+          }
+        },
+        "posterior_h1": {
+          "0": 6.969388330182972e-05,
+          "bot": 0.10006558097210942,
+          "1": 0.9984610050392682
+        },
+        "bayes_classification_error": 0.09998548226844338,
+        "mutual_information_bits": 0.00016701154906334503,
+        "sample_oracle_completion_risk": 0.0993280222531281,
+        "mean_release_probability": 0.0008012339584802367
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 1.5198720553583067e-05,
+      "bot_bayes_factor_exact": 1.0005598341347361,
+      "bot_bayes_factor_fast": 1.000728730568837,
+      "equal_cost_rescue_prior_exact": 0.49986008063213505,
+      "equal_cost_rescue_prior_fast": 0.49981788371464286,
+      "fast_oracle_completion_regret": 1.700527238106264e-05,
+      "release_deficit_regret_bound": 1.819150244161704e-05,
+      "quotient_private_channel": {
+        "risk": 0.045046102220613726,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 2.220446049250313e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.05495389777938628
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 0.5,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.0008753345201411314,
+            "bot": 0.9991246401312397,
+            "1": 2.5348620619482372e-08
+          },
+          "1": {
+            "0": 5.65654593935438e-07,
+            "bot": 0.9996839842096412,
+            "1": 0.00031545013576883785
+          }
+        },
+        "posterior_h1": {
+          "0": 0.0006457980147184366,
+          "bot": 0.500139919367865,
+          "1": 0.9999196494755574
+        },
+        "bayes_classification_error": 0.49956261556722714,
+        "mutual_information_bits": 0.0005921486693380995,
+        "sample_oracle_completion_risk": 0.49473457815893535,
+        "mean_release_probability": 0.0005956878295622622
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.000874018419267592,
+            "bot": 0.9991259566788465,
+            "1": 2.490188743357368e-08
+          },
+          "1": {
+            "0": 5.482618499421558e-07,
+            "bot": 0.9998540503055969,
+            "1": 0.00014540143255718752
+          }
+        },
+        "posterior_h1": {
+          "0": 0.000626895423504562,
+          "bot": 0.5001821162853571,
+          "1": 0.9998287663130019
+        },
+        "bayes_classification_error": 0.49956326492129194,
+        "mutual_information_bits": 0.0005066064364799283,
+        "sample_oracle_completion_risk": 0.4948196027339077,
+        "mean_release_probability": 0.000509996507781078
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 4.219691749218768e-05,
+      "bot_bayes_factor_exact": 1.0005598341347361,
+      "bot_bayes_factor_fast": 1.000728730568837,
+      "equal_cost_rescue_prior_exact": 0.49986008063213505,
+      "equal_cost_rescue_prior_fast": 0.49981788371464286,
+      "fast_oracle_completion_regret": 8.502457497233662e-05,
+      "release_deficit_regret_bound": 8.569132178118421e-05,
+      "quotient_private_channel": {
+        "risk": 0.07695459228252836,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 2.220446049250313e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.17304540771747162
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02715372358779815,
+            "bot": 0.9728462459363575,
+            "1": 3.047584630480011e-08
+          },
+          "1": {
+            "0": 6.737109613736914e-07,
+            "bot": 0.9968806236115133,
+            "1": 0.0031187026775289337
+          }
+        },
+        "posterior_h1": {
+          "0": 2.4811022064441704e-11,
+          "bot": 1.0247051917478195e-06,
+          "1": 0.09283367692640442
+        },
+        "bayes_classification_error": 1.0000000000000033e-06,
+        "mutual_information_bits": 8.677036590178233e-08,
+        "sample_oracle_completion_risk": 0.0004561073146298056,
+        "mean_release_probability": 0.0271537300292668
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02714273361061962,
+            "bot": 0.9728572378515227,
+            "1": 2.8537859175594055e-08
+          },
+          "1": {
+            "0": 6.168720288447778e-07,
+            "bot": 0.9994660667287095,
+            "1": 0.0005333163992657239
+          }
+        },
+        "posterior_h1": {
+          "0": 2.2726990381766554e-11,
+          "bot": 1.0273511883401704e-06,
+          "1": 0.01834521350626241
+        },
+        "bayes_classification_error": 1.000000000000004e-06,
+        "mutual_information_bits": 4.6459676288890906e-08,
+        "sample_oracle_completion_risk": 0.00045611183800127464,
+        "mean_release_probability": 0.02714273553964992
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 2.6459965923508606e-09,
+      "bot_bayes_factor_exact": 1.024705217063384,
+      "bot_bayes_factor_fast": 1.0273512164394751,
+      "equal_cost_rescue_prior_exact": 0.49389905827890934,
+      "equal_cost_rescue_prior_fast": 0.49325444545136327,
+      "fast_oracle_completion_regret": 4.5233714690562365e-09,
+      "release_deficit_regret_bound": 1.0994489616882042e-05,
+      "quotient_private_channel": {
+        "risk": 9.998875234134733e-07,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": 1.1247658652664164e-10
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02715372358779815,
+            "bot": 0.9728462459363575,
+            "1": 3.047584630480011e-08
+          },
+          "1": {
+            "0": 6.737109613736914e-07,
+            "bot": 0.9968806236115133,
+            "1": 0.0031187026775289337
+          }
+        },
+        "posterior_h1": {
+          "0": 2.4813478540324543e-09,
+          "bot": 0.00010247026855131567,
+          "1": 0.9109875393881612
+        },
+        "bayes_classification_error": 9.971860253096765e-05,
+        "mutual_information_bits": 7.954365354894896e-06,
+        "sample_oracle_completion_risk": 0.000553697124527368,
+        "mean_release_probability": 0.027151350625876952
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02714273361061962,
+            "bot": 0.9728572378515227,
+            "1": 2.8537859175594055e-08
+          },
+          "1": {
+            "0": 6.168720288447778e-07,
+            "bot": 0.9994660667287095,
+            "1": 0.0005333163992657239
+          }
+        },
+        "posterior_h1": {
+          "0": 2.2729240527688784e-09,
+          "bot": 0.00010273484065166123,
+          "1": 0.6514452830032738
+        },
+        "bayes_classification_error": 9.997520336546351e-05,
+        "mutual_information_bits": 4.598950258891512e-06,
+        "sample_oracle_completion_risk": 0.0005539576009485247,
+        "mean_release_probability": 0.02714010126559112
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 2.6457210034556825e-07,
+      "bot_bayes_factor_exact": 1.024705217063384,
+      "bot_bayes_factor_fast": 1.0273512164394751,
+      "equal_cost_rescue_prior_exact": 0.49389905827890934,
+      "equal_cost_rescue_prior_fast": 0.49325444545136327,
+      "fast_oracle_completion_regret": 2.6047642115662253e-07,
+      "release_deficit_regret_bound": 1.1249360285833787e-05,
+      "quotient_private_channel": {
+        "risk": 9.984917826379553e-05,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": 1.5082173620447584e-07
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02715372358779815,
+            "bot": 0.9728462459363575,
+            "1": 3.047584630480011e-08
+          },
+          "1": {
+            "0": 6.737109613736914e-07,
+            "bot": 0.9968806236115133,
+            "1": 0.0031187026775289337
+          }
+        },
+        "posterior_h1": {
+          "0": 2.506160710707129e-07,
+          "bot": 0.010244521239424534,
+          "1": 0.9990335106958018
+        },
+        "bayes_classification_error": 0.009968843144312588,
+        "mutual_information_bits": 0.0006007298399970801,
+        "sample_oracle_completion_risk": 0.010312678114283644,
+        "mean_release_probability": 0.02691341028689291
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02714273361061962,
+            "bot": 0.9728572378515227,
+            "1": 2.8537859175594055e-08
+          },
+          "1": {
+            "0": 6.168720288447778e-07,
+            "bot": 0.9994660667287095,
+            "1": 0.0005333163992657239
+          }
+        },
+        "posterior_h1": {
+          "0": 2.295652771512127e-07,
+          "bot": 0.010270703002186767,
+          "1": 0.9947304073979615
+        },
+        "bayes_classification_error": 0.009994695088487968,
+        "mutual_information_bits": 0.0004298472664393538,
+        "sample_oracle_completion_risk": 0.010338533895673532,
+        "mean_release_probability": 0.026876673859706986
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 2.6181762762233704e-05,
+      "bot_bayes_factor_exact": 1.024705217063384,
+      "bot_bayes_factor_fast": 1.0273512164394751,
+      "equal_cost_rescue_prior_exact": 0.49389905827890934,
+      "equal_cost_rescue_prior_fast": 0.49325444545136327,
+      "fast_oracle_completion_regret": 2.5855781389888532e-05,
+      "release_deficit_regret_bound": 3.673642718592454e-05,
+      "quotient_private_channel": {
+        "risk": 0.004016035452600131,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 4.440892098500626e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 0.005983964547399869
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02715372358779815,
+            "bot": 0.9728462459363575,
+            "1": 3.047584630480011e-08
+          },
+          "1": {
+            "0": 6.737109613736914e-07,
+            "bot": 0.9968806236115133,
+            "1": 0.0031187026775289337
+          }
+        },
+        "posterior_h1": {
+          "0": 2.756769872869498e-06,
+          "bot": 0.10221798994340493,
+          "1": 0.9999120600696164
+        },
+        "bayes_classification_error": 0.09968815716050915,
+        "mutual_information_bits": 0.004787396696314616,
+        "sample_oracle_completion_risk": 0.09903068711206792,
+        "mean_release_probability": 0.024750316296129046
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02714273361061962,
+            "bot": 0.9728572378515227,
+            "1": 2.8537859175594055e-08
+          },
+          "1": {
+            "0": 6.168720288447778e-07,
+            "bot": 0.9994660667287095,
+            "1": 0.0005333163992657239
+          }
+        },
+        "posterior_h1": {
+          "0": 2.5252122516528355e-06,
+          "bot": 0.10245489504298706,
+          "1": 0.999518640154103
+        },
+        "bayes_classification_error": 0.0999466940441471,
+        "mutual_information_bits": 0.003935799288256159,
+        "sample_oracle_completion_risk": 0.09928922748408267,
+        "mean_release_probability": 0.024481879260760387
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.0002369050995821298,
+      "bot_bayes_factor_exact": 1.024705217063384,
+      "bot_bayes_factor_fast": 1.0273512164394751,
+      "equal_cost_rescue_prior_exact": 0.49389905827890934,
+      "equal_cost_rescue_prior_fast": 0.49325444545136327,
+      "fast_oracle_completion_regret": 0.0002585403720147539,
+      "release_deficit_regret_bound": 0.00026843703536865923,
+      "quotient_private_channel": {
+        "risk": 0.014177023686003109,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 1.1102230246251565e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.0858229763139969
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 1.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02715372358779815,
+            "bot": 0.9728462459363575,
+            "1": 3.047584630480011e-08
+          },
+          "1": {
+            "0": 6.737109613736914e-07,
+            "bot": 0.9968806236115133,
+            "1": 0.0031187026775289337
+          }
+        },
+        "posterior_h1": {
+          "0": 2.4810381683723396e-05,
+          "bot": 0.5061009417210907,
+          "1": 0.9999902281327686
+        },
+        "bayes_classification_error": 0.48642347506158257,
+        "mutual_information_bits": 0.015236425713171409,
+        "sample_oracle_completion_risk": 0.4910305672335171,
+        "mean_release_probability": 0.015136565226067404
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.02714273361061962,
+            "bot": 0.9728572378515227,
+            "1": 2.8537859175594055e-08
+          },
+          "1": {
+            "0": 6.168720288447778e-07,
+            "bot": 0.9994660667287095,
+            "1": 0.0005333163992657239
+          }
+        },
+        "posterior_h1": {
+          "0": 2.2726451151972438e-05,
+          "bot": 0.5067455545486368,
+          "1": 0.9999464926782103
+        },
+        "bayes_classification_error": 0.4864289416307053,
+        "mutual_information_bits": 0.013962401504659105,
+        "sample_oracle_completion_risk": 0.4910360906415727,
+        "mean_release_probability": 0.013838347709886699
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.0006446128275461316,
+      "bot_bayes_factor_exact": 1.024705217063384,
+      "bot_bayes_factor_fast": 1.0273512164394751,
+      "equal_cost_rescue_prior_exact": 0.49389905827890934,
+      "equal_cost_rescue_prior_fast": 0.49325444545136327,
+      "fast_oracle_completion_regret": 5.52340805559659e-06,
+      "release_deficit_regret_bound": 0.001298217516180705,
+      "quotient_private_channel": {
+        "risk": 0.023421506825333373,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.22657849317466663
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 1e-06,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6021599394179419,
+            "bot": 0.39783999022979044,
+            "1": 7.035226894845133e-08
+          },
+          "1": {
+            "0": 1.4146536364905165e-06,
+            "bot": 0.8013643266022944,
+            "1": 0.1986342587440726
+          }
+        },
+        "posterior_h1": {
+          "0": 2.349301171561951e-12,
+          "bot": 2.014285977953142e-06,
+          "1": 0.7384544958440409
+        },
+        "bayes_classification_error": 8.717179398521133e-07,
+        "mutual_information_bits": 4.832219655293236e-06,
+        "sample_oracle_completion_risk": 0.00045587192269097175,
+        "mean_release_probability": 0.6021596062458754
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6016013464405147,
+            "bot": 0.3983986076464952,
+            "1": 4.5912991707912996e-08
+          },
+          "1": {
+            "0": 1.0067421756934447e-06,
+            "bot": 0.9872230082565713,
+            "1": 0.012775985001256445
+          }
+        },
+        "posterior_h1": {
+          "0": 1.6734390446290121e-12,
+          "bot": 2.4779743960369426e-06,
+          "1": 0.21768985783071235
+        },
+        "bayes_classification_error": 1.0000000000000033e-06,
+        "mutual_information_bits": 1.5211286010430475e-06,
+        "sample_oracle_completion_risk": 0.00045608222021751573,
+        "mean_release_probability": 0.6016008035291065
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 4.636884180838008e-07,
+      "bot_bayes_factor_exact": 2.01428802101928,
+      "bot_bayes_factor_fast": 2.477978058428729,
+      "equal_cost_rescue_prior_exact": 0.3317533006224967,
+      "equal_cost_rescue_prior_fast": 0.2875233780088242,
+      "fast_oracle_completion_regret": 2.1029752654398324e-07,
+      "release_deficit_regret_bound": 0.0005588027167688914,
+      "quotient_private_channel": {
+        "risk": 1.3280554502761956e-06,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 1e-06,
+      "private_channel_improvement_over_prior_only": -3.280554502761957e-07
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.0001,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6021599394179419,
+            "bot": 0.39783999022979044,
+            "1": 7.035226894845133e-08
+          },
+          "1": {
+            "0": 1.4146536364905165e-06,
+            "bot": 0.8013643266022944,
+            "1": 0.1986342587440726
+          }
+        },
+        "posterior_h1": {
+          "0": 2.349533775091832e-10,
+          "bot": 0.00020140837349187144,
+          "1": 0.9964710523994695
+        },
+        "bayes_classification_error": 8.020691935931464e-05,
+        "mutual_information_bits": 0.0003728714691841554,
+        "sample_oracle_completion_risk": 0.0005341056964857125,
+        "mean_release_probability": 0.602119657336574
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6016013464405147,
+            "bot": 0.3983986076464952,
+            "1": 4.5912991707912996e-08
+          },
+          "1": {
+            "0": 1.0067421756934447e-06,
+            "bot": 0.9872230082565713,
+            "1": 0.012775985001256445
+          }
+        },
+        "posterior_h1": {
+          "0": 1.6736047313858394e-10,
+          "bot": 0.0002477611872830195,
+          "1": 0.9653130630522546
+        },
+        "bayes_classification_error": 9.876830990028344e-05,
+        "mutual_information_bits": 0.00014776292103885614,
+        "sample_oracle_completion_risk": 0.0005527159606933068,
+        "mean_release_probability": 0.6015425099134459
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 4.635281379114804e-05,
+      "bot_bayes_factor_exact": 2.01428802101928,
+      "bot_bayes_factor_fast": 2.477978058428729,
+      "equal_cost_rescue_prior_exact": 0.3317533006224967,
+      "equal_cost_rescue_prior_fast": 0.2875233780088242,
+      "fast_oracle_completion_regret": 1.8610264207594238e-05,
+      "release_deficit_regret_bound": 0.0005771474231280882,
+      "quotient_private_channel": {
+        "risk": 5.3929631038096504e-05,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 2.220446049250313e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.0001,
+      "private_channel_improvement_over_prior_only": 4.60703689619035e-05
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.01,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6021599394179419,
+            "bot": 0.39783999022979044,
+            "1": 7.035226894845133e-08
+          },
+          "1": {
+            "0": 1.4146536364905165e-06,
+            "bot": 0.8013643266022944,
+            "1": 0.1986342587440726
+          }
+        },
+        "posterior_h1": {
+          "0": 2.3730290570876312e-08,
+          "bot": 0.019940624841113,
+          "1": 0.9999649374158142
+        },
+        "bayes_classification_error": 0.008013727061305567,
+        "mutual_information_bits": 0.0240842019017434,
+        "sample_oracle_completion_risk": 0.00835748307595979,
+        "mean_release_probability": 0.5981247664064867
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6016013464405147,
+            "bot": 0.3983986076464952,
+            "1": 4.5912991707912996e-08
+          },
+          "1": {
+            "0": 1.0067421756934447e-06,
+            "bot": 0.9872230082565713,
+            "1": 0.012775985001256445
+          }
+        },
+        "posterior_h1": {
+          "0": 1.690340750410075e-08,
+          "bot": 0.02441887497011386,
+          "1": 0.9996443507396569
+        },
+        "bayes_classification_error": 0.00987228560384926,
+        "mutual_information_bits": 0.013850708207429993,
+        "sample_oracle_completion_risk": 0.010216090008272416,
+        "mean_release_probability": 0.5957131483474061
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.004478250129000862,
+      "bot_bayes_factor_exact": 2.01428802101928,
+      "bot_bayes_factor_fast": 2.477978058428729,
+      "equal_cost_rescue_prior_exact": 0.3317533006224967,
+      "equal_cost_rescue_prior_fast": 0.2875233780088242,
+      "fast_oracle_completion_regret": 0.001858606932312627,
+      "release_deficit_regret_bound": 0.0024116180590806335,
+      "quotient_private_channel": {
+        "risk": 0.0010963838046447706,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 1.1102230246251565e-16,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.01,
+      "private_channel_improvement_over_prior_only": 0.00890361619535523
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.1,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6021599394179419,
+            "bot": 0.39783999022979044,
+            "1": 7.035226894845133e-08
+          },
+          "1": {
+            "0": 1.4146536364905165e-06,
+            "bot": 0.8013643266022944,
+            "1": 0.1986342587440726
+          }
+        },
+        "posterior_h1": {
+          "0": 2.6103313433571816e-07,
+          "bot": 0.18287954856231142,
+          "1": 0.9999968123907415
+        },
+        "bayes_classification_error": 0.08013663744263515,
+        "mutual_information_bits": 0.16824378322342126,
+        "sample_oracle_completion_risk": 0.07947909561663319,
+        "mean_release_probability": 0.5618075761329607
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6016013464405147,
+            "bot": 0.3983986076464952,
+            "1": 4.5912991707912996e-08
+          },
+          "1": {
+            "0": 1.0067421756934447e-06,
+            "bot": 0.9872230082565713,
+            "1": 0.012775985001256445
+          }
+        },
+        "posterior_h1": {
+          "0": 1.8593745111534326e-07,
+          "bot": 0.21588977133555792,
+          "1": 0.9999676577922577
+        },
+        "bayes_classification_error": 0.09872244282156725,
+        "mutual_information_bits": 0.12484691637645418,
+        "sample_oracle_completion_risk": 0.09806494498626435,
+        "mean_release_probability": 0.5427189522924998
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.0330102227732465,
+      "bot_bayes_factor_exact": 2.01428802101928,
+      "bot_bayes_factor_fast": 2.477978058428729,
+      "equal_cost_rescue_prior_exact": 0.3317533006224967,
+      "equal_cost_rescue_prior_fast": 0.2875233780088242,
+      "fast_oracle_completion_regret": 0.01858584936963116,
+      "release_deficit_regret_bound": 0.01908862384046095,
+      "quotient_private_channel": {
+        "risk": 0.003947400890453775,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.1,
+      "private_channel_improvement_over_prior_only": 0.09605259910954624
+    },
+    {
+      "family": "variance",
+      "family_name": "Variance threshold",
+      "states": 231,
+      "prior_h1": 0.5,
+      "epsilon": 2.0,
+      "delta": 0.0001,
+      "exact": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6021599394179419,
+            "bot": 0.39783999022979044,
+            "1": 7.035226894845133e-08
+          },
+          "1": {
+            "0": 1.4146536364905165e-06,
+            "bot": 0.8013643266022944,
+            "1": 0.1986342587440726
+          }
+        },
+        "posterior_h1": {
+          "0": 2.3492933030743086e-06,
+          "bot": 0.6682466993775033,
+          "1": 0.99999964582019
+        },
+        "bayes_classification_error": 0.19892073761784795,
+        "mutual_information_bits": 0.4503250382343158,
+        "sample_oracle_completion_risk": 0.2035270888471072,
+        "mean_release_probability": 0.4003978415839604
+      },
+      "fast": {
+        "conditional_transcript": {
+          "0": {
+            "0": 0.6016013464405147,
+            "bot": 0.3983986076464952,
+            "1": 4.5912991707912996e-08
+          },
+          "1": {
+            "0": 1.0067421756934447e-06,
+            "bot": 0.9872230082565713,
+            "1": 0.012775985001256445
+          }
+        },
+        "posterior_h1": {
+          "0": 1.6734345708048191e-06,
+          "bot": 0.7124766219911758,
+          "1": 0.9999964063180486
+        },
+        "bayes_classification_error": 0.1991998301508313,
+        "mutual_information_bits": 0.4003610622692032,
+        "sample_oracle_completion_risk": 0.20380658929155127,
+        "mean_release_probability": 0.3071891920484698
+      },
+      "posterior_h1_after_bot_gap_fast_minus_exact": 0.044229922613672534,
+      "bot_bayes_factor_exact": 2.01428802101928,
+      "bot_bayes_factor_fast": 2.477978058428729,
+      "equal_cost_rescue_prior_exact": 0.3317533006224967,
+      "equal_cost_rescue_prior_fast": 0.2875233780088242,
+      "fast_oracle_completion_regret": 0.000279500444444053,
+      "release_deficit_regret_bound": 0.09320864953549063,
+      "quotient_private_channel": {
+        "risk": 0.006483358669881209,
+        "cells": 16,
+        "oriented_edges": 32,
+        "variables": 144,
+        "maximum_equality_residual": 0.0,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      "prior_only_risk": 0.25,
+      "private_channel_improvement_over_prior_only": 0.2435166413301188
+    }
+  ],
+  "total_seconds": 3.8547681250202004,
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  }
+}

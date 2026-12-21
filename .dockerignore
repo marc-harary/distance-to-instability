@@ -1,0 +1,15 @@
+.git
+.github
+.lake
+.venv
+work
+experiments/data-cache
+experiments/reproduced-results
+experiments/__pycache__
+outputs/*.aux
+outputs/*.bbl
+outputs/*.blg
+outputs/*.fdb_latexmk
+outputs/*.fls
+outputs/*.log
+outputs/*.out

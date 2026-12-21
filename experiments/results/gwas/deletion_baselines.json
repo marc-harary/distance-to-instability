@@ -1,0 +1,43 @@
+{
+  "rs2222162": {
+    "n": 89,
+    "layers": [
+      {
+        "deletions": 1,
+        "subsets": 89,
+        "reversals": 0
+      },
+      {
+        "deletions": 2,
+        "subsets": 3916,
+        "reversals": 0
+      },
+      {
+        "deletions": 3,
+        "subsets": 113564,
+        "reversals": 0
+      },
+      {
+        "deletions": 4,
+        "subsets": 2441626,
+        "reversals": 7
+      }
+    ],
+    "uniform_independent_draws": 1000,
+    "uniform_success_probability": 0.002862840292146389,
+    "greedy_witness_size": 4
+  },
+  "rs219746": {
+    "n": 89,
+    "layers": [
+      {
+        "deletions": 1,
+        "subsets": 89,
+        "reversals": 10
+      }
+    ],
+    "uniform_independent_draws": 1000,
+    "uniform_success_probability": 1.0,
+    "greedy_witness_size": 1
+  }
+}

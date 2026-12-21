@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "claim": "exact one-record PCC addition endpoints on a rational box",
+  "arithmetic": "Python Fraction; endpoint ordering uses signs and rational squared correlations",
+  "data": [
+    [
+      "-1",
+      "-1"
+    ],
+    [
+      "-1",
+      "0"
+    ],
+    [
+      "-1/2",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "-1/2",
+      "1"
+    ]
+  ],
+  "box": [
+    "-1",
+    "1",
+    "-1",
+    "1"
+  ],
+  "base_moments": {
+    "mean_x": "-3/5",
+    "mean_y": "1/5",
+    "q_x": "7/10",
+    "q_y": "14/5",
+    "q_xy": "11/10"
+  },
+  "coverage": {
+    "corners": 4,
+    "admissible_edge_stationary_points": 2,
+    "interior_candidate": "excluded by the mean-saddle identity",
+    "candidate_count": 6
+  },
+  "ordered_candidates": [
+    {
+      "labels": [
+        "corner:right-bottom"
+      ],
+      "point": [
+        "1",
+        "-1"
+      ],
+      "q_x": "17/6",
+      "q_y": "4",
+      "q_xy": "-1/2",
+      "correlation": "-sqrt(3/136)",
+      "squared_correlation": "3/136",
+      "isolating_interval": [
+        "-148522131447/1000000000000",
+        "-74261065723/500000000000"
+      ]
+    },
+    {
+      "labels": [
+        "corner:left-top"
+      ],
+      "point": [
+        "-1",
+        "1"
+      ],
+      "q_x": "5/6",
+      "q_y": "10/3",
+      "q_xy": "5/6",
+      "correlation": "sqrt(1/4)",
+      "squared_correlation": "1/4",
+      "isolating_interval": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "labels": [
+        "corner:right-top"
+      ],
+      "point": [
+        "1",
+        "1"
+      ],
+      "q_x": "17/6",
+      "q_y": "10/3",
+      "q_xy": "13/6",
+      "correlation": "sqrt(169/340)",
+      "squared_correlation": "169/340",
+      "isolating_interval": [
+        "70502398791/100000000000",
+        "705023987911/1000000000000"
+      ]
+    },
+    {
+      "labels": [
+        "corner:left-bottom"
+      ],
+      "point": [
+        "-1",
+        "-1"
+      ],
+      "q_x": "5/6",
+      "q_y": "4",
+      "q_xy": "3/2",
+      "correlation": "sqrt(27/40)",
+      "squared_correlation": "27/40",
+      "isolating_interval": [
+        "821583836257/1000000000000",
+        "410791918129/500000000000"
+      ]
+    },
+    {
+      "labels": [
+        "edge:top"
+      ],
+      "point": [
+        "-1/11",
+        "1"
+      ],
+      "q_x": "665/726",
+      "q_y": "10/3",
+      "q_xy": "95/66",
+      "correlation": "sqrt(19/28)",
+      "squared_correlation": "19/28",
+      "isolating_interval": [
+        "823754471047/1000000000000",
+        "102969308881/125000000000"
+      ]
+    },
+    {
+      "labels": [
+        "edge:left"
+      ],
+      "point": [
+        "-1",
+        "-9/11"
+      ],
+      "q_x": "5/6",
+      "q_y": "1330/363",
+      "q_xy": "95/66",
+      "correlation": "sqrt(19/28)",
+      "squared_correlation": "19/28",
+      "isolating_interval": [
+        "823754471047/1000000000000",
+        "102969308881/125000000000"
+      ]
+    }
+  ],
+  "minimum": {
+    "labels": [
+      "corner:right-bottom"
+    ],
+    "point": [
+      "1",
+      "-1"
+    ],
+    "q_x": "17/6",
+    "q_y": "4",
+    "q_xy": "-1/2",
+    "correlation": "-sqrt(3/136)",
+    "squared_correlation": "3/136",
+    "isolating_interval": [
+      "-148522131447/1000000000000",
+      "-74261065723/500000000000"
+    ]
+  },
+  "maximum": {
+    "labels": [
+      "edge:left"
+    ],
+    "point": [
+      "-1",
+      "-9/11"
+    ],
+    "q_x": "5/6",
+    "q_y": "1330/363",
+    "q_xy": "95/66",
+    "correlation": "sqrt(19/28)",
+    "squared_correlation": "19/28",
+    "isolating_interval": [
+      "823754471047/1000000000000",
+      "102969308881/125000000000"
+    ]
+  },
+  "maximum_realizers": [
+    {
+      "labels": [
+        "edge:top"
+      ],
+      "point": [
+        "-1/11",
+        "1"
+      ],
+      "q_x": "665/726",
+      "q_y": "10/3",
+      "q_xy": "95/66",
+      "correlation": "sqrt(19/28)",
+      "squared_correlation": "19/28",
+      "isolating_interval": [
+        "823754471047/1000000000000",
+        "102969308881/125000000000"
+      ]
+    },
+    {
+      "labels": [
+        "edge:left"
+      ],
+      "point": [
+        "-1",
+        "-9/11"
+      ],
+      "q_x": "5/6",
+      "q_y": "1330/363",
+      "q_xy": "95/66",
+      "correlation": "sqrt(19/28)",
+      "squared_correlation": "19/28",
+      "isolating_interval": [
+        "823754471047/1000000000000",
+        "102969308881/125000000000"
+      ]
+    }
+  ]
+}
